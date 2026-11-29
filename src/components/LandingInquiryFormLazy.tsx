@@ -25,7 +25,7 @@ function FormPlaceholder() {
           <input disabled placeholder="you@company.com" />
         </label>
         <label>
-          <span>Company Name (Optional)</span>
+          <span>Company Name</span>
           <input disabled placeholder="Company name" />
         </label>
       </div>
