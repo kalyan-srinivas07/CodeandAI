@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Sora, Syne } from "next/font/google";
+import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { GOOGLE_ADS_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -84,6 +85,18 @@ export default function RootLayout({
       className={`${syne.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GOOGLE_ADS_ID}');
+          `}
+        </Script>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
