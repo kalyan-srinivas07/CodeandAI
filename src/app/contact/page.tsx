@@ -12,7 +12,7 @@ const platforms = [
   "Not sure yet",
 ] as const;
 
-const MAIL_TO = "kalyansrinivas.it@gmail.com";
+const MAIL_TO = "codeaicloudapp@gmail.com";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -45,43 +45,7 @@ export default function ContactPage() {
     ].join("\n");
 
     try {
-      // Must run in the browser — FormSubmit/Web3Forms reject Vercel server IPs on free plans.
-      const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
-      if (web3Key) {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: web3Key,
-            subject,
-            from_name: "inquiry",
-            name,
-            email,
-            phone,
-            company,
-            platform,
-            message,
-          }),
-        });
-
-        const result = (await response.json().catch(() => ({}))) as {
-          success?: boolean;
-          message?: string;
-        };
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Could not deliver the message.");
-        }
-
-        setSubmitted(true);
-        form.reset();
-        return;
-      }
-
+      // FormSubmit — no access key. Must run in the browser (free plan blocks server IPs).
       const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
         method: "POST",
         headers: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { SITE_EMAIL } from "@/lib/site";
 
 const appTypes = [
@@ -15,8 +16,8 @@ const appTypes = [
 const MAIL_TO = SITE_EMAIL;
 
 export default function LandingInquiryForm() {
+  const router = useRouter();
   const [sending, setSending] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [appType, setAppType] = useState<(typeof appTypes)[number]>("Android App");
 
@@ -30,7 +31,7 @@ export default function LandingInquiryForm() {
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
     const phone = String(data.get("phone") || "").trim() || "—";
-    const company = String(data.get("company") || "").trim() || "—";
+    const company = String(data.get("company") || "").trim();
     const message = String(data.get("message") || "").trim();
     const subject = "inquiry";
     const bodyLines = [
@@ -38,12 +39,13 @@ export default function LandingInquiryForm() {
       `Email: ${email}`,
       `Phone: ${phone}`,
       `Company: ${company}`,
-      `Type of Application: ${appType}`,
+      `App type: ${appType}`,
       "",
       message,
     ].join("\n");
 
     try {
+      // FormSubmit — no access key. First submit sends a one-time Activate Form email.
       const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
         method: "POST",
         headers: {
@@ -71,37 +73,30 @@ export default function LandingInquiryForm() {
       const needsActivation =
         typeof result.message === "string" &&
         result.message.toLowerCase().includes("activation");
-      const ok = result.success === true || result.success === "true";
 
-      if (needsActivation || !response.ok || !ok) {
+      if (needsActivation) {
         window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
         throw new Error(
-          needsActivation
-            ? "Check Gmail/Spam for FormSubmit Activate Form, then retry. A backup draft was opened."
-            : "A backup email draft was opened — press Send in your mail app."
+          "One-time setup: open Gmail (Inbox + Spam), find FormSubmit “Activate Form”, click it, then submit again."
         );
       }
 
-      setSubmitted(true);
+      const ok = result.success === true || result.success === "true";
+      if (!response.ok || !ok) {
+        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+        throw new Error(
+          (result.message || "Could not deliver right now.") +
+            " A backup email draft was opened — press Send."
+        );
+      }
+
       form.reset();
+      router.push("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
     } finally {
       setSending(false);
     }
-  }
-
-  if (submitted) {
-    return (
-      <div className="landing-form-success">
-        <p className="landing-kicker">Inquiry sent</p>
-        <h3>Thanks — we&apos;ll be in touch.</h3>
-        <p>Your inquiry was emailed to {MAIL_TO}.</p>
-        <button type="button" className="btn-learn-more mt-6" onClick={() => setSubmitted(false)}>
-          Send another inquiry
-        </button>
-      </div>
-    );
   }
 
   return (
@@ -120,8 +115,8 @@ export default function LandingInquiryForm() {
           <input name="email" type="email" required placeholder="you@company.com" />
         </label>
         <label>
-          <span>Company Name (Optional)</span>
-          <input name="company" placeholder="Company name" />
+          <span>Company Name</span>
+          <input name="company" required placeholder="Company name" />
         </label>
       </div>
 

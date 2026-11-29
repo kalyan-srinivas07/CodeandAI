@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     absolute: `${SITE_NAME} Landing Page`,
   },
   description:
-    "Custom mobile app development company in Hyderabad — affordable Android, iOS, cross-platform, UI/UX, and business applications.",
+    "Mobile app development — affordable Android, iOS, cross-platform, UI/UX, and business applications.",
   alternates: {
     // Prefer the homepage as the canonical URL to avoid duplicate-content split.
     canonical: SITE_URL,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/cloudAI_Cloud_landing_Page`,
     title: `${SITE_NAME} Landing Page`,
     description:
-      "Custom mobile app development company in Hyderabad — affordable Android, iOS, and cross-platform apps.",
+      "Mobile app development — affordable Android, iOS, and cross-platform apps.",
   },
 };
 

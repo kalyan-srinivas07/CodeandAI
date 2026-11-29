@@ -2,7 +2,6 @@ import Link from "next/link";
 import { primaryNav } from "@/data/nav";
 import {
   SITE_EMAIL,
-  SITE_LOCALITY,
   SITE_PHONE,
   SITE_PHONE_DISPLAY,
 } from "@/lib/site";
@@ -16,8 +15,8 @@ export default function Footer() {
             CodeAI <span className="text-[#5eead4]">Cloud</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#e8eef0]">
-            Custom mobile app development company in Hyderabad — Android, iOS, cross-platform,
-            UI/UX, and business applications built to ship.
+            Mobile app development — Android, iOS, cross-platform, UI/UX, and business
+            applications built to ship.
           </p>
           <Link
             href="/#contact"
@@ -57,7 +56,7 @@ export default function Footer() {
                 {SITE_EMAIL}
               </a>
             </li>
-            <li className="text-[#d7e2e5]">{SITE_LOCALITY}, India</li>
+            <li className="text-[#d7e2e5]">India</li>
           </ul>
         </div>
       </div>

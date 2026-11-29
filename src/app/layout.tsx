@@ -26,9 +26,9 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const titleDefault = "CodeAI Cloud — Custom Mobile App Development in Hyderabad";
+const titleDefault = "CodeAI Cloud — Mobile App Development";
 const description =
-  "Custom mobile app development company in Hyderabad — Android, iOS, cross-platform, UI/UX, and business applications built to ship.";
+  "Mobile app development — Android, iOS, cross-platform, UI/UX, and business applications built to ship.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   description,
   applicationName: SITE_NAME,
   keywords: [
-    "mobile app development Hyderabad",
+    "mobile app development",
     "affordable mobile application",
     "affordable application development",
     "Android app development",
