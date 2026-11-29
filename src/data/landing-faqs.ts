@@ -19,4 +19,16 @@ export const landingFaqs = [
     q: "Do you provide UI/UX design services?",
     a: "Yes. UI/UX is part of our process — from wireframes and prototypes to polished interfaces ready for development and store release.",
   },
+  {
+    q: "Do you build software for dental clinics?",
+    a: "Yes. We provide software solutions for Galaxy Dental Care — one of Hyderabad’s top dental clinics, with 10 branches — including patients, appointments, billing, inventory, and multi-branch reporting.",
+  },
+  {
+    q: "Do you build apps for law companies and advocates?",
+    a: "Yes. Through JusticeHome we support advocate practice workflows such as case tracking, documents, diaries, assignments, and team communication.",
+  },
+  {
+    q: "Do you offer support after the app launches?",
+    a: "Yes. We provide maintenance and ongoing improvements so your product stays secure, stable, and ready for new features after release.",
+  },
 ] as const;

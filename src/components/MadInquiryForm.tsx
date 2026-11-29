@@ -5,9 +5,14 @@ import { useRouter } from "next/navigation";
 import { SITE_EMAIL } from "@/lib/site";
 
 const projectTypes = [
-  "Healthcare / Clinic App",
-  "Legal / Practice App",
+  "Dental Care App",
+  "Law Company / Advocate App",
+  "Healthcare App",
   "Retail / Ecommerce App",
+  "Startup / MVP App",
+  "Education / EdTech App",
+  "Real Estate App",
+  "Logistics / Field App",
   "Internal Business App",
   "Android App",
   "iOS App",
@@ -170,7 +175,7 @@ export default function MadInquiryForm() {
         </p>
       ) : null}
 
-      <button type="submit" className="mad-btn mad-btn-primary mad-form-submit" disabled={sending}>
+      <button type="submit" className="mad-btn mad-form-submit" disabled={sending}>
         {sending ? "Sending…" : "Get Free Consultation"}
       </button>
     </form>
