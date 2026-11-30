@@ -3906,6 +3906,12 @@ textarea.field {
     linear-gradient(160deg, #102028 0%, #183038 55%, #101820 100%);
 }
 
+.mad-case-media-legal.mad-case-media-pair {
+  background:
+    radial-gradient(circle at 70% 40%, rgba(70, 110, 190, 0.22), transparent 50%),
+    linear-gradient(160deg, #121a2c 0%, #1a2840 55%, #101820 100%);
+}
+
 .mad-case-pair {
   position: absolute;
   inset: 0;
