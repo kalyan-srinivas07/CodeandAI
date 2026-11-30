@@ -3273,8 +3273,9 @@ textarea.field {
 
 .mad-fonts,
 .mad-page {
-  --mad-font-display: var(--font-mad-display), sans-serif;
-  --mad-font-sans: var(--font-mad-sans), sans-serif;
+  /* Reuse root layout fonts (Syne/Sora) — avoids flaky next/font/google fetches under Turbopack */
+  --mad-font-display: var(--font-syne), sans-serif;
+  --mad-font-sans: var(--font-sora), sans-serif;
   --mad-ink: #0e1622;
   --mad-slate: #1a2838;
   --mad-paper: #f3f1eb;
