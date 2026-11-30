@@ -541,7 +541,6 @@ export default function CodeAiCloudLandingPage() {
             <div className="landing-contact-meta">
               <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
-              <p>Chat with our team</p>
             </div>
           </div>
           <LandingInquiryFormLazy />

@@ -3845,23 +3845,39 @@ textarea.field {
 .mad-panel {
   position: relative;
   overflow: hidden;
-  min-height: 280px;
-  padding: 1.25rem 1.2rem 1.3rem;
+  display: grid;
+  grid-template-rows: 160px 1fr;
+  min-height: 360px;
   border: 1px solid rgba(201, 162, 39, 0.35);
   background: #101820;
   color: #eef2f6;
   box-shadow: 0 18px 40px rgba(16, 24, 32, 0.18);
 }
 
-.mad-panel::before {
+.mad-panel-media {
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+  background: #0b1420;
+}
+
+.mad-panel-media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.mad-panel-media::after {
   content: "";
   position: absolute;
-  inset: auto -20% -35% auto;
-  width: 12rem;
-  height: 12rem;
-  border-radius: 50%;
-  background: rgba(201, 162, 39, 0.12);
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(16, 24, 32, 0.55) 100%);
   pointer-events: none;
+}
+
+.mad-panel-body {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem 1.15rem 1.2rem;
 }
 
 .mad-panel-health {
@@ -4190,6 +4206,14 @@ textarea.field {
 }
 
 @media (min-width: 900px) {
+  .mad-panel {
+    grid-template-rows: 180px 1fr;
+  }
+
+  .mad-panel-media {
+    min-height: 180px;
+  }
+
   .mad-hero-grid {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 2.5rem 3rem;

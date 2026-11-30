@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import MadInquiryForm from "@/components/MadInquiryForm";
 import { madFaqs } from "@/data/mad-faqs";
@@ -54,6 +55,8 @@ const industries = [
     cta: "Discuss a Dental Care App",
     tone: "health" as const,
     featured: true,
+    image: "/mad/mad-dental.jpg",
+    imageAlt: "Modern dental clinic treatment room",
     mock: {
       app: "Galaxy Dental Care",
       line: "One system across Hyderabad",
@@ -80,6 +83,8 @@ const industries = [
     cta: "Plan a Law Company App",
     tone: "legal" as const,
     featured: true,
+    image: "/mad/mad-legal.jpg",
+    imageAlt: "Advocate office desk with case files and laptop",
     mock: {
       app: "CaseBoard",
       line: "JusticeHome practice tools",
@@ -106,6 +111,8 @@ const industries = [
     cta: "Discuss a Healthcare App",
     tone: "health" as const,
     featured: false,
+    image: "/mad/mad-healthcare.jpg",
+    imageAlt: "Modern healthcare clinic reception area",
     mock: {
       app: "CareFlow",
       line: "Clinic & care operations",
@@ -131,6 +138,8 @@ const industries = [
     cta: "Scope a Commerce App",
     tone: "commerce" as const,
     featured: false,
+    image: "/mad/mad-commerce.jpg",
+    imageAlt: "Mobile devices showing ecommerce shopping app screens",
     mock: {
       app: "ShopFlow",
       line: "Catalog · Cart · Orders",
@@ -156,6 +165,8 @@ const industries = [
     cta: "Plan Your MVP",
     tone: "startup" as const,
     featured: false,
+    image: "/mad/mad-startup.jpg",
+    imageAlt: "Startup workspace with app wireframes on monitors",
     mock: {
       app: "LaunchPad",
       line: "MVP · Validate · Iterate",
@@ -181,6 +192,8 @@ const industries = [
     cta: "Discuss an EdTech App",
     tone: "edtech" as const,
     featured: false,
+    image: "/mad/mad-education.jpg",
+    imageAlt: "Learning desk with tablet for online courses",
     mock: {
       app: "LearnHub",
       line: "Courses · Students · Fees",
@@ -206,6 +219,8 @@ const industries = [
     cta: "Scope a Real Estate App",
     tone: "realty" as const,
     featured: false,
+    image: "/mad/mad-realty.jpg",
+    imageAlt: "Real estate architectural model and property listings tablet",
     mock: {
       app: "SiteLead",
       line: "Listings · Leads · Visits",
@@ -231,6 +246,8 @@ const industries = [
     cta: "Discuss a Logistics App",
     tone: "logistics" as const,
     featured: false,
+    image: "/mad/mad-logistics.jpg",
+    imageAlt: "Field logistics tablet with delivery tracking map",
     mock: {
       app: "FieldTrack",
       line: "Dispatch · Track · Deliver",
@@ -256,6 +273,8 @@ const industries = [
     cta: "Map Your Business App",
     tone: "ops" as const,
     featured: false,
+    image: "/mad/mad-business.jpg",
+    imageAlt: "Office operations dashboard on a large monitor",
     mock: {
       app: "OpsPulse",
       line: "Tasks · Approvals · Reports",
@@ -296,32 +315,41 @@ const jsonLd = {
 
 function IndustryPanel({
   tone,
+  image,
+  imageAlt,
   mock,
 }: {
   tone: (typeof industries)[number]["tone"];
+  image: string;
+  imageAlt: string;
   mock: (typeof industries)[number]["mock"];
 }) {
   return (
-    <div className={`mad-panel mad-panel-${tone}`} aria-hidden="true">
-      <div className="mad-panel-top">
-        <span>{mock.app}</span>
-        <span className="mad-panel-live">Live</span>
+    <div className={`mad-panel mad-panel-${tone}`}>
+      <div className="mad-panel-media">
+        <Image src={image} alt={imageAlt} fill sizes="(max-width: 900px) 100vw, 360px" />
       </div>
-      <p className="mad-panel-line">{mock.line}</p>
-      <div className="mad-panel-metric">
-        <strong>{mock.stat}</strong>
-        <span>{mock.statLabel}</span>
+      <div className="mad-panel-body">
+        <div className="mad-panel-top">
+          <span>{mock.app}</span>
+          <span className="mad-panel-live">Live</span>
+        </div>
+        <p className="mad-panel-line">{mock.line}</p>
+        <div className="mad-panel-metric">
+          <strong>{mock.stat}</strong>
+          <span>{mock.statLabel}</span>
+        </div>
+        <ul className="mad-panel-tags">
+          {mock.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        <ul className="mad-panel-list">
+          {mock.rows.map((row) => (
+            <li key={row}>{row}</li>
+          ))}
+        </ul>
       </div>
-      <ul className="mad-panel-tags">
-        {mock.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-      <ul className="mad-panel-list">
-        {mock.rows.map((row) => (
-          <li key={row}>{row}</li>
-        ))}
-      </ul>
     </div>
   );
 }
@@ -485,7 +513,12 @@ export default function MobileAppDevLandingPage() {
                   {item.cta}
                 </a>
               </div>
-              <IndustryPanel tone={item.tone} mock={item.mock} />
+              <IndustryPanel
+                tone={item.tone}
+                image={item.image}
+                imageAlt={item.imageAlt}
+                mock={item.mock}
+              />
             </div>
           </article>
         ))}
