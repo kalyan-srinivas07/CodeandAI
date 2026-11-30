@@ -37,253 +37,134 @@ const services = [
   },
 ];
 
-const industries = [
+const featuredCases = [
   {
     id: "dental",
-    num: "01",
-    eyebrow: "Dental Care Apps",
-    title: "Dental clinic software for multi-branch practices",
-    copy: "We are the software partner for Galaxy Dental Care — one of the topmost dental clinics in Hyderabad, with 10 branches. The same depth of dental workflow design is available for clinics that need appointments, treatment plans, billing, and inventory across locations.",
-    points: [
-      "Multi-branch patient and appointment management",
-      "Treatment plans, procedures, and follow-ups",
-      "Dental billing, estimates, and receipts",
-      "Stock and consumables across 10+ locations",
-      "Doctor / chair schedules by branch",
-      "Daily and monthly clinic performance reports",
-    ],
-    cta: "Discuss a Dental Care App",
-    tone: "health" as const,
     featured: true,
+    eyebrow: "Flagship partner · Dental · Hyderabad",
+    title: "Galaxy Dental Care — 10 branches, one system",
+    copy: "Our flagship dental partnership. We are the software partner for one of Hyderabad’s top dental clinics — powering patients, appointments, treatment plans, billing, inventory, and reporting across a 10-branch network.",
+    href: "https://galaxydentalcare.in/",
     image: "/mad/mad-dental.jpg",
     imageAlt: "Modern dental clinic treatment room",
-    mock: {
-      app: "Galaxy Dental Care",
-      line: "One system across Hyderabad",
-      stat: "10",
-      statLabel: "Branches",
-      tags: ["Patients", "Billing", "Stock", "Reports"],
-      rows: ["Jubilee Hills · Live", "Gachibowli · Live", "Madhapur · Live"],
-    },
+    metrics: [
+      { value: "10", label: "Branches" },
+      { value: "HYD", label: "Hyderabad" },
+      { value: "Live", label: "In production" },
+    ],
+    bullets: [
+      "Patients, appointments, and treatment plans across locations",
+      "Billing, inventory, and branch-level reporting",
+      "Production software for a 10-branch Hyderabad network",
+    ],
+    reverse: false,
   },
   {
     id: "legal",
-    num: "02",
-    eyebrow: "Apps for Law Companies",
-    title: "Case and practice apps for advocate firms and law companies",
-    copy: "Through JusticeHome we work with one of the top advocate practices. We build apps for law companies and chambers that need case tracking, documents, internal notes, diaries, and team assignments without chasing files across desks.",
-    points: [
-      "Case / matter registration and status tracking",
-      "Document upload, versions, and search",
-      "Advocate assignments and workload views",
-      "Senior diary, hearings, and reminders",
-      "Internal notes and team communication",
-      "Client-facing updates when you need them",
-    ],
-    cta: "Plan a Law Company App",
-    tone: "legal" as const,
-    featured: true,
+    featured: false,
+    eyebrow: "Also featured · Law companies",
+    title: "JusticeHome — advocate practice tools that stay clear",
+    copy: "Working with one of the top advocate practices. Case files, documents, diaries, and assignments without chasing papers across desks.",
+    href: "https://justicehome.in/",
     image: "/mad/mad-legal.jpg",
     imageAlt: "Advocate office desk with case files and laptop",
-    mock: {
-      app: "CaseBoard",
-      line: "JusticeHome practice tools",
-      stat: "Cases",
-      statLabel: "Docs · Diary · Team",
-      tags: ["Matters", "Hearings", "Notes"],
-      rows: ["WP 2145 / 2026 · Open", "Diary · Tomorrow 11:00", "Docs · 18 filed"],
-    },
+    metrics: undefined,
+    bullets: [
+      "Case and matter tracking with status clarity",
+      "Documents, senior diary, and hearing reminders",
+      "Team assignments built for real chambers",
+    ],
+    reverse: true,
   },
+];
+
+const industryGrid = [
   {
     id: "healthcare",
-    num: "03",
-    eyebrow: "Healthcare Companies",
-    title: "Healthcare apps for clinics, hospitals, and care teams",
-    copy: "Below our dental and law focus, we also build healthcare applications for clinics, OPDs, and care organizations — patient onboarding through billing and reporting, with workflows staff can run every day on Android, iOS, or the web.",
-    points: [
-      "Patient registration and medical history",
-      "Appointment booking and reminders",
-      "Doctor schedules and consultation notes",
-      "Billing, invoices, and payment tracking",
-      "Inventory for medicines and consumables",
-      "Department dashboards and reports",
-    ],
-    cta: "Discuss a Healthcare App",
-    tone: "health" as const,
-    featured: false,
+    title: "Healthcare",
+    line: "Clinics, OPD, and care-team workflows",
     image: "/mad/mad-healthcare.jpg",
     imageAlt: "Modern healthcare clinic reception area",
-    mock: {
-      app: "CareFlow",
-      line: "Clinic & care operations",
-      stat: "OPD",
-      statLabel: "Visits · Billing · Stock",
-      tags: ["Patients", "Doctors", "Reports"],
-      rows: ["Today’s visits · 42", "Pending bills · 7", "Pharmacy stock · OK"],
-    },
   },
   {
     id: "commerce",
-    num: "04",
-    eyebrow: "Retail & Commerce",
-    title: "Storefront and order apps that match how you sell",
-    copy: "Catalogs, carts, payments, and order tracking shaped around your catalog and ops — whether you sell online, in-store, or both. Scoped so you launch an affordable first version and grow features later.",
-    points: [
-      "Product catalog and search",
-      "Cart, checkout, and payments",
-      "Order tracking and notifications",
-      "Offers, coupons, and customer accounts",
-      "Admin dashboard for inventory and sales",
-    ],
-    cta: "Scope a Commerce App",
-    tone: "commerce" as const,
-    featured: false,
+    title: "Retail & Commerce",
+    line: "Catalog, cart, payments, and orders",
     image: "/mad/mad-commerce.jpg",
     imageAlt: "Mobile devices showing ecommerce shopping app screens",
-    mock: {
-      app: "ShopFlow",
-      line: "Catalog · Cart · Orders",
-      stat: "24",
-      statLabel: "Orders today",
-      tags: ["Catalog", "Payments", "Track"],
-      rows: ["New order · #1042", "Shipped · #1038", "Refund · 1 open"],
-    },
   },
   {
     id: "startups",
-    num: "05",
-    eyebrow: "Startups & MVPs",
-    title: "Launch-ready MVPs for founders who need to ship fast",
-    copy: "Validate your idea with a focused first release — clear scope, modern UI, and a path to Android and iOS without burning months on unused features.",
-    points: [
-      "Idea-to-MVP discovery and prioritization",
-      "Clickable prototypes before full build",
-      "Auth, profiles, and core user flows",
-      "Analytics-ready events for learning fast",
-      "Store submission support for first launch",
-    ],
-    cta: "Plan Your MVP",
-    tone: "startup" as const,
-    featured: false,
+    title: "Startups & MVPs",
+    line: "Focused first releases that ship fast",
     image: "/mad/mad-startup.jpg",
     imageAlt: "Startup workspace with app wireframes on monitors",
-    mock: {
-      app: "LaunchPad",
-      line: "MVP · Validate · Iterate",
-      stat: "MVP",
-      statLabel: "Ship in weeks",
-      tags: ["Prototype", "Build", "Launch"],
-      rows: ["Week 1–2 · Discovery", "Week 3–6 · Build", "Week 7+ · Launch"],
-    },
   },
   {
     id: "education",
-    num: "06",
-    eyebrow: "Education & EdTech",
-    title: "Learning apps for institutes, tutors, and course brands",
-    copy: "Course catalogs, student dashboards, live or recorded classes, quizzes, and payments — built so learners stay engaged and admins stay in control.",
-    points: [
-      "Course and batch management",
-      "Student enrollment and progress tracking",
-      "Live class or video lesson modules",
-      "Quizzes, assignments, and certificates",
-      "Fee collection and receipts",
-    ],
-    cta: "Discuss an EdTech App",
-    tone: "edtech" as const,
-    featured: false,
+    title: "Education & EdTech",
+    line: "Courses, batches, quizzes, and fees",
     image: "/mad/mad-education.jpg",
     imageAlt: "Learning desk with tablet for online courses",
-    mock: {
-      app: "LearnHub",
-      line: "Courses · Students · Fees",
-      stat: "Batches",
-      statLabel: "Live · Recorded · Tests",
-      tags: ["Courses", "Quizzes", "Payments"],
-      rows: ["Active students · 320", "Next class · 6:30 PM", "Fees due · 14"],
-    },
   },
   {
     id: "real-estate",
-    num: "07",
-    eyebrow: "Real Estate",
-    title: "Property and site apps for brokers, builders, and teams",
-    copy: "Listings, lead capture, site visits, and follow-ups in one place — so your sales team spends less time on spreadsheets and more time closing.",
-    points: [
-      "Property listings with photos and filters",
-      "Lead capture and assignment",
-      "Site-visit scheduling and notes",
-      "Follow-up reminders for sales teams",
-      "Builder / broker dashboards",
-    ],
-    cta: "Scope a Real Estate App",
-    tone: "realty" as const,
-    featured: false,
+    title: "Real Estate",
+    line: "Listings, leads, and site visits",
     image: "/mad/mad-realty.jpg",
     imageAlt: "Real estate architectural model and property listings tablet",
-    mock: {
-      app: "SiteLead",
-      line: "Listings · Leads · Visits",
-      stat: "Leads",
-      statLabel: "Today · Pipeline",
-      tags: ["Listings", "Visits", "CRM"],
-      rows: ["New lead · Gachibowli 2BHK", "Visit · Tomorrow 4 PM", "Follow-up · 9 open"],
-    },
   },
   {
     id: "logistics",
-    num: "08",
-    eyebrow: "Logistics & Field Ops",
-    title: "Delivery and field apps for teams on the move",
-    copy: "Assign jobs, track status, capture proofs, and keep customers updated — practical mobile tools for delivery, service, and field operations.",
-    points: [
-      "Job / order assignment to field staff",
-      "Live status updates and ETAs",
-      "Proof of delivery or service capture",
-      "Route-friendly mobile workflows",
-      "Ops dashboard for dispatchers",
-    ],
-    cta: "Discuss a Logistics App",
-    tone: "logistics" as const,
-    featured: false,
+    title: "Logistics & Field",
+    line: "Dispatch, tracking, and proof of delivery",
     image: "/mad/mad-logistics.jpg",
     imageAlt: "Field logistics tablet with delivery tracking map",
-    mock: {
-      app: "FieldTrack",
-      line: "Dispatch · Track · Deliver",
-      stat: "Jobs",
-      statLabel: "In progress today",
-      tags: ["Dispatch", "Tracking", "POD"],
-      rows: ["Assigned · 18", "Out for delivery · 11", "Completed · 27"],
-    },
   },
   {
     id: "business",
-    num: "09",
-    eyebrow: "Internal Business Apps",
-    title: "Custom apps for operations, approvals, and teams",
-    copy: "Replace scattered chats and spreadsheets with focused internal tools — bookings, approvals, attendance, inventory, and reporting your staff can actually use.",
-    points: [
-      "Role-based access for staff and managers",
-      "Approvals and request workflows",
-      "Attendance, tasks, or booking modules",
-      "Internal inventory and asset tracking",
-      "Simple dashboards for leadership",
-    ],
-    cta: "Map Your Business App",
-    tone: "ops" as const,
-    featured: false,
+    title: "Internal Business",
+    line: "Approvals, tasks, and team dashboards",
     image: "/mad/mad-business.jpg",
     imageAlt: "Office operations dashboard on a large monitor",
-    mock: {
-      app: "OpsPulse",
-      line: "Tasks · Approvals · Reports",
-      stat: "Ops",
-      statLabel: "Internal · Secure",
-      tags: ["Approvals", "Teams", "Reports"],
-      rows: ["Pending approvals · 6", "Open tasks · 41", "Report · Ready"],
-    },
   },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Our clinic management system changed how we run day to day — patients, billing, inventory, and reports in one place. The team understood dental operations and delivered software we actually use.",
+    name: "Clinic Leadership",
+    role: "Galaxy Dental Care",
+    href: "https://galaxydentalcare.in/",
+  },
+  {
+    quote:
+      "JusticeHome gave our advocates a clear way to manage cases, documents, internal communication, and the senior diary. We can see assignments and events without chasing files across desks.",
+    name: "Practice Team",
+    role: "JusticeHome",
+    href: "https://justicehome.in/",
+  },
+];
+
+const techBadges = [
+  "Flutter",
+  "React Native",
+  "Kotlin",
+  "Swift",
+  "Next.js",
+  "Node.js",
+  "Firebase",
+  "AWS",
+];
+
+const trustItems = [
+  "Galaxy Dental Care",
+  "JusticeHome",
+  "Android",
+  "iOS",
+  "Flutter",
+  "React Native",
 ];
 
 const jsonLd = {
@@ -313,42 +194,38 @@ const jsonLd = {
   ],
 };
 
-function IndustryPanel({
-  tone,
-  image,
-  imageAlt,
-  mock,
-}: {
-  tone: (typeof industries)[number]["tone"];
-  image: string;
-  imageAlt: string;
-  mock: (typeof industries)[number]["mock"];
-}) {
+function HeroPhones() {
   return (
-    <div className={`mad-panel mad-panel-${tone}`}>
-      <div className="mad-panel-media">
-        <Image src={image} alt={imageAlt} fill sizes="(max-width: 900px) 100vw, 360px" />
+    <div className="mad-phones" aria-hidden="true">
+      <div className="mad-phone mad-phone-primary">
+        <div className="mad-phone-screen mad-phone-screen-dental">
+          <p className="mad-phone-label">Galaxy Dental Care</p>
+          <p className="mad-phone-title">10 branches</p>
+          <p className="mad-phone-sub">Hyderabad · Live</p>
+          <div className="mad-phone-stat">
+            <strong>10</strong>
+            <span>Clinic network</span>
+          </div>
+          <div className="mad-phone-bars">
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
       </div>
-      <div className="mad-panel-body">
-        <div className="mad-panel-top">
-          <span>{mock.app}</span>
-          <span className="mad-panel-live">Live</span>
+      <div className="mad-phone mad-phone-secondary">
+        <div className="mad-phone-screen mad-phone-screen-legal">
+          <p className="mad-phone-label">JusticeHome</p>
+          <p className="mad-phone-title">Matters live</p>
+          <div className="mad-phone-stat mad-phone-stat-alt">
+            <strong>36</strong>
+            <span>Open cases</span>
+          </div>
+          <div className="mad-phone-bars mad-phone-bars-alt">
+            <span />
+            <span />
+          </div>
         </div>
-        <p className="mad-panel-line">{mock.line}</p>
-        <div className="mad-panel-metric">
-          <strong>{mock.stat}</strong>
-          <span>{mock.statLabel}</span>
-        </div>
-        <ul className="mad-panel-tags">
-          {mock.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-        <ul className="mad-panel-list">
-          {mock.rows.map((row) => (
-            <li key={row}>{row}</li>
-          ))}
-        </ul>
       </div>
     </div>
   );
@@ -376,34 +253,72 @@ export default function MobileAppDevLandingPage() {
             </h1>
             <div className="mad-hero-intro">
               <p className="mad-hero-topline mad-hero-topline-gold">
-                We keep a minimal client list — and still deliver software solutions for one of
-                Hyderabad&apos;s top dental clinics.
+                Flagship partner: Galaxy Dental Care — software for one of Hyderabad&apos;s top
+                dental clinics, across 10 branches.
               </p>
               <p className="mad-hero-topline mad-hero-topline-soft">
-                That clinic is Galaxy Dental Care (10 branches across Hyderabad). We also build
-                apps for law companies through JusticeHome, with the same focused partnership model.
+                We keep a minimal client list on purpose. Galaxy is our standout dental engagement;
+                we also build apps for law companies through JusticeHome with the same focused
+                model.
               </p>
             </div>
 
+            <HeroPhones />
+
             <div className="mad-hero-highlights">
-              <a href="#dental" className="mad-hero-highlight">
-                <span className="mad-hero-highlight-label">Featured · Dental · Hyderabad</span>
+              <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured">
+                <span className="mad-hero-highlight-label">Flagship · Dental · Hyderabad</span>
                 <strong>Galaxy Dental Care</strong>
                 <span>
-                  Minimal clients, high-trust work — software for one of Hyderabad&apos;s top dental
-                  clinics, with 10 branches.
+                  10-branch clinic network — patients, billing, inventory, and reporting in one
+                  production system.
+                </span>
+                <span className="mad-hero-highlight-meta">
+                  <span>10 branches</span>
+                  <span>Hyderabad</span>
+                  <span>Live partner</span>
                 </span>
               </a>
-              <a href="#legal" className="mad-hero-highlight">
-                <span className="mad-hero-highlight-label">Featured · Law companies</span>
+              <a href="#legal" className="mad-hero-highlight mad-hero-highlight-secondary">
+                <span className="mad-hero-highlight-label">Also · Law companies</span>
                 <strong>JusticeHome</strong>
                 <span>
-                  Apps for one of the top advocate practices — cases, documents, and diary in one
-                  place.
+                  Apps for one of the top advocate practices — cases, documents, and diary.
                 </span>
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="mad-proof" aria-label="Trusted partners and platforms">
+        <div className="mad-shell mad-proof-row">
+          <a
+            href="https://galaxydentalcare.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mad-proof-chip mad-proof-chip-featured"
+          >
+            Galaxy Dental Care · 10 branches
+          </a>
+          {trustItems
+            .filter((item) => item !== "Galaxy Dental Care")
+            .map((item) => (
+              <span key={item} className="mad-proof-chip">
+                {item}
+              </span>
+            ))}
+          <a href={`tel:${SITE_PHONE}`} className="mad-proof-chip mad-proof-chip-cta">
+            Call {SITE_PHONE_DISPLAY}
+          </a>
+          <a
+            href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mad-proof-chip mad-proof-chip-cta"
+          >
+            WhatsApp
+          </a>
         </div>
       </section>
 
@@ -414,12 +329,12 @@ export default function MobileAppDevLandingPage() {
             <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
             <p className="mad-intro-lead">
               We have <strong className="mad-text-gold">minimal clients</strong> by design — not a
-              long roster. Even so, we provide software solutions for{" "}
-              <strong className="mad-text-gold">one of Hyderabad&apos;s top dental clinics</strong>,
-              Galaxy Dental Care, and for a leading advocate practice via JusticeHome. Further
-              sections cover healthcare, commerce, startups, education, real estate, logistics, and
-              internal business apps. Scoped delivery, regular demos, and an affordable path from
-              discovery to launch.
+              long roster. Our flagship dental partnership is{" "}
+              <strong className="mad-text-gold">Galaxy Dental Care</strong> — one of Hyderabad&apos;s
+              top dental clinics, with <strong className="mad-text-gold">10 branches</strong> on a
+              shared production system. We also support a leading advocate practice via JusticeHome.
+              More industries sit in a compact grid below. Scoped delivery, regular demos, and an
+              affordable path from discovery to launch.
             </p>
           </div>
 
@@ -454,32 +369,6 @@ export default function MobileAppDevLandingPage() {
             </li>
           </ol>
 
-          <div className="mad-partner-rail" aria-label="Featured partners">
-            <a
-              href="https://galaxydentalcare.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mad-partner-tile mad-partner-tile-dental"
-            >
-              <span className="mad-partner-kicker">Dental · 10 branches · Hyderabad</span>
-              <strong>Galaxy Dental Care</strong>
-              <span>
-                Minimal client list — software solutions for one of Hyderabad&apos;s top dental
-                clinics (10 branches).
-              </span>
-            </a>
-            <a
-              href="https://justicehome.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mad-partner-tile mad-partner-tile-dental"
-            >
-              <span className="mad-partner-kicker">Law companies · Advocates</span>
-              <strong>JusticeHome</strong>
-              <span>Practice tools for one of the top advocate workflows — cases to diary.</span>
-            </a>
-          </div>
-
           <div className="mad-intro-cta">
             <a href="#quote" className="mad-btn mad-btn-solid">
               Book a Discovery Call
@@ -488,40 +377,96 @@ export default function MobileAppDevLandingPage() {
         </div>
       </section>
 
-      <section className="mad-section mad-industries" aria-label="Industries">
-        {industries.map((item) => (
+      <section className="mad-cases" aria-label="Featured client work">
+        {featuredCases.map((item) => (
           <article
             key={item.id}
             id={item.id}
-            className={`mad-strip${item.featured ? " mad-strip-featured" : ""}`}
-            aria-labelledby={`mad-${item.id}-heading`}
+            className={`mad-case${item.featured ? " mad-case-featured" : ""}${item.reverse ? " mad-case-reverse" : ""}`}
           >
-            <div className="mad-shell mad-strip-grid">
-              <div className="mad-strip-index" aria-hidden="true">
-                {item.num}
+            <div className="mad-shell mad-case-grid">
+              <div className="mad-case-media">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 520px"
+                  className="mad-case-image"
+                  priority={item.featured}
+                />
+                {item.featured ? (
+                  <div className="mad-case-badge">Flagship partner</div>
+                ) : null}
               </div>
-              <div className="mad-strip-copy">
+              <div className="mad-case-copy">
                 <p className="mad-eyebrow">{item.eyebrow}</p>
-                <h2 id={`mad-${item.id}-heading`}>{item.title}</h2>
+                <h2>{item.title}</h2>
                 <p>{item.copy}</p>
+                {item.metrics ? (
+                  <ul className="mad-case-metrics" aria-label="Galaxy Dental Care highlights">
+                    {item.metrics.map((metric) => (
+                      <li key={metric.label}>
+                        <strong>{metric.value}</strong>
+                        <span>{metric.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 <ul className="mad-content-points">
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
-                <a href="#quote" className="mad-btn mad-btn-line-dark">
-                  {item.cta}
-                </a>
+                <div className="mad-case-actions">
+                  <a href="#quote" className="mad-btn mad-btn-solid">
+                    {item.featured ? "Discuss a Dental Clinic App" : "Discuss a Similar App"}
+                  </a>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mad-btn mad-btn-line-dark"
+                  >
+                    Visit {item.id === "dental" ? "Galaxy Dental Care" : "JusticeHome"}
+                  </a>
+                </div>
               </div>
-              <IndustryPanel
-                tone={item.tone}
-                image={item.image}
-                imageAlt={item.imageAlt}
-                mock={item.mock}
-              />
             </div>
           </article>
         ))}
+      </section>
+
+      <section className="mad-section mad-industry-grid-section" aria-labelledby="mad-industries-heading">
+        <div className="mad-shell">
+          <div className="mad-section-head mad-section-head-light">
+            <p className="mad-eyebrow">More industries</p>
+            <h2 id="mad-industries-heading">Apps across growing verticals</h2>
+            <p>
+              Beyond dental and law, we build focused products for clinics, commerce, startups, and
+              operations teams.
+            </p>
+          </div>
+          <ul className="mad-industry-grid">
+            {industryGrid.map((item) => (
+              <li key={item.id}>
+                <a href="#quote" className="mad-industry-tile" id={item.id}>
+                  <span className="mad-industry-tile-media">
+                    <Image
+                      src={item.image}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(max-width: 700px) 100vw, 280px"
+                    />
+                  </span>
+                  <span className="mad-industry-tile-copy">
+                    <strong>{item.title}</strong>
+                    <span>{item.line}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="mad-section mad-services" id="services" aria-labelledby="mad-services-heading">
@@ -552,6 +497,51 @@ export default function MobileAppDevLandingPage() {
               Start Your App Project
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mad-section mad-testimonials" aria-labelledby="mad-testimonials-heading">
+        <div className="mad-shell">
+          <div className="mad-section-head mad-section-head-light">
+            <p className="mad-eyebrow">Social proof</p>
+            <h2 id="mad-testimonials-heading">What partners say when the software ships</h2>
+          </div>
+          <ul className="mad-testimonial-grid">
+            {testimonials.map((item) => (
+              <li key={item.role}>
+                <blockquote
+                  className={
+                    item.role === "Galaxy Dental Care" ? "mad-testimonial-featured" : undefined
+                  }
+                >
+                  {item.role === "Galaxy Dental Care" ? (
+                    <p className="mad-testimonial-kicker">Flagship partner</p>
+                  ) : null}
+                  <p>“{item.quote}”</p>
+                  <footer>
+                    <strong>{item.name}</strong>
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.role}
+                    </a>
+                  </footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mad-section mad-tech" aria-labelledby="mad-tech-heading">
+        <div className="mad-shell">
+          <div className="mad-section-head mad-section-head-light">
+            <p className="mad-eyebrow">Stack</p>
+            <h2 id="mad-tech-heading">Modern tools for mobile and cloud products</h2>
+          </div>
+          <ul className="mad-tech-badges">
+            {techBadges.map((badge) => (
+              <li key={badge}>{badge}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -601,6 +591,18 @@ export default function MobileAppDevLandingPage() {
           </div>
         </div>
       </section>
+
+      <div className="mad-sticky-cta" aria-label="Quick actions">
+        <a href={`tel:${SITE_PHONE}`}>Call</a>
+        <a
+          href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a href="#quote">Get consultation</a>
+      </div>
 
       <div className="mad-floating" aria-label="Quick contact">
         <a
