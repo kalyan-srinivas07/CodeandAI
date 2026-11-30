@@ -45,8 +45,10 @@ const featuredCases = [
     title: "Galaxy Dental Care — 10 branches, one system",
     copy: "Our flagship dental partnership. We are the software partner for one of Hyderabad’s top dental clinics — powering patients, appointments, treatment plans, billing, inventory, and reporting across a 10-branch network.",
     href: "https://galaxydentalcare.in/",
-    image: "/mad/mad-dental.jpg",
-    imageAlt: "Modern dental clinic treatment room",
+    image: "/mad/mad-galaxy-dental-app.jpg",
+    imageAlt: "Dental care mobile app on phone for Galaxy Dental Care",
+    showcaseBrand: "Galaxy Dental Care",
+    showcaseLine: "Dental care mobile app for appointments, patients, and billing",
     metrics: [
       { value: "10", label: "Branches" },
       { value: "HYD", label: "Hyderabad" },
@@ -67,7 +69,9 @@ const featuredCases = [
     copy: "Working with one of the top advocate practices. Case files, documents, diaries, and assignments without chasing papers across desks.",
     href: "https://justicehome.in/",
     image: "/mad/mad-legal.jpg",
-    imageAlt: "Advocate office desk with case files and laptop",
+    imageAlt: "JusticeHome mobile app showcase with dual phone mockups",
+    showcaseBrand: "JusticeHome",
+    showcaseLine: "Case board, documents, and diary for advocate teams",
     metrics: undefined,
     bullets: [
       "Case and matter tracking with status clarity",
@@ -84,49 +88,49 @@ const industryGrid = [
     title: "Healthcare",
     line: "Clinics, OPD, and care-team workflows",
     image: "/mad/mad-healthcare.jpg",
-    imageAlt: "Modern healthcare clinic reception area",
+    imageAlt: "Healthcare clinic mobile app UI mockup",
   },
   {
     id: "commerce",
     title: "Retail & Commerce",
     line: "Catalog, cart, payments, and orders",
     image: "/mad/mad-commerce.jpg",
-    imageAlt: "Mobile devices showing ecommerce shopping app screens",
+    imageAlt: "Ecommerce shopping mobile app UI mockup",
   },
   {
     id: "startups",
     title: "Startups & MVPs",
     line: "Focused first releases that ship fast",
     image: "/mad/mad-startup.jpg",
-    imageAlt: "Startup workspace with app wireframes on monitors",
+    imageAlt: "Startup MVP mobile app UI mockup",
   },
   {
     id: "education",
     title: "Education & EdTech",
     line: "Courses, batches, quizzes, and fees",
     image: "/mad/mad-education.jpg",
-    imageAlt: "Learning desk with tablet for online courses",
+    imageAlt: "EdTech learning mobile app UI mockup",
   },
   {
     id: "real-estate",
     title: "Real Estate",
     line: "Listings, leads, and site visits",
     image: "/mad/mad-realty.jpg",
-    imageAlt: "Real estate architectural model and property listings tablet",
+    imageAlt: "Real estate listings mobile app UI mockup",
   },
   {
     id: "logistics",
     title: "Logistics & Field",
     line: "Dispatch, tracking, and proof of delivery",
     image: "/mad/mad-logistics.jpg",
-    imageAlt: "Field logistics tablet with delivery tracking map",
+    imageAlt: "Logistics delivery tracking mobile app UI mockup",
   },
   {
     id: "business",
     title: "Internal Business",
     line: "Approvals, tasks, and team dashboards",
     image: "/mad/mad-business.jpg",
-    imageAlt: "Office operations dashboard on a large monitor",
+    imageAlt: "Internal business operations mobile app UI mockup",
   },
 ];
 
@@ -385,18 +389,26 @@ export default function MobileAppDevLandingPage() {
             className={`mad-case${item.featured ? " mad-case-featured" : ""}${item.reverse ? " mad-case-reverse" : ""}`}
           >
             <div className="mad-shell mad-case-grid">
-              <div className="mad-case-media">
+              <div className={`mad-case-media mad-case-media-${item.id}`}>
                 <Image
                   src={item.image}
                   alt={item.imageAlt}
                   fill
-                  sizes="(max-width: 900px) 100vw, 520px"
+                  sizes="(max-width: 900px) 100vw, 560px"
                   className="mad-case-image"
                   priority={item.featured}
                 />
-                {item.featured ? (
-                  <div className="mad-case-badge">Flagship partner</div>
-                ) : null}
+                <div className="mad-case-media-overlay">
+                  {item.featured ? (
+                    <span className="mad-case-badge">Flagship partner</span>
+                  ) : (
+                    <span className="mad-case-badge mad-case-badge-soft">Featured partner</span>
+                  )}
+                  <div className="mad-case-media-copy">
+                    <strong>{item.showcaseBrand}</strong>
+                    <span>{item.showcaseLine}</span>
+                  </div>
+                </div>
               </div>
               <div className="mad-case-copy">
                 <p className="mad-eyebrow">{item.eyebrow}</p>

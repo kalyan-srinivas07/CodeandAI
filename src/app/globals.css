@@ -3882,29 +3882,46 @@ textarea.field {
 
 .mad-case-media {
   position: relative;
-  min-height: 240px;
+  isolation: isolate;
+  min-height: 280px;
   overflow: hidden;
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  box-shadow: 0 22px 48px rgba(14, 22, 34, 0.14);
+  border-radius: 1rem;
+  border: 1px solid rgba(16, 24, 32, 0.08);
+  box-shadow:
+    0 28px 60px rgba(14, 22, 34, 0.16),
+    0 2px 0 rgba(255, 255, 255, 0.4) inset;
+  background: #101820;
 }
 
 .mad-case-featured .mad-case-media {
-  min-height: 280px;
-  border-color: rgba(201, 162, 39, 0.55);
-  box-shadow: 0 28px 56px rgba(14, 22, 34, 0.18);
+  min-height: 320px;
+  box-shadow:
+    0 32px 70px rgba(14, 22, 34, 0.2),
+    0 0 0 1px rgba(201, 162, 39, 0.28);
 }
 
 .mad-case-image {
   object-fit: cover;
   object-position: center;
+  transform: scale(1.02);
+}
+
+.mad-case-media-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.05rem 1.1rem 1.15rem;
+  background: linear-gradient(180deg, rgba(8, 14, 24, 0.45) 0%, transparent 42%);
+  pointer-events: none;
 }
 
 .mad-case-badge {
-  position: absolute;
-  left: 0.85rem;
-  top: 0.85rem;
-  z-index: 2;
   padding: 0.35rem 0.65rem;
+  border-radius: 999px;
   background: rgba(16, 24, 32, 0.88);
   color: var(--mad-gold-bright);
   font-size: 0.68rem;
@@ -3912,6 +3929,43 @@ textarea.field {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+
+.mad-case-badge-soft {
+  color: #d7e3f7;
+  background: rgba(16, 24, 32, 0.78);
+}
+
+.mad-case-media-copy {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 15.5rem;
+  margin-top: 0.85rem;
+}
+
+.mad-case-media-dental .mad-case-media-copy strong {
+  color: #f0d78a;
+}
+
+.mad-case-media-legal .mad-case-media-copy strong {
+  color: #c9d8f5;
+}
+
+.mad-case-media-copy strong {
+  font-family: var(--mad-font-display);
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.mad-case-media-copy span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
 
 .mad-case-copy h2 {
   margin: 0;
@@ -4812,11 +4866,19 @@ textarea.field {
   }
 
   .mad-case-media {
-    min-height: 360px;
+    min-height: 400px;
   }
 
   .mad-case-featured .mad-case-media {
-    min-height: 420px;
+    min-height: 460px;
+  }
+
+  .mad-case-media-overlay {
+    padding: 1.25rem 1.3rem 1.35rem;
+  }
+
+  .mad-case-media-copy {
+    max-width: 18rem;
   }
 
   .mad-strip-grid {
