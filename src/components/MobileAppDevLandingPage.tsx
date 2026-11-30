@@ -37,7 +37,25 @@ const services = [
   },
 ];
 
-const featuredCases = [
+type FeaturedCase = {
+  id: string;
+  featured: boolean;
+  eyebrow: string;
+  title: string;
+  copy: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  mobileImage?: string;
+  mobileImageAlt?: string;
+  showcaseBrand: string;
+  showcaseLine: string;
+  metrics?: { value: string; label: string }[];
+  bullets: string[];
+  reverse: boolean;
+};
+
+const featuredCases: FeaturedCase[] = [
   {
     id: "dental",
     featured: true,
@@ -72,11 +90,8 @@ const featuredCases = [
     href: "https://justicehome.in/",
     image: "/mad/mad-legal.jpg",
     imageAlt: "JusticeHome mobile app showcase with dual phone mockups",
-    mobileImage: undefined,
-    mobileImageAlt: undefined,
     showcaseBrand: "JusticeHome",
     showcaseLine: "Case board, documents, and diary for advocate teams",
-    metrics: undefined,
     bullets: [
       "Case and matter tracking with status clarity",
       "Documents, senior diary, and hearing reminders",
@@ -411,7 +426,7 @@ export default function MobileAppDevLandingPage() {
                     <div className="mad-case-pair-mobile">
                       <Image
                         src={item.mobileImage}
-                        alt={item.mobileImageAlt ?? item.imageAlt}
+                        alt={item.mobileImageAlt || item.imageAlt}
                         fill
                         sizes="(max-width: 900px) 40vw, 220px"
                         className="mad-case-image"
