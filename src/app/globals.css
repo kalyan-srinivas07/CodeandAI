@@ -3900,10 +3900,50 @@ textarea.field {
     0 0 0 1px rgba(201, 162, 39, 0.28);
 }
 
+.mad-case-media-pair {
+  background:
+    radial-gradient(circle at 70% 40%, rgba(45, 140, 140, 0.18), transparent 50%),
+    linear-gradient(160deg, #102028 0%, #183038 55%, #101820 100%);
+}
+
+.mad-case-pair {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.mad-case-pair-web,
+.mad-case-pair-mobile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.mad-case-pair-web {
+  inset: 12% 8% 18% 8%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mad-case-pair-mobile {
+  right: 6%;
+  bottom: 7%;
+  width: 34%;
+  aspect-ratio: 9 / 16;
+  border: 2px solid rgba(228, 193, 90, 0.55);
+  border-radius: 1rem;
+  z-index: 2;
+}
+
 .mad-case-image {
   object-fit: cover;
   object-position: center;
   transform: scale(1.02);
+}
+
+.mad-case-pair-web .mad-case-image,
+.mad-case-pair-mobile .mad-case-image {
+  transform: none;
 }
 
 .mad-case-media-overlay {
@@ -4871,6 +4911,16 @@ textarea.field {
 
   .mad-case-featured .mad-case-media {
     min-height: 460px;
+  }
+
+  .mad-case-pair-web {
+    inset: 14% 10% 16% 8%;
+  }
+
+  .mad-case-pair-mobile {
+    width: 30%;
+    right: 5%;
+    bottom: 8%;
   }
 
   .mad-case-media-overlay {

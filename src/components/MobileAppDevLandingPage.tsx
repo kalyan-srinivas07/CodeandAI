@@ -45,10 +45,12 @@ const featuredCases = [
     title: "Galaxy Dental Care — 10 branches, one system",
     copy: "Our flagship dental partnership. We are the software partner for one of Hyderabad’s top dental clinics — powering patients, appointments, treatment plans, billing, inventory, and reporting across a 10-branch network.",
     href: "https://galaxydentalcare.in/",
-    image: "/mad/mad-galaxy-dental-app.jpg",
-    imageAlt: "Dental care mobile app on phone for Galaxy Dental Care",
+    image: "/mad/mad-galaxy-dental-web.jpg",
+    imageAlt: "Galaxy Dental Care clinic web application on laptop",
+    mobileImage: "/mad/mad-galaxy-dental-app.jpg",
+    mobileImageAlt: "Galaxy Dental Care dental mobile app on phone",
     showcaseBrand: "Galaxy Dental Care",
-    showcaseLine: "Dental care mobile app for appointments, patients, and billing",
+    showcaseLine: "Clinic web app + mobile app for appointments, patients, and billing",
     metrics: [
       { value: "10", label: "Branches" },
       { value: "HYD", label: "Hyderabad" },
@@ -70,6 +72,8 @@ const featuredCases = [
     href: "https://justicehome.in/",
     image: "/mad/mad-legal.jpg",
     imageAlt: "JusticeHome mobile app showcase with dual phone mockups",
+    mobileImage: undefined,
+    mobileImageAlt: undefined,
     showcaseBrand: "JusticeHome",
     showcaseLine: "Case board, documents, and diary for advocate teams",
     metrics: undefined,
@@ -389,15 +393,42 @@ export default function MobileAppDevLandingPage() {
             className={`mad-case${item.featured ? " mad-case-featured" : ""}${item.reverse ? " mad-case-reverse" : ""}`}
           >
             <div className="mad-shell mad-case-grid">
-              <div className={`mad-case-media mad-case-media-${item.id}`}>
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 560px"
-                  className="mad-case-image"
-                  priority={item.featured}
-                />
+              <div
+                className={`mad-case-media mad-case-media-${item.id}${item.mobileImage ? " mad-case-media-pair" : ""}`}
+              >
+                {item.mobileImage ? (
+                  <div className="mad-case-pair">
+                    <div className="mad-case-pair-web">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 560px"
+                        className="mad-case-image"
+                        priority={item.featured}
+                      />
+                    </div>
+                    <div className="mad-case-pair-mobile">
+                      <Image
+                        src={item.mobileImage}
+                        alt={item.mobileImageAlt ?? item.imageAlt}
+                        fill
+                        sizes="(max-width: 900px) 40vw, 220px"
+                        className="mad-case-image"
+                        priority={item.featured}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 560px"
+                    className="mad-case-image"
+                    priority={item.featured}
+                  />
+                )}
                 <div className="mad-case-media-overlay">
                   {item.featured ? (
                     <span className="mad-case-badge">Flagship partner</span>
