@@ -3275,33 +3275,49 @@ textarea.field {
 .mad-page {
   --mad-font-display: var(--font-mad-display), sans-serif;
   --mad-font-sans: var(--font-mad-sans), sans-serif;
-  --mad-ink: #101820;
-  --mad-slate: #1c2a3a;
-  --mad-paper: #eef2f6;
-  --mad-mist: #d7dee8;
+  --mad-ink: #0e1622;
+  --mad-slate: #1a2838;
+  --mad-paper: #f3f1eb;
+  --mad-mist: #dcd6cb;
   --mad-gold: #c9a227;
-  --mad-gold-bright: #e0b84a;
+  --mad-gold-bright: #e4c15a;
+  --mad-surface: #fffcf7;
 }
 
 .mad-page {
   color: var(--mad-ink);
-  background: var(--mad-paper);
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201, 162, 39, 0.06), transparent 55%),
+    var(--mad-paper);
   font-family: var(--mad-font-sans);
 }
 
 .mad-shell {
-  width: min(1100px, calc(100% - 2rem));
+  width: min(1120px, calc(100% - 2.25rem));
   margin-inline: auto;
 }
 
 .mad-hero {
   position: relative;
   overflow: hidden;
-  padding: 3.5rem 0 0;
+  padding: 3.75rem 0 0;
   background:
-    linear-gradient(120deg, rgba(201, 162, 39, 0.12), transparent 40%),
-    linear-gradient(180deg, #0f1a28 0%, #162536 55%, #1a2d42 100%);
+    radial-gradient(ellipse 55% 70% at 85% 15%, rgba(201, 162, 39, 0.16), transparent 55%),
+    radial-gradient(ellipse 45% 50% at 10% 80%, rgba(45, 79, 134, 0.28), transparent 50%),
+    linear-gradient(165deg, #0b1420 0%, #132233 48%, #182b40 100%);
   color: #eef2f6;
+}
+
+.mad-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 85%);
+  pointer-events: none;
 }
 
 .mad-hero-band {
@@ -3309,15 +3325,17 @@ textarea.field {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 8px;
-  background: linear-gradient(90deg, var(--mad-gold), #8a7020 40%, transparent 70%);
+  height: 5px;
+  background: linear-gradient(90deg, var(--mad-gold-bright), var(--mad-gold) 35%, transparent 78%);
+  z-index: 2;
 }
 
 .mad-hero-grid {
   position: relative;
+  z-index: 1;
   display: grid;
   gap: 1.75rem;
-  padding: 2.25rem 0 1.75rem;
+  padding: 2.5rem 0 2rem;
   animation: mad-rise 0.65s ease both;
 }
 
@@ -3373,12 +3391,12 @@ textarea.field {
 
 .mad-hero h1 {
   margin: 0;
-  max-width: 16ch;
+  max-width: 18ch;
   font-family: var(--mad-font-display);
-  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
   color: #fff;
 }
 
@@ -3408,19 +3426,21 @@ textarea.field {
 
 .mad-hero-highlight {
   display: grid;
-  gap: 0.25rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid rgba(201, 162, 39, 0.55);
-  border-left: 4px solid var(--mad-gold-bright);
-  background: rgba(201, 162, 39, 0.12);
+  gap: 0.3rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-left: 3px solid var(--mad-gold-bright);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
   color: #eef2f6;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .mad-hero-highlight:hover {
-  background: rgba(201, 162, 39, 0.2);
+  background: rgba(201, 162, 39, 0.14);
   border-color: var(--mad-gold-bright);
+  transform: translateY(-2px);
 }
 
 .mad-hero-highlight-label {
@@ -3453,18 +3473,20 @@ textarea.field {
 
 .mad-hero-topline-gold {
   color: var(--mad-gold-bright);
+  text-wrap: pretty;
 }
 
 .mad-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.15rem;
+  padding: 0.8rem 1.25rem;
   border: 1px solid transparent;
   border-radius: 0.2rem;
   font-family: var(--mad-font-sans);
   font-size: 0.88rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -3528,13 +3550,13 @@ textarea.field {
   display: grid;
   gap: 0.75rem;
   margin: 0;
-  padding: 1.6rem 1.4rem 1.45rem;
-  border: 1px solid rgba(201, 162, 39, 0.45);
-  border-left: 4px solid var(--mad-gold);
-  background: #f7f9fc;
+  padding: 1.7rem 1.5rem 1.55rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-left: 4px solid var(--mad-gold-bright);
+  background: var(--mad-surface);
   color: var(--mad-ink);
-  box-shadow: none;
-  border-radius: 0;
+  box-shadow: 0 20px 50px rgba(5, 12, 28, 0.28);
+  border-radius: 0.15rem;
 }
 
 .mad-form-head {
@@ -3600,7 +3622,7 @@ textarea.field {
 }
 
 .mad-section {
-  padding: 3.5rem 0;
+  padding: 3.75rem 0;
 }
 
 .mad-section h2 {
@@ -3611,6 +3633,7 @@ textarea.field {
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--mad-ink);
+  text-wrap: balance;
 }
 
 .mad-section p {
@@ -3622,7 +3645,7 @@ textarea.field {
 
 .mad-intro {
   background:
-    linear-gradient(180deg, #f7f9fc 0%, #eef2f6 100%);
+    linear-gradient(180deg, #fffcf7 0%, #f3f1eb 100%);
   border-bottom: 1px solid var(--mad-mist);
 }
 
@@ -3657,10 +3680,17 @@ textarea.field {
 
 .mad-process li {
   position: relative;
-  padding: 1.15rem 1.15rem 1.15rem 1.25rem;
+  padding: 1.25rem 1.2rem 1.2rem;
   border: 1px solid var(--mad-mist);
   border-top: 3px solid var(--mad-gold);
-  background: #fff;
+  background: var(--mad-surface);
+  box-shadow: 0 8px 24px rgba(14, 22, 34, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.mad-process li:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 39, 0.45);
 }
 
 .mad-process-step {
@@ -3742,21 +3772,21 @@ textarea.field {
 }
 
 .mad-strip {
-  padding: 2.75rem 0;
+  padding: 3rem 0;
   border-bottom: 1px solid var(--mad-mist);
-  background: #fff;
+  background: var(--mad-surface);
 }
 
 .mad-strip:nth-child(even) {
-  background: #f4f7fb;
+  background: #f0ebe3;
 }
 
 .mad-strip-featured {
   background:
-    linear-gradient(90deg, rgba(201, 162, 39, 0.14), transparent 42%),
-    #fffdf6;
-  border-top: 2px solid var(--mad-gold);
-  border-bottom: 2px solid rgba(201, 162, 39, 0.35);
+    linear-gradient(105deg, rgba(201, 162, 39, 0.12), transparent 38%),
+    var(--mad-surface);
+  border-top: 1px solid rgba(201, 162, 39, 0.45);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
 }
 
 .mad-strip-featured .mad-strip-index {
@@ -4026,10 +4056,6 @@ textarea.field {
   margin-top: 1.75rem;
 }
 
-.mad-faq {
-  background: #fff;
-}
-
 .mad-faq-layout {
   display: grid;
   gap: 1.5rem;
@@ -4040,10 +4066,20 @@ textarea.field {
   gap: 0.5rem;
 }
 
+.mad-faq {
+  background: var(--mad-surface);
+}
+
 .mad-faq-item {
   border: 1px solid var(--mad-mist);
   border-left: 3px solid var(--mad-gold);
-  background: #f7f9fc;
+  background: #faf8f3;
+  transition: border-color 0.2s ease;
+}
+
+.mad-faq-item:hover,
+.mad-faq-item[open] {
+  border-color: rgba(201, 162, 39, 0.45);
 }
 
 .mad-faq-item summary {
