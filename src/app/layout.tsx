@@ -5,7 +5,7 @@ import ConsultationProvider from "@/components/ConsultationProvider";
 import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { GOOGLE_ADS_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -86,19 +86,31 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${syne.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
+      <head>
+        {/* Google tag (GTM-TZCGN6WQ) — once sitewide, immediately after <head> */}
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
-          strategy="afterInteractive"
+          id="gtm-script"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="beforeInteractive"
         />
-        <Script id="google-ads-gtag" strategy="afterInteractive">
+        <Script id="gtm-datalayer" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${GOOGLE_ADS_ID}');
           `}
         </Script>
+      </head>
+      <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
