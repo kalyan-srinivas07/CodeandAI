@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
 
 /**
- * Optional server endpoint when WEB3FORMS_ACCESS_KEY is configured with
- * Web3Forms Pro (server IP allowlisting). Free FormSubmit/Web3Forms must be
- * called from the browser — see src/app/contact/page.tsx.
+ * Contact forms submit from the browser via src/lib/submitInquiry.ts
+ * (Web3Forms / FormSubmit / WhatsApp fallback). Free providers block
+ * server IPs, so this route is intentionally unavailable.
  */
 export async function POST() {
   return NextResponse.json(
     {
       ok: false,
-      error:
-        "Use the contact page form (browser submit). Server-side email providers require a paid plan.",
+      error: "Use the on-page form. Browser submit is required for free email delivery.",
     },
     { status: 405 }
   );

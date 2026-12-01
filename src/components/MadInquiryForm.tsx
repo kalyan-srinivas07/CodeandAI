@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { SITE_EMAIL } from "@/lib/site";
+import { submitInquiry } from "@/lib/submitInquiry";
 
 const projectTypes = [
   "Dental Care App",
@@ -23,8 +23,6 @@ const projectTypes = [
 
 const budgets = ["₹1L – ₹3L", "₹3L – ₹5L", "₹5L – ₹10L", "₹10L+"] as const;
 
-const MAIL_TO = SITE_EMAIL;
-
 export default function MadInquiryForm() {
   const router = useRouter();
   const [sending, setSending] = useState(false);
@@ -44,58 +42,19 @@ export default function MadInquiryForm() {
     const phone = String(data.get("phone") || "").trim();
     const company = String(data.get("company") || "").trim() || "—";
     const subject = "Mobile app development inquiry";
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Company: ${company}`,
-      `Project type: ${projectType || "—"}`,
-      `Budget: ${budget || "—"}`,
-    ].join("\n");
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          company,
-          projectType: projectType || "Not selected",
-          budget: budget || "Not selected",
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-        }),
+      const result = await submitInquiry(subject, {
+        name,
+        email,
+        phone,
+        company,
+        projectType: projectType || "Not selected",
+        budget: budget || "Not selected",
       });
 
-      const result = (await response.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
-      };
-
-      const needsActivation =
-        typeof result.message === "string" &&
-        result.message.toLowerCase().includes("activation");
-
-      if (needsActivation) {
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          "One-time setup: open Gmail (Inbox + Spam), find FormSubmit “Activate Form”, click it, then submit again."
-        );
-      }
-
-      const ok = result.success === true || result.success === "true";
-      if (!response.ok || !ok) {
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          (result.message || "Could not deliver right now.") +
-            " A backup email draft was opened — press Send."
-        );
+      if (!result.ok) {
+        throw new Error(result.error);
       }
 
       form.reset();

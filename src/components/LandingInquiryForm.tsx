@@ -1,9 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { SITE_EMAIL, SITE_URL } from "@/lib/site";
-
-const MAIL_TO = SITE_EMAIL;
+import { submitInquiry } from "@/lib/submitInquiry";
 
 export default function LandingInquiryForm() {
   const [sending, setSending] = useState(false);
@@ -21,63 +19,18 @@ export default function LandingInquiryForm() {
     const phone = String(data.get("phone") || "").trim();
     const subject = String(data.get("subject") || "").trim() || "Website inquiry";
     const message = String(data.get("message") || "").trim();
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "—"}`,
-      `Subject: ${subject}`,
-      "",
-      message,
-    ].join("\n");
-
-    const thankYouUrl =
-      typeof window !== "undefined"
-        ? `${window.location.origin}/thank-you`
-        : `${SITE_URL}/thank-you`;
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          subject,
-          message,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-          _next: thankYouUrl,
-        }),
+      const result = await submitInquiry(subject, {
+        name,
+        email,
+        phone,
+        subject,
+        message,
       });
 
-      const result = (await response.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
-      };
-
-      const needsActivation =
-        typeof result.message === "string" &&
-        result.message.toLowerCase().includes("activation");
-
-      if (needsActivation) {
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          "One-time setup: open Gmail (Inbox + Spam), find FormSubmit “Activate Form”, click it, then submit again."
-        );
-      }
-
-      const ok = result.success === true || result.success === "true";
-      if (!response.ok || !ok) {
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          (result.message || "Could not deliver right now.") +
-            " A backup email draft was opened — press Send."
-        );
+      if (!result.ok) {
+        throw new Error(result.error);
       }
 
       form.reset();

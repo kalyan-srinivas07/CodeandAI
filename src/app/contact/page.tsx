@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { SITE_EMAIL } from "@/lib/site";
+import { submitInquiry } from "@/lib/submitInquiry";
 
 const platforms = [
   "Web app",
@@ -12,7 +14,7 @@ const platforms = [
   "Not sure yet",
 ] as const;
 
-const MAIL_TO = "codeaicloudapp@gmail.com";
+const MAIL_TO = SITE_EMAIL;
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -33,62 +35,18 @@ export default function ContactPage() {
     const company = String(data.get("company") || "").trim() || "—";
     const message = String(data.get("message") || "").trim();
 
-    const subject = "inquiry";
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Company: ${company}`,
-      `Platform: ${platform}`,
-      "",
-      message,
-    ].join("\n");
-
     try {
-      // FormSubmit — no access key. Must run in the browser (free plan blocks server IPs).
-      const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          company,
-          platform,
-          message,
-          _subject: subject,
-          _template: "table",
-          _captcha: "false",
-        }),
+      const result = await submitInquiry("Website inquiry", {
+        name,
+        email,
+        phone,
+        company,
+        platform,
+        message,
       });
 
-      const result = (await response.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
-      };
-
-      const needsActivation =
-        typeof result.message === "string" &&
-        result.message.toLowerCase().includes("activation");
-
-      if (needsActivation) {
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          "One-time setup: open Gmail (Inbox + Spam), find FormSubmit “Activate Form”, click it, then submit again. A backup email draft was opened."
-        );
-      }
-
-      const ok = result.success === true || result.success === "true";
-      if (!response.ok || !ok) {
-        // Guaranteed backup so the inquiry is not lost
-        window.location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
-        throw new Error(
-          (result.message || "Delivery service blocked the request.") +
-            " A backup email draft was opened — press Send in your mail app."
-        );
+      if (!result.ok) {
+        throw new Error(result.error);
       }
 
       setSubmitted(true);
@@ -158,8 +116,8 @@ export default function ContactPage() {
                   Thanks — we&apos;ll be in touch.
                 </h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-mist">
-                  Your {platform.toLowerCase()} inquiry was emailed to {MAIL_TO}.
-                  We typically reply within two business days.
+                  Your {platform.toLowerCase()} inquiry was received. We typically
+                  reply within two business days ({MAIL_TO}).
                 </p>
                 <button
                   type="button"
