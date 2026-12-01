@@ -5,7 +5,14 @@ import ConsultationProvider from "@/components/ConsultationProvider";
 import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { GOOGLE_ADS_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  GOOGLE_ADS_ID,
+  GTM_ID,
+  SITE_HOST,
+  SITE_NAME,
+  SITE_URL,
+  SITE_WWW_HOST,
+} from "@/lib/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -87,27 +94,36 @@ export default function RootLayout({
       className={`${syne.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
-        {/* Google tag (GTM-5NXSTWCL) — once sitewide, immediately after <head> */}
-        <Script
-          id="gtm-script"
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="beforeInteractive"
-        />
-        <Script id="gtm-datalayer" strategy="beforeInteractive">
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        {/* Official GTM bootstrap — single container, first in <head> */}
+        <Script id="gtm-bootstrap" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${GTM_ID}');
           `}
         </Script>
-        {/* Google Ads tag (gtag.js) — AW-18601743945 */}
+        {/* Google Ads Google tag — one gtag.js, domain-linked for tag quality */}
         <Script
           id="google-ads-gtag-js"
           src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
           strategy="beforeInteractive"
         />
         <Script id="google-ads-gtag-config" strategy="beforeInteractive">
-          {`gtag('config', '${GOOGLE_ADS_ID}');`}
+          {`
+            gtag('config', '${GOOGLE_ADS_ID}', {
+              allow_enhanced_conversions: true,
+              linker: {
+                domains: ['${SITE_HOST}', '${SITE_WWW_HOST}']
+              }
+            });
+          `}
         </Script>
       </head>
       <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
