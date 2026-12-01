@@ -3922,7 +3922,7 @@ textarea.field {
 .india-flag-band,
 .mad-hero-band {
   display: block;
-  height: 5px;
+  height: 6px;
   /* Indian flag — saffron, white, India green */
   background: linear-gradient(
     90deg,
@@ -3938,6 +3938,14 @@ textarea.field {
 .india-flag-band {
   width: 100%;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep footer flag visible above sticky mobile bars */
+footer .india-flag-band {
+  position: relative;
+  z-index: 60;
 }
 
 .mad-hero-band {
