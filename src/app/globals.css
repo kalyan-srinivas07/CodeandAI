@@ -2811,12 +2811,66 @@ textarea.field {
   line-height: 1.6;
 }
 
-.landing-focus {
+/* Our Approach dark band — gradient from top; reused on alternate sections */
+.landing-focus,
+.landing-section-alt {
   padding: 4.75rem 0;
   background:
-    radial-gradient(ellipse 48% 55% at 92% 18%, rgba(240, 193, 75, 0.22), transparent 58%),
-    radial-gradient(ellipse 40% 50% at 8% 85%, rgba(53, 92, 155, 0.35), transparent 55%),
-    linear-gradient(150deg, #0a1528 0%, #132748 46%, #1f4578 100%);
+    radial-gradient(ellipse 55% 48% at 18% 0%, rgba(240, 193, 75, 0.24), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 88% 0%, rgba(53, 92, 155, 0.38), transparent 55%),
+    linear-gradient(180deg, #0a1528 0%, #132748 42%, #1f4578 100%);
+  color: #fff;
+}
+
+.landing-section-alt .landing-kicker {
+  color: #f1d27a;
+}
+
+.landing-section-alt h2 {
+  color: #fff;
+}
+
+.landing-section-alt .landing-lead,
+.landing-section-alt .landing-process-lead,
+.landing-section-alt .landing-testimonials-lead,
+.landing-section-alt .landing-work-lead {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.landing-section-alt .landing-tech-grid h3 {
+  color: #fff;
+}
+
+.landing-section-alt .landing-tech-tags span {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.landing-section-alt .landing-kicker-process {
+  color: #f1d27a;
+}
+
+.landing-section-alt .landing-industry-hint,
+.landing-section-alt .landing-industry > p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.landing-section-alt .landing-industry-detail {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.landing-section-alt .landing-industry-detail h3 {
+  color: #fff;
+}
+
+.landing-section-alt .landing-industry-detail p,
+.landing-section-alt .landing-industry-detail li {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.landing-section-alt .landing-process-lead strong {
   color: #fff;
 }
 

@@ -353,11 +353,11 @@ export default function CodeAiCloudLandingPage() {
       </section>
 
       {/* Value cards */}
-      <section className="landing-section" aria-labelledby="why-heading">
+      <section className="landing-section landing-section-alt" aria-labelledby="why-heading">
         <div className="landing-shell">
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker">Why CodeAI Cloud</p>
-            <h2 id="why-heading" className="landing-heading-oneline">
+            <h2 id="why-heading" className="landing-heading-oneline landing-heading-oneline-light">
               Built for businesses that need software that ships.
             </h2>
           </div>
@@ -397,8 +397,10 @@ export default function CodeAiCloudLandingPage() {
         <div className="landing-shell">
           <div className="landing-focus-head">
             <p className="landing-kicker landing-kicker-on-dark landing-kicker-bold">Our Approach</p>
-            <h2 id="approach-heading" className="landing-heading-oneline landing-heading-oneline-light">
-              Focused craft. Faster delivery. Software that creates real business value.
+            <h2 id="approach-heading" className="landing-heading-oneline-light">
+              Focused craft. Faster delivery.
+              <br />
+              Software that creates real business value.
             </h2>
           </div>
           <div className="landing-focus-layout">
@@ -461,11 +463,11 @@ export default function CodeAiCloudLandingPage() {
       </section>
 
       {/* Process */}
-      <section id="process" className="landing-section scroll-mt-24">
+      <section id="process" className="landing-section landing-section-alt scroll-mt-24">
         <div className="landing-shell">
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-process">Process</p>
-            <h2 className="landing-heading-oneline">
+            <h2 className="landing-heading-oneline landing-heading-oneline-light">
               Idea to App Store launch in six structured steps.
             </h2>
             <p className="landing-lead landing-process-lead">
@@ -532,12 +534,14 @@ export default function CodeAiCloudLandingPage() {
       {/* Client Testimonials */}
       <section
         id="testimonials"
-        className="landing-section scroll-mt-24"
+        className="landing-section landing-section-alt scroll-mt-24"
         aria-labelledby="testimonials-heading"
       >
         <div className="landing-shell">
           <div className="landing-section-head">
-            <h2 id="testimonials-heading">Client Testimonials</h2>
+            <h2 id="testimonials-heading" className="landing-heading-oneline-light">
+              Client Testimonials
+            </h2>
             <p className="landing-lead landing-testimonials-lead">
               Honest feedback from partners who use the software every day — clinics, legal teams,
               and founders who needed a clear path from idea to launch.
@@ -618,11 +622,11 @@ export default function CodeAiCloudLandingPage() {
       </section>
 
       {/* Industries */}
-      <section id="industries" className="landing-section landing-section-muted scroll-mt-24">
+      <section id="industries" className="landing-section landing-section-alt scroll-mt-24">
         <div className="landing-shell">
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-bold">Industries</p>
-            <h2 className="landing-heading-oneline">
+            <h2 className="landing-heading-oneline landing-heading-oneline-light">
               Built for teams across growing verticals.
             </h2>
           </div>
