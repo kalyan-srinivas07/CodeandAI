@@ -696,7 +696,6 @@ export default function MobileAppDevLandingPage() {
       />
 
       <section className="mad-hero" aria-labelledby="mad-hero-heading">
-        <div className="mad-hero-band" aria-hidden="true" />
         <div className="mad-shell mad-hero-frame">
           <div className="mad-hero-grid">
             <div className="mad-hero-copy">
@@ -762,6 +761,7 @@ export default function MobileAppDevLandingPage() {
             </a>
           </div>
         </div>
+        <div className="india-flag-band mad-hero-band" aria-hidden="true" />
       </section>
 
       <section className="mad-section mad-intro scroll-mt-24" id="process" aria-labelledby="mad-intro-heading">

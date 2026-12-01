@@ -145,6 +145,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <div className="india-flag-band india-flag-band-fixed" aria-hidden="true" />
           <FloatingContact />
         </ConsultationProvider>
       </body>

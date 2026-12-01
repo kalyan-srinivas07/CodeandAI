@@ -3892,6 +3892,8 @@ textarea.field {
 
 .mad-hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   padding: 5.25rem 0 0;
   background:
@@ -3922,7 +3924,9 @@ textarea.field {
 .india-flag-band,
 .mad-hero-band {
   display: block;
+  width: 100%;
   height: 6px;
+  flex-shrink: 0;
   /* Indian flag — saffron, white, India green */
   background: linear-gradient(
     90deg,
@@ -3935,25 +3939,29 @@ textarea.field {
   );
 }
 
-.india-flag-band {
-  width: 100%;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-/* Keep footer flag visible above sticky mobile bars */
-footer .india-flag-band {
-  position: relative;
-  z-index: 60;
-}
-
-.mad-hero-band {
-  position: absolute;
+.india-flag-band-fixed {
+  position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* Hero section end flag stays with the chips row */
+.mad-hero-band {
+  position: relative;
   z-index: 2;
+}
+
+footer .india-flag-band {
+  display: none; /* fixed bottom band covers every page */
+}
+
+@media (max-width: 640px) {
+  body:has(.mad-page) .india-flag-band-fixed {
+    bottom: 3.15rem;
+  }
 }
 
 .mad-hero-grid {
@@ -6759,13 +6767,12 @@ footer .india-flag-band {
 
   .mad-hero {
     min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     padding-top: 5.5rem;
   }
 
   .mad-hero-frame {
+    flex: 1 1 auto;
     gap: 1.1rem;
     padding-bottom: 1.25rem;
   }
