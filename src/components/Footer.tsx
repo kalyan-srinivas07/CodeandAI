@@ -38,8 +38,8 @@ export default function Footer() {
           </p>
           <ul className="mt-4 space-y-2.5 text-sm text-[#e8eef0]">
             {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-white">
+              <li key={item.id}>
+                <Link href={`/#${item.id}`} className="hover:text-white">
                   {item.label}
                 </Link>
               </li>
@@ -73,6 +73,7 @@ export default function Footer() {
           <p className="font-mono tracking-wide">Android · iOS · Cross-Platform</p>
         </div>
       </div>
+      <div className="india-flag-band" aria-hidden="true" />
     </footer>
   );
 }

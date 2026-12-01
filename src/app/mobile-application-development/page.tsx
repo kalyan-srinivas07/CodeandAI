@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import MobileAppDevLandingPage from "@/components/MobileAppDevLandingPage";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const title = "Mobile Application Development";
+const title = "Mobile App Development Company in Hyderabad";
 const description =
-  "Healthcare apps, dental care clinic software (including Galaxy Dental Care — 10 branches in Hyderabad), and apps for law companies — custom Android and iOS development by CodeAI Cloud.";
+  "CodeAI Cloud builds custom Android, iOS, and cross-platform apps in Hyderabad — healthcare, dental clinic software, law-company apps, and business applications shaped to your needs.";
 
 export const metadata: Metadata = {
   title,

@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { useConsultation } from "@/components/ConsultationProvider";
-import { primaryNav } from "@/data/nav";
+import { primaryNav, primaryNavHref } from "@/data/nav";
+import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const pathname = usePathname();
   const { openConsultation } = useConsultation();
 
   useEffect(() => {
@@ -18,7 +21,7 @@ export default function MobileNav() {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -45,23 +48,31 @@ export default function MobileNav() {
         <nav className="flex min-h-[70dvh] flex-col gap-1 px-5 py-6" aria-label="Mobile">
           {primaryNav.map((link) => (
             <Link
-              key={link.href}
-              href={link.href}
+              key={link.id}
+              href={primaryNavHref(pathname, link.id)}
               className="py-3 text-lg font-medium tracking-tight text-[#062a32]"
               onClick={() => setOpen(false)}
             >
               {link.label}
             </Link>
           ))}
+          <a
+            href={`tel:${SITE_PHONE}`}
+            className="btn-call-today mt-6 w-full"
+            onClick={() => setOpen(false)}
+            aria-label={`Call ${SITE_PHONE_DISPLAY}`}
+          >
+            Call {SITE_PHONE_DISPLAY}
+          </a>
           <button
             type="button"
-            className="btn-learn-more mt-6 w-full"
+            className="btn-learn-more mt-3 w-full"
             onClick={() => {
               setOpen(false);
               openConsultation();
             }}
           >
-            Consultation
+            Get Free Consultation
           </button>
         </nav>
       </div>

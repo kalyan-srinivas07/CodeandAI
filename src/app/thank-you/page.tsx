@@ -15,7 +15,7 @@ export default function ThankYouPage() {
           <Link href="/" className="btn-learn-more">
             Back to Home
           </Link>
-          <Link href="/#contact" className="btn-ghost">
+          <Link href="/mobile-application-development#quote" className="btn-ghost">
             Submit Another Inquiry
           </Link>
         </div>

@@ -1,7 +1,17 @@
+/** Flat primary menu — no dropdowns. */
 export const primaryNav = [
-  { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Process" },
-  { href: "/#work", label: "Our Work" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
+  { id: "services", label: "Services" },
+  { id: "process", label: "Process" },
+  { id: "work", label: "Our Work" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
 ] as const;
+
+/** In-page anchors on MAD; homepage hashes everywhere else. */
+export function primaryNavHref(pathname: string, sectionId: string) {
+  if (pathname === "/mobile-application-development") {
+    return `#${sectionId}`;
+  }
+  return `/#${sectionId}`;
+}

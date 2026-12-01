@@ -7,6 +7,14 @@ export const SITE_PHONE = "+918328670576";
 export const SITE_PHONE_DISPLAY = "+91 8328670576";
 export const SITE_EMAIL = "codeaicloudapp@gmail.com";
 export const SITE_COUNTRY = "IN";
+export const WHATSAPP_NUMBER = SITE_PHONE.replace(/\D/g, "");
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hi CodeAI Cloud, I'm looking for mobile app development services in Hyderabad.";
+
+/** WhatsApp chat link with an optional pre-filled message. */
+export function whatsappHref(message: string = WHATSAPP_DEFAULT_MESSAGE) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 /**
  * Web3Forms access key (public by design — aliases SITE_EMAIL).
  * Override with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY if needed.

@@ -1,57 +1,147 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import MadInquiryForm from "@/components/MadInquiryForm";
 import { madFaqs } from "@/data/mad-faqs";
+import { type IndustryId } from "@/data/mad-industries";
 import {
   SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
   SITE_PHONE_DISPLAY,
   SITE_URL,
+  whatsappHref,
 } from "@/lib/site";
 
-const services = [
+const services: { title: string; stage: string; copy: string; includes: string; icon: ReactNode }[] = [
   {
     title: "Android App Development",
-    copy: "Native and hybrid Android apps built for performance, security, and Play Store readiness.",
+    stage: "Build & release",
+    copy: "Native-quality Android apps engineered for Play Store launch and everyday device coverage.",
+    includes: "Includes Kotlin/Java or hybrid builds, Play Console setup, and device QA.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="7" y="4" width="10" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M10 7h4M9 20v1.5M15 20v1.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     title: "iOS App Development",
-    copy: "Polished iPhone and iPad experiences with store-ready release support.",
+    stage: "Build & release",
+    copy: "Polished iPhone and iPad apps shaped for App Store guidelines and smooth user experience.",
+    includes: "Includes Swift/native or hybrid builds, TestFlight, and store submission support.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="8" y="3" width="8" height="18" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <circle cx="12" cy="17.5" r="0.9" fill="currentColor" />
+      </svg>
+    ),
   },
   {
     title: "Cross-Platform Apps",
-    copy: "Flutter and React Native when a shared codebase ships faster without cutting quality.",
+    stage: "Build faster",
+    copy: "One shared Flutter or React Native codebase to reach Android and iOS without duplicating work.",
+    includes: "Includes shared UI, platform QA, and a single roadmap for both stores.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M4 12h16M12 4c3 3.2 3 13.8 0 16M12 4c-3 3.2-3 13.8 0 16" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    ),
   },
   {
     title: "UI/UX Design",
-    copy: "Clear flows and modern interfaces that make complex products easy to use.",
+    stage: "Design",
+    copy: "Interactive screens and flows that make complex product ideas easy to use before development starts.",
+    includes: "Includes wireframes, clickable prototypes, and approved UI handoff.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M7 9h10M7 12h7M7 15h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     title: "Custom Business Apps",
-    copy: "Operations, workflows, and customer platforms built for real teams.",
+    stage: "Discover → Build",
+    copy: "Internal and customer-facing systems built around real operations — not generic templates.",
+    includes: "Includes workflow mapping, role-based access, and integrations your team needs.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 18V8l8-4 8 4v10l-8 4-8-4z" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M12 4v16M4 8l8 4 8-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    ),
   },
   {
     title: "Maintenance & Support",
-    copy: "Updates, monitoring, and improvements that keep your app reliable after launch.",
+    stage: "Launch → Grow",
+    copy: "Keep the product stable after go-live with updates, monitoring, and planned improvements.",
+    includes: "Includes bug fixes, OS updates, store compliance, and feature iterations.",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 13.8 7.8 16l.8-4.7L5.2 8l4.7-.7L12 3z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
   },
 ];
+
+const platformCompare = [
+  {
+    id: "android",
+    title: "Android",
+    bestFor: "Broad India & global reach",
+    reach: "Largest device base — strong for mass-market and regional users",
+    timeline: "Native focus can take longer if iOS is also required",
+    cost: "Single-platform build is efficient; dual-native costs more",
+    performance: "Excellent native speed, hardware access, and Play Store control",
+  },
+  {
+    id: "ios",
+    title: "iOS",
+    bestFor: "Premium UX & App Store users",
+    reach: "High-value users on iPhone/iPad with strong retention patterns",
+    timeline: "Polished native delivery; dual-native extends the schedule",
+    cost: "Focused iOS build is efficient; pairing with Android raises budget",
+    performance: "Top-tier smoothness, security, and App Store standards",
+  },
+  {
+    id: "cross",
+    title: "Cross-Platform",
+    bestFor: "Speed + both stores",
+    reach: "Android and iOS from one product roadmap",
+    timeline: "Usually fastest path when both platforms are needed",
+    cost: "Best cost efficiency for dual-store launches",
+    performance: "Near-native with Flutter/React Native for most business apps",
+  },
+] as const;
 
 type FeaturedCase = {
   id: string;
   featured: boolean;
   eyebrow: string;
+  brand: string;
+  brandMark: "dental" | "legal";
   title: string;
-  copy: string;
   href: string;
   image: string;
   imageAlt: string;
-  mobileImage?: string;
-  mobileImageAlt?: string;
-  showcaseBrand: string;
-  showcaseLine: string;
+  mobileImage: string;
+  mobileImageAlt: string;
+  previewLabel: string;
   metrics?: { value: string; label: string }[];
-  bullets: string[];
+  problem: string;
+  solution: string;
+  outcomes: string[];
   reverse: boolean;
 };
 
@@ -59,128 +149,375 @@ const featuredCases: FeaturedCase[] = [
   {
     id: "dental",
     featured: true,
-    eyebrow: "Flagship partner · Dental · Hyderabad",
-    title: "Galaxy Dental Care — 10 branches, one system",
-    copy: "Our flagship dental partnership. We are the software partner for one of Hyderabad’s top dental clinics — powering patients, appointments, treatment plans, billing, inventory, and reporting across a 10-branch network.",
+    eyebrow: "Client project · Dental · Hyderabad",
+    brand: "Galaxy Dental Care",
+    brandMark: "dental",
+    title: "10 branches, one clinic system",
     href: "https://galaxydentalcare.in/",
     image: "/mad/mad-galaxy-dental-web.jpg",
-    imageAlt: "Galaxy Dental Care clinic web application on laptop",
+    imageAlt: "Galaxy Dental Care clinic web application preview",
     mobileImage: "/mad/mad-galaxy-dental-app.jpg",
-    mobileImageAlt: "Galaxy Dental Care dental mobile app on phone",
-    showcaseBrand: "Galaxy Dental Care",
-    showcaseLine: "Clinic web app + mobile app for appointments, patients, and billing",
+    mobileImageAlt: "Galaxy Dental Care mobile app preview",
+    previewLabel: "Web + mobile clinic software",
     metrics: [
       { value: "10", label: "Branches" },
       { value: "HYD", label: "Hyderabad" },
       { value: "Live", label: "In production" },
     ],
-    bullets: [
-      "Patients, appointments, and treatment plans across locations",
-      "Billing, inventory, and branch-level reporting",
-      "Production software for a 10-branch Hyderabad network",
+    problem:
+      "Multi-branch dental operations were split across locations — patients, billing, inventory, and reporting lacked one shared system.",
+    solution:
+      "A unified clinic platform for appointments, treatment plans, billing, inventory, and branch reporting across the Hyderabad network.",
+    outcomes: [
+      "10 Hyderabad branches connected on one production system",
+      "Day-to-day clinic operations in one place",
+      "Branch-level visibility for leadership",
     ],
     reverse: false,
   },
   {
     id: "legal",
     featured: false,
-    eyebrow: "Also featured · Law companies",
-    title: "JusticeHome — advocate practice tools that stay clear",
-    copy: "Working with one of the top advocate practices. Case files, documents, diaries, and assignments without chasing papers across desks.",
+    eyebrow: "Client project · Law companies",
+    brand: "JusticeHome",
+    brandMark: "legal",
+    title: "Advocate practice tools that stay clear",
     href: "https://justicehome.in/",
     image: "/mad/mad-justicehome-web.jpg",
-    imageAlt: "JusticeHome practice web application on laptop",
+    imageAlt: "JusticeHome practice web application preview",
     mobileImage: "/mad/mad-justicehome-app.jpg",
-    mobileImageAlt: "JusticeHome advocate mobile app on phone",
-    showcaseBrand: "JusticeHome",
-    showcaseLine: "Practice web app + mobile app for cases, documents, and diary",
-    bullets: [
-      "Case and matter tracking with status clarity",
-      "Documents, senior diary, and hearing reminders",
-      "Team assignments built for real chambers",
+    mobileImageAlt: "JusticeHome advocate mobile app preview",
+    previewLabel: "Web + mobile practice software",
+    problem:
+      "Case files, documents, diaries, and assignments lived across desks and chats — hard to track what was due and who owned it.",
+    solution:
+      "Practice software for case tracking, documents, senior diary, hearing reminders, and team assignments in one workflow.",
+    outcomes: [
+      "Clearer case and document visibility",
+      "Senior diary and hearings in one flow",
+      "Less time chasing files across desks",
     ],
     reverse: true,
   },
 ];
 
-const industryGrid = [
+function CaseBrandMark({ mark }: { mark: "dental" | "legal" }) {
+  if (mark === "dental") {
+    return (
+      <span className="mad-case-brand-mark mad-case-brand-mark-dental" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="19" fill="#0f766e" />
+          <path
+            d="M20 10c-3.2 0-5.5 2.4-5.5 5.6 0 4.4 2.4 8.2 5.5 12.4 3.1-4.2 5.5-8 5.5-12.4C25.5 12.4 23.2 10 20 10z"
+            fill="#ecfdf8"
+          />
+          <path d="M17.2 16.2h5.6M20 14.4v8.2" stroke="#0f766e" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </span>
+    );
+  }
+
+  return (
+    <span className="mad-case-brand-mark mad-case-brand-mark-legal" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="19" fill="#14284b" />
+        <path d="M20 9v4M12 15h16" stroke="#e4c15a" strokeWidth="2" strokeLinecap="round" />
+        <path d="M14 15c0 4 2.5 6.5 6 6.5s6-2.5 6-6.5" fill="none" stroke="#eef2f6" strokeWidth="1.8" />
+        <path d="M20 21.5V29M15 29h10" stroke="#e4c15a" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
+const industryGrid: {
+  id: IndustryId;
+  title: string;
+  tone: string;
+  summary: string;
+  points: string[];
+  icon: ReactNode;
+}[] = [
   {
     id: "healthcare",
     title: "Healthcare",
-    line: "Clinics, OPD, and care-team workflows",
-    image: "/mad/mad-healthcare.jpg",
-    imageAlt: "Healthcare clinic mobile app UI mockup",
+    tone: "teal",
+    summary: "Mobile apps that keep clinics and care teams in sync.",
+    points: ["Appointments & OPD queues", "Patient updates on the go", "Care-team coordination"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="8" width="20" height="16" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M16 12v8M12 16h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     id: "commerce",
     title: "Retail & Commerce",
-    line: "Catalog, cart, payments, and orders",
-    image: "/mad/mad-commerce.jpg",
-    imageAlt: "Ecommerce shopping mobile app UI mockup",
+    tone: "coral",
+    summary: "Sell and fulfill faster with shopper-ready mobile flows.",
+    points: ["Catalogs & carts", "Secure payments", "Order tracking"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M8 10h16l-1.5 12H9.5L8 10z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M12 14v2.5M20 14v2.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     id: "startups",
     title: "Startups & MVPs",
-    line: "Focused first releases that ship fast",
-    image: "/mad/mad-startup.jpg",
-    imageAlt: "Startup MVP mobile app UI mockup",
+    tone: "gold",
+    summary: "Ship a focused first release that proves the idea.",
+    points: ["Lean MVP scope", "Fast demo cycles", "Ready to grow"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M10 22l6-14 6 14H10z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M16 14v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     id: "education",
     title: "Education & EdTech",
-    line: "Courses, batches, quizzes, and fees",
-    image: "/mad/mad-education.jpg",
-    imageAlt: "EdTech learning mobile app UI mockup",
+    tone: "indigo",
+    summary: "Learning apps for batches, content, and fees in one place.",
+    points: ["Courses & batches", "Quizzes & progress", "Fee reminders"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 13l10-5 10 5-10 5L6 13z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 15.5V21c2.2 1.4 9.8 1.4 12 0v-5.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    ),
   },
   {
     id: "real-estate",
     title: "Real Estate",
-    line: "Listings, leads, and site visits",
-    image: "/mad/mad-realty.jpg",
-    imageAlt: "Real estate listings mobile app UI mockup",
+    tone: "navy",
+    summary: "Help brokers and buyers move from listing to visit faster.",
+    points: ["Property listings", "Lead capture", "Site-visit schedules"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 14l10-7 10 7v11H6V14z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M13 25v-7h6v7" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    ),
   },
   {
     id: "logistics",
     title: "Logistics & Field",
-    line: "Dispatch, tracking, and proof of delivery",
-    image: "/mad/mad-logistics.jpg",
-    imageAlt: "Logistics delivery tracking mobile app UI mockup",
+    tone: "emerald",
+    summary: "Field apps that keep dispatch, tracking, and delivery clear.",
+    points: ["Live dispatch", "Route tracking", "Proof of delivery"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 18h14v5H5zM19 14h6l3 4v5h-9v-9z" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="10" cy="24" r="2" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="23" cy="24" r="2" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    ),
   },
   {
     id: "business",
     title: "Internal Business",
-    line: "Approvals, tasks, and team dashboards",
-    image: "/mad/mad-business.jpg",
-    imageAlt: "Internal business operations mobile app UI mockup",
+    tone: "slate",
+    summary: "Internal tools that replace chats and spreadsheets.",
+    points: ["Approvals & tasks", "Team dashboards", "Ops workflows"],
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="8" width="20" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 20V14M16 20v-8M22 20v-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
   },
 ];
+
+function openConsultationForIndustry(industryId: IndustryId) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("industry", industryId);
+  url.hash = "contact";
+  window.history.pushState({}, "", `${url.pathname}?${url.searchParams.toString()}#contact`);
+  window.dispatchEvent(new CustomEvent("mad-industry-selected", { detail: industryId }));
+
+  const formAnchor = document.getElementById("contact") ?? document.getElementById("quote");
+  formAnchor?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 const testimonials = [
   {
+    id: "galaxy",
     quote:
       "Our clinic management system changed how we run day to day — patients, billing, inventory, and reports in one place. The team understood dental operations and delivered software we actually use.",
-    name: "Clinic Leadership",
-    role: "Galaxy Dental Care",
+    name: "Dr. Sudhakar Rao Malapati",
+    designation: "Founder & Oral and Maxillofacial Surgeon",
+    organization: "Galaxy Dental Care",
+    context: "10-branch dental network · Hyderabad",
+    takeaway: "Clinic network system",
     href: "https://galaxydentalcare.in/",
+    featured: true,
   },
   {
+    id: "justice",
     quote:
       "JusticeHome gave our advocates a clear way to manage cases, documents, internal communication, and the senior diary. We can see assignments and events without chasing files across desks.",
-    name: "Practice Team",
-    role: "JusticeHome",
+    name: "B. Shashidhar",
+    designation: "Founder-Director & Advocate",
+    organization: "JusticeHome",
+    context: "Advocate practice · Hyderabad",
+    takeaway: "Legal practice system",
     href: "https://justicehome.in/",
+    featured: false,
   },
 ];
 
-const techBadges = [
-  "Flutter",
-  "React Native",
-  "Kotlin",
-  "Swift",
-  "Next.js",
-  "Node.js",
-  "Firebase",
-  "AWS",
+const techCategories: {
+  id: string;
+  title: string;
+  blurb: string;
+  items: { name: string; icon: ReactNode }[];
+}[] = [
+  {
+    id: "mobile",
+    title: "Mobile Development",
+    blurb: "Native and cross-platform stacks we use to ship Android and iOS apps.",
+    items: [
+      {
+        name: "Flutter",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.2 3.2H8.6L3 8.8l2.8 2.8 11.2-8.4H14.2z" fill="#46D1FD" />
+            <path d="M14.2 12.4H8.6l-2.8 2.8 2.8 2.8 8.4-5.6h-2.8z" fill="#46D1FD" />
+            <path d="M8.6 21l2.8-2.8 2.8 2.8H8.6z" fill="#01579B" />
+            <path d="M11.4 18.2l2.8-2.8 2.8 2.8-2.8 2.8-2.8-2.8z" fill="#027DFD" />
+          </svg>
+        ),
+      },
+      {
+        name: "React Native",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="2.1" fill="#61DAFB" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.6" fill="none" stroke="#61DAFB" strokeWidth="1.4" />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="9"
+              ry="3.6"
+              fill="none"
+              stroke="#61DAFB"
+              strokeWidth="1.4"
+              transform="rotate(60 12 12)"
+            />
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="9"
+              ry="3.6"
+              fill="none"
+              stroke="#61DAFB"
+              strokeWidth="1.4"
+              transform="rotate(120 12 12)"
+            />
+          </svg>
+        ),
+      },
+      {
+        name: "Kotlin",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h8.4L4 12.4V4z" fill="#7F52FF" />
+            <path d="M12.4 4L4 12.4 4 20l8.2-8.2L20 4h-7.6z" fill="#C711E1" />
+            <path d="M4 20l8.2-8.2L20 20H4z" fill="#E24462" />
+          </svg>
+        ),
+      },
+      {
+        name: "Swift",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#F05138" />
+            <path
+              d="M16.8 16.6c-1.5 1.4-3.5 2.2-5.5 2.1-2.4-.1-4.5-1.4-5.6-3.4 1.3.9 2.8 1.4 4.3 1.4 1.8 0 3.5-.6 4.8-1.8.1-.1.6-.6.8-.8-1.7 1-3.7 1.2-5.6.6 2.2-.3 4.2-1.5 5.5-3.4.6-.8 1-1.7 1.2-2.7-1.3 1.5-3 2.6-4.9 3.1-.1 0-.9.2-1.3.2 2.1-1.3 3.6-3.3 4.1-5.7-.1.1-.3.3-.4.4-1.7 1.8-3.7 3.3-5.9 4.4-1.3.6-2.6 1-4 1.1 2.4-1.5 4.5-3.4 6.1-5.7.8-1.1 1.4-2.3 1.8-3.6-2.1 1.5-3.9 3.4-5.3 5.5C5.4 9.5 4.5 11 4 12.6c2.2-1.4 5.1-3.8 6.8-5.5-1.6 2.4-3.8 4.4-6.3 5.8-.4.2-.6.4-.9.6 3.2 3.7 8.1 5.6 12.7 4.7.5-.1 1.4-.4 1.9-.7.4-.2.8-.4 1.1-.7-.6.1-1.2.1-1.5.1z"
+              fill="#fff"
+            />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend & Cloud",
+    blurb: "APIs, data, and cloud services that keep apps reliable after launch.",
+    items: [
+      {
+        name: "Node.js",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.4l8.2 4.7v9.5L12 21.4l-8.2-4.8V7.1L12 2.4z"
+              fill="none"
+              stroke="#539E43"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M10.2 9.2c0-.9.7-1.5 2-1.5 1.1 0 1.8.5 2.1 1.3l-1.2.5c-.2-.4-.5-.6-.9-.6-.5 0-.8.2-.8.6 0 .4.3.6 1 .8l.5.2c1.2.4 1.8 1 1.8 2.1 0 1.2-.9 1.9-2.3 1.9-1.4 0-2.3-.7-2.5-1.7l1.3-.5c.2.6.6.9 1.2.9.5 0 .9-.3.9-.7 0-.4-.2-.6-.9-.8l-.5-.2c-1.2-.4-1.7-1-1.7-2.1z"
+              fill="#539E43"
+            />
+          </svg>
+        ),
+      },
+      {
+        name: "Firebase",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.8 17.8L9.1 4.6c.1-.6.9-.8 1.3-.3l2.4 2.9-5.9 10.6z" fill="#FFA000" />
+            <path d="M6.8 17.8l1.5-9.3L15.4 17.8H6.8z" fill="#F57C00" />
+            <path d="M6.8 17.8l8.6 0 2.1-1.2c.5-.3.5-1 0-1.3L12.8 7.2 6.8 17.8z" fill="#FFCA28" />
+            <path d="M9.1 4.6L7.4 8.5l1.7-1.2 2.4-2.9c-.4-.5-1.2-.4-1.3.2z" fill="#DD2C00" />
+          </svg>
+        ),
+      },
+      {
+        name: "AWS",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6.8 14.8c.3.2.7.2 1 .1 1.5-.8 3.4-1.4 5.3-1.4 1.4 0 3 .3 4.4.9.3.1.6 0 .8-.2.2-.2.2-.5 0-.7-1.1-1.3-3.6-2.1-5.3-2.1-2.3 0-4.5.7-6.1 1.9-.1.1-.2.3-.2.4 0 .1 0 .2.1.3v.8z"
+              fill="#FF9900"
+            />
+            <path
+              d="M17.4 13.2c-.2-.2-.5-.2-.7 0l-.5.4c-.1.1-.1.3 0 .4.9.8 1.1 1.5.4 2.1-.2.2-.2.4 0 .6l.4.3c.2.1.4.1.6-.1 1.4-1.3 1.1-2.7-.2-3.7z"
+              fill="#252F3E"
+            />
+            <path
+              d="M8.2 8.4h1.3l1.1 4.2h.1l1.4-4.2H13l-2.1 5.6H9.6L8.2 8.4zm6.3 0h2.4c1.1 0 1.9.3 2.4.8.4.4.6 1 .6 1.7 0 .8-.3 1.4-.8 1.9-.6.5-1.4.8-2.5.8h-1V14h-1.1V8.4zm1.1 1v2.3h.9c.7 0 1.2-.1 1.5-.4.3-.3.5-.7.5-1.2 0-.5-.2-.8-.5-1-.3-.2-.8-.3-1.4-.3h-1z"
+              fill="#252F3E"
+            />
+          </svg>
+        ),
+      },
+    ],
+  },
+  {
+    id: "web",
+    title: "Web Platforms",
+    blurb: "Product sites and admin experiences that sit beside the mobile apps.",
+    items: [
+      {
+        name: "Next.js",
+        icon: (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.2" fill="#111" />
+            <path
+              d="M13.4 7.4h1.4v6.5c0 2-1.1 3.2-3.1 3.2-1.1 0-1.9-.4-2.5-1l.9-1c.4.4.9.7 1.5.7.9 0 1.4-.6 1.4-1.7V7.4h.4z"
+              fill="#fff"
+            />
+            <path d="M8.2 16.6l7.8-9.2h1.5L9.7 16.6H8.2z" fill="#fff" />
+          </svg>
+        ),
+      },
+    ],
+  },
 ];
 
 const trustItems = [
@@ -192,6 +529,74 @@ const trustItems = [
   "React Native",
 ];
 
+const processSteps = [
+  {
+    step: "01",
+    tone: "discover",
+    title: "Discover",
+    outcome: "Requirement scoping",
+    copy: "We clarify goals, users, and must-haves — you get a clear scope and estimate before build starts.",
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M20 20l6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        <path d="M11 14h6M14 11v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    step: "02",
+    tone: "design",
+    title: "Design",
+    outcome: "Interactive UI/UX screens",
+    copy: "Flows and clickable screens shaped around real workflows — you review and approve before development.",
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="7" width="20" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 12h12M10 16h8M10 20h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    step: "03",
+    tone: "build",
+    title: "Build",
+    outcome: "Sprint builds with testing",
+    copy: "Android, iOS, or cross-platform delivery in short sprints — demos, QA, and working builds every cycle.",
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M8 22V10l8-4 8 4v12l-8 4-8-4z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M16 6v20M8 10l8 4 8-4" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    ),
+  },
+  {
+    step: "04",
+    tone: "launch",
+    title: "Launch",
+    outcome: "Store launch + support",
+    copy: "Play Store and App Store release, handoff, and post-launch support so your app stays stable after go-live.",
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M8 22l8-14 8 14H8z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M16 12v6M16 21.5v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+] as const;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -199,9 +604,9 @@ const jsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/mobile-application-development#webpage`,
       url: `${SITE_URL}/mobile-application-development`,
-      name: `Mobile Application Development · ${SITE_NAME}`,
+      name: `Mobile App Development Company in Hyderabad · ${SITE_NAME}`,
       description:
-        "Healthcare apps, dental care clinic software, and apps for law companies — custom Android, iOS, and cross-platform development by CodeAI Cloud.",
+        "CodeAI Cloud builds custom Android, iOS, and cross-platform mobile apps in Hyderabad — healthcare, dental, legal, and business applications.",
       isPartOf: { "@id": `${SITE_URL}/#website` },
     },
     {
@@ -219,83 +624,66 @@ const jsonLd = {
   ],
 };
 
-function HeroProductCard({
-  href,
-  tone,
-  label,
-  title,
-  sub,
-  stat,
-  statLabel,
-  webImage,
-  webAlt,
-  mobileImage,
-  mobileAlt,
-}: {
-  href: string;
-  tone: "dental" | "legal";
-  label: string;
-  title: string;
-  sub?: string;
-  stat: string;
-  statLabel: string;
-  webImage: string;
-  webAlt: string;
-  mobileImage: string;
-  mobileAlt: string;
-}) {
-  return (
-    <a href={href} className={`mad-hero-product mad-hero-product-${tone}`}>
-      <div className="mad-hero-product-meta">
-        <p className="mad-hero-product-label">{label}</p>
-        <p className="mad-hero-product-title">{title}</p>
-        {sub ? <p className="mad-hero-product-sub">{sub}</p> : null}
-        <div className="mad-hero-product-stat">
-          <strong>{stat}</strong>
-          <span>{statLabel}</span>
-        </div>
-      </div>
-      <div className="mad-hero-product-stage" aria-hidden="true">
-        <div className="mad-hero-product-web">
-          <Image src={webImage} alt={webAlt} fill sizes="(max-width: 900px) 70vw, 280px" />
-        </div>
-        <div className="mad-hero-product-mobile">
-          <Image src={mobileImage} alt={mobileAlt} fill sizes="(max-width: 900px) 30vw, 110px" />
-        </div>
-      </div>
-    </a>
-  );
-}
+const heroPlatforms = [
+  {
+    label: "Android",
+    icon: (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="14" y="16" width="20" height="22" rx="4" fill="currentColor" opacity="0.18" />
+        <path
+          d="M18 14c0-3.3 2.7-6 6-6s6 2.7 6 6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="20.5" cy="24" r="1.6" fill="currentColor" />
+        <circle cx="27.5" cy="24" r="1.6" fill="currentColor" />
+        <path d="M14 30h20M19 38v4M29 38v4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M12 11l3.2 4.2M36 11l-3.2 4.2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "iOS",
+    icon: (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="15" y="8" width="18" height="32" rx="5" fill="currentColor" opacity="0.16" />
+        <rect x="15" y="8" width="18" height="32" rx="5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        <circle cx="24" cy="34.5" r="1.8" fill="currentColor" />
+        <path d="M21 11.5h6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Cross-platform",
+    icon: (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="14" fill="currentColor" opacity="0.14" />
+        <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        <path
+          d="M10 24h28M24 10c4.5 4.8 4.5 23.2 0 28M24 10c-4.5 4.8-4.5 23.2 0 28"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <rect x="20" y="18" width="8" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="2" />
+      </svg>
+    ),
+  },
+] as const;
 
-function HeroPhones() {
+function HeroPlatformIcons() {
   return (
-    <div className="mad-hero-products">
-      <HeroProductCard
-        href="#dental"
-        tone="dental"
-        label="Galaxy Dental Care"
-        title="10 branches"
-        sub="Hyderabad · Live"
-        stat="10"
-        statLabel="Clinic network"
-        webImage="/mad/mad-galaxy-dental-web.jpg"
-        webAlt="Galaxy Dental Care clinic web application on laptop"
-        mobileImage="/mad/mad-galaxy-dental-app.jpg"
-        mobileAlt="Galaxy Dental Care dental mobile app on phone"
-      />
-      <HeroProductCard
-        href="#legal"
-        tone="legal"
-        label="JusticeHome"
-        title="Matters live"
-        stat="36"
-        statLabel="Open cases"
-        webImage="/mad/mad-justicehome-web.jpg"
-        webAlt="JusticeHome practice web application on laptop"
-        mobileImage="/mad/mad-justicehome-app.jpg"
-        mobileAlt="JusticeHome advocate mobile app on phone"
-      />
-    </div>
+    <ul className="mad-hero-icons" aria-label="Platforms we build for">
+      {heroPlatforms.map((item) => (
+        <li key={item.label} className="mad-hero-icon-card">
+          <span className="mad-hero-icon-mark">{item.icon}</span>
+          <span className="mad-hero-icon-label">{item.label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -307,145 +695,127 @@ export default function MobileAppDevLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="mad-hero">
+      <section className="mad-hero" aria-labelledby="mad-hero-heading">
         <div className="mad-hero-band" aria-hidden="true" />
-        <div className="mad-shell mad-hero-grid">
-          <div className="mad-hero-form-wrap">
-            <MadInquiryForm />
-          </div>
+        <div className="mad-shell mad-hero-frame">
+          <div className="mad-hero-grid">
+            <div className="mad-hero-copy">
+              <h1 id="mad-hero-heading">
+                <span className="mad-hero-title-main">Mobile App Development Company</span>
+                <span className="mad-hero-title-place">in Hyderabad</span>
+              </h1>
+              <p className="mad-hero-lead">
+                <strong>CodeAI Cloud</strong> builds custom Android, iOS, and cross-platform apps —
+                from first idea to store launch.
+              </p>
 
-          <div className="mad-hero-copy">
-            <h1>
-              Affordable mobile apps
-              <span className="mad-hero-accent"> built to ship</span>
-            </h1>
-            <div className="mad-hero-intro">
-              <p className="mad-hero-topline mad-hero-topline-gold">
-                Flagship partner: Galaxy Dental Care — software for one of Hyderabad&apos;s top
-                dental clinics, across 10 branches.
-              </p>
-              <p className="mad-hero-topline mad-hero-topline-soft">
-                We keep a minimal client list on purpose. Galaxy is our standout dental engagement;
-                we also build apps for law companies through JusticeHome with the same focused
-                model.
-              </p>
+              <HeroPlatformIcons />
+
+              <div className="mad-hero-highlights">
+                <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured">
+                  <span className="mad-hero-highlight-label">Client project · Dental · Hyderabad</span>
+                  <strong>Galaxy Dental Care</strong>
+                  <span>
+                    10-branch clinic software — patients, billing, inventory, and reporting in one
+                    system.
+                  </span>
+                </a>
+                <a href="#legal" className="mad-hero-highlight mad-hero-highlight-secondary">
+                  <span className="mad-hero-highlight-label">Client project · Law companies</span>
+                  <strong>JusticeHome</strong>
+                  <span>Advocate practice apps — cases, documents, and diary.</span>
+                </a>
+              </div>
             </div>
 
-            <HeroPhones />
-
-            <div className="mad-hero-highlights">
-              <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured">
-                <span className="mad-hero-highlight-label">Flagship · Dental · Hyderabad</span>
-                <strong>Galaxy Dental Care</strong>
-                <span>
-                  10-branch clinic network — patients, billing, inventory, and reporting in one
-                  production system.
-                </span>
-                <span className="mad-hero-highlight-meta">
-                  <span>10 branches</span>
-                  <span>Hyderabad</span>
-                  <span>Live partner</span>
-                </span>
-              </a>
-              <a href="#legal" className="mad-hero-highlight mad-hero-highlight-secondary">
-                <span className="mad-hero-highlight-label">Also · Law companies</span>
-                <strong>JusticeHome</strong>
-                <span>
-                  Apps for one of the top advocate practices — cases, documents, and diary.
-                </span>
-              </a>
+            <div className="mad-hero-form-wrap scroll-mt-24" id="contact">
+              <MadInquiryForm />
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="mad-proof" aria-label="Trusted partners and platforms">
-        <div className="mad-shell mad-proof-row">
-          <a
-            href="https://galaxydentalcare.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mad-proof-chip mad-proof-chip-featured"
-          >
-            Galaxy Dental Care · 10 branches
-          </a>
-          {trustItems
-            .filter((item) => item !== "Galaxy Dental Care")
-            .map((item) => (
-              <span key={item} className="mad-proof-chip">
-                {item}
-              </span>
-            ))}
-          <a href={`tel:${SITE_PHONE}`} className="mad-proof-chip mad-proof-chip-cta">
-            Call {SITE_PHONE_DISPLAY}
-          </a>
-          <a
-            href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mad-proof-chip mad-proof-chip-cta"
-          >
-            WhatsApp
-          </a>
-        </div>
-      </section>
-
-      <section className="mad-section mad-intro" aria-labelledby="mad-intro-heading">
-        <div className="mad-shell">
-          <div className="mad-intro-head">
-            <p className="mad-eyebrow">How we work</p>
-            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
-            <p className="mad-intro-lead">
-              We have <strong className="mad-text-gold">minimal clients</strong> by design — not a
-              long roster. Our flagship dental partnership is{" "}
-              <strong className="mad-text-gold">Galaxy Dental Care</strong> — one of Hyderabad&apos;s
-              top dental clinics, with <strong className="mad-text-gold">10 branches</strong> on a
-              shared production system. We also support a leading advocate practice via JusticeHome.
-              More industries sit in a compact grid below. Scoped delivery, regular demos, and an
-              affordable path from discovery to launch.
-            </p>
-          </div>
-
-          <ol className="mad-process">
-            <li>
-              <span className="mad-process-step" aria-hidden="true">
-                01
-              </span>
-              <h3>Discover</h3>
-              <p>Goals, users, and scope — a clear brief before a single screen is built.</p>
-            </li>
-            <li>
-              <span className="mad-process-step" aria-hidden="true">
-                02
-              </span>
-              <h3>Design</h3>
-              <p>Flows and UI shaped around real clinic and practice workflows.</p>
-            </li>
-            <li>
-              <span className="mad-process-step" aria-hidden="true">
-                03
-              </span>
-              <h3>Build</h3>
-              <p>Android, iOS, or cross-platform with solid backends you can extend.</p>
-            </li>
-            <li>
-              <span className="mad-process-step" aria-hidden="true">
-                04
-              </span>
-              <h3>Launch</h3>
-              <p>Store release, handoff, and focused support after go-live.</p>
-            </li>
-          </ol>
-
-          <div className="mad-intro-cta">
-            <a href="#quote" className="mad-btn mad-btn-solid">
-              Book a Discovery Call
+          <div className="mad-hero-proof" aria-label="Clients, platforms, and contact">
+            <a
+              href="https://galaxydentalcare.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mad-proof-chip mad-proof-chip-featured"
+            >
+              Galaxy Dental Care · 10 branches
+            </a>
+            {trustItems
+              .filter((item) => item !== "Galaxy Dental Care")
+              .map((item) => (
+                <span key={item} className="mad-proof-chip">
+                  {item}
+                </span>
+              ))}
+            <a href={`tel:${SITE_PHONE}`} className="mad-proof-chip mad-proof-chip-cta">
+              Call {SITE_PHONE_DISPLAY}
+            </a>
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mad-proof-chip mad-proof-chip-cta"
+            >
+              WhatsApp
             </a>
           </div>
         </div>
       </section>
 
-      <section className="mad-cases" aria-label="Featured client work">
+      <section className="mad-section mad-intro scroll-mt-24" id="process" aria-labelledby="mad-intro-heading">
+        <div className="mad-shell">
+          <div className="mad-intro-head">
+            <p className="mad-eyebrow">How we work</p>
+            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
+            <p className="mad-intro-lead">
+              We are a <strong className="mad-text-gold">mobile app development service provider</strong>{" "}
+              focused on clear scope and production delivery. Example client work includes{" "}
+              <strong className="mad-text-gold">Galaxy Dental Care</strong> — one of Hyderabad&apos;s
+              top dental clinics, with <strong className="mad-text-gold">10 branches</strong> on a
+              shared system we built — and advocate practice software via JusticeHome. More industries
+              sit in a compact grid below. Scoped delivery, regular demos, and an affordable path from
+              discovery to launch.
+            </p>
+          </div>
+
+          <div className="mad-process-board">
+            <div className="mad-process-board-head">
+              <p className="mad-process-board-kicker">Step-by-step delivery</p>
+              <p className="mad-process-board-title">Idea → Design → Build → Launch</p>
+            </div>
+            <ol className="mad-process">
+              {processSteps.map((item, index) => (
+                <li key={item.step} className={`mad-process-item mad-process-${item.tone}`}>
+                  <div className="mad-process-node" aria-hidden="true">
+                    <span className="mad-process-icon">{item.icon}</span>
+                    <span className="mad-process-badge">{item.step}</span>
+                    {index < processSteps.length - 1 ? (
+                      <span className="mad-process-connector" />
+                    ) : null}
+                  </div>
+                  <div className="mad-process-body">
+                    <span className="mad-process-step">Step {item.step}</span>
+                    <h3>{item.title}</h3>
+                    <p className="mad-process-outcome">{item.outcome}</p>
+                    <p>{item.copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mad-intro-cta">
+            <a href="#contact" className="mad-btn mad-btn-discovery">
+              Book a Discovery Call
+            </a>
+            <p className="mad-intro-cta-note">Ready to discuss your app idea? We usually reply within one business day.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mad-cases scroll-mt-24" id="work" aria-label="Featured client work">
         {featuredCases.map((item) => (
           <article
             key={item.id}
@@ -453,60 +823,58 @@ export default function MobileAppDevLandingPage() {
             className={`mad-case${item.featured ? " mad-case-featured" : ""}${item.reverse ? " mad-case-reverse" : ""}`}
           >
             <div className="mad-shell mad-case-grid">
-              <div
-                className={`mad-case-media mad-case-media-${item.id}${item.mobileImage ? " mad-case-media-pair" : ""}`}
-              >
-                {item.mobileImage ? (
-                  <div className="mad-case-pair">
-                    <div className="mad-case-pair-web">
+              <div className={`mad-case-media mad-case-media-${item.id}`}>
+                <div className="mad-case-media-chrome">
+                  <span className="mad-case-badge">Client project</span>
+                  <span className="mad-case-preview-label">{item.previewLabel}</span>
+                </div>
+                <div className="mad-case-pair">
+                  <div className="mad-case-pair-web">
+                    <span className="mad-case-device-bar" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <div className="mad-case-device-screen">
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
                         fill
-                        sizes="(max-width: 900px) 100vw, 560px"
+                        sizes="(max-width: 900px) 92vw, 560px"
                         className="mad-case-image"
-                        priority={item.featured}
-                      />
-                    </div>
-                    <div className="mad-case-pair-mobile">
-                      <Image
-                        src={item.mobileImage}
-                        alt={item.mobileImageAlt || item.imageAlt}
-                        fill
-                        sizes="(max-width: 900px) 40vw, 220px"
-                        className="mad-case-image"
+                        quality={72}
                         priority={item.featured}
                       />
                     </div>
                   </div>
-                ) : (
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    sizes="(max-width: 900px) 100vw, 560px"
-                    className="mad-case-image"
-                    priority={item.featured}
-                  />
-                )}
-                <div className="mad-case-media-overlay">
-                  {item.featured ? (
-                    <span className="mad-case-badge">Flagship partner</span>
-                  ) : (
-                    <span className="mad-case-badge mad-case-badge-soft">Featured partner</span>
-                  )}
-                  <div className="mad-case-media-copy">
-                    <strong>{item.showcaseBrand}</strong>
-                    <span>{item.showcaseLine}</span>
+                  <div className="mad-case-pair-mobile">
+                    <div className="mad-case-device-screen mad-case-device-screen-mobile">
+                      <Image
+                        src={item.mobileImage}
+                        alt={item.mobileImageAlt}
+                        fill
+                        sizes="(max-width: 900px) 34vw, 220px"
+                        className="mad-case-image"
+                        quality={70}
+                        priority={item.featured}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
+
               <div className="mad-case-copy">
                 <p className="mad-eyebrow">{item.eyebrow}</p>
-                <h2>{item.title}</h2>
-                <p>{item.copy}</p>
+                <div className="mad-case-brand">
+                  <CaseBrandMark mark={item.brandMark} />
+                  <div>
+                    <p className="mad-case-brand-name">{item.brand}</p>
+                    <h2>{item.title}</h2>
+                  </div>
+                </div>
+
                 {item.metrics ? (
-                  <ul className="mad-case-metrics" aria-label="Galaxy Dental Care highlights">
+                  <ul className="mad-case-metrics" aria-label={`${item.brand} highlights`}>
                     {item.metrics.map((metric) => (
                       <li key={metric.label}>
                         <strong>{metric.value}</strong>
@@ -515,13 +883,28 @@ export default function MobileAppDevLandingPage() {
                     ))}
                   </ul>
                 ) : null}
-                <ul className="mad-content-points">
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
+
+                <div className="mad-case-story">
+                  <div>
+                    <p className="mad-case-story-label">Problem</p>
+                    <p>{item.problem}</p>
+                  </div>
+                  <div>
+                    <p className="mad-case-story-label">Solution</p>
+                    <p>{item.solution}</p>
+                  </div>
+                  <div>
+                    <p className="mad-case-story-label">Key outcomes</p>
+                    <ul className="mad-case-outcomes">
+                      {item.outcomes.map((outcome) => (
+                        <li key={outcome}>{outcome}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
                 <div className="mad-case-actions">
-                  <a href="#quote" className="mad-btn mad-btn-solid">
+                  <a href="#contact" className="mad-btn mad-btn-solid">
                     {item.featured ? "Discuss a Dental Clinic App" : "Discuss a Similar App"}
                   </a>
                   <a
@@ -530,7 +913,7 @@ export default function MobileAppDevLandingPage() {
                     rel="noopener noreferrer"
                     className="mad-btn mad-btn-line-dark"
                   >
-                    Visit {item.id === "dental" ? "Galaxy Dental Care" : "JusticeHome"}
+                    Visit {item.brand}
                   </a>
                 </div>
               </div>
@@ -541,95 +924,182 @@ export default function MobileAppDevLandingPage() {
 
       <section className="mad-section mad-industry-grid-section" aria-labelledby="mad-industries-heading">
         <div className="mad-shell">
-          <div className="mad-section-head mad-section-head-light">
-            <p className="mad-eyebrow">More industries</p>
-            <h2 id="mad-industries-heading">Apps across growing verticals</h2>
-            <p>
-              Beyond dental and law, we build focused products for clinics, commerce, startups, and
-              operations teams.
-            </p>
+          <div className="mad-industry-board">
+            <div className="mad-section-head mad-section-head-light mad-industry-board-head">
+              <p className="mad-eyebrow">More industries</p>
+              <h2 id="mad-industries-heading">Apps across growing verticals</h2>
+              <p>
+                Beyond dental and law, we build practical Android, iOS, and cross-platform apps for
+                clinics, commerce, startups, education, property, logistics, and internal teams —
+                tap a vertical to start a consultation already aimed at that industry.
+              </p>
+            </div>
+
+            <ul className="mad-industry-grid">
+              {industryGrid.map((item) => (
+                <li key={item.id} id={item.id}>
+                  <a
+                    href={`?industry=${item.id}#contact`}
+                    className={`mad-industry-tile mad-industry-${item.tone}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openConsultationForIndustry(item.id);
+                    }}
+                  >
+                    <span className="mad-industry-tile-visual" aria-hidden="true">
+                      <span className="mad-industry-tile-glow" />
+                      <span className="mad-industry-tile-icon">{item.icon}</span>
+                    </span>
+                    <span className="mad-industry-tile-copy">
+                      <strong>{item.title}</strong>
+                      <span className="mad-industry-tile-summary">{item.summary}</span>
+                      <span className="mad-industry-tile-points">
+                        {item.points.map((point) => (
+                          <span key={point}>{point}</span>
+                        ))}
+                      </span>
+                      <span className="mad-industry-tile-cta">Get a free estimate →</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="mad-industry-grid">
-            {industryGrid.map((item) => (
-              <li key={item.id}>
-                <a href="#quote" className="mad-industry-tile" id={item.id}>
-                  <span className="mad-industry-tile-media">
-                    <Image
-                      src={item.image}
-                      alt={item.imageAlt}
-                      fill
-                      sizes="(max-width: 700px) 100vw, 280px"
-                    />
-                  </span>
-                  <span className="mad-industry-tile-copy">
-                    <strong>{item.title}</strong>
-                    <span>{item.line}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <section className="mad-section mad-services" id="services" aria-labelledby="mad-services-heading">
+      <section className="mad-section mad-services scroll-mt-24" id="services" aria-labelledby="mad-services-heading">
         <div className="mad-shell">
           <div className="mad-section-head">
             <p className="mad-eyebrow mad-eyebrow-on-dark">What we deliver</p>
             <h2 id="mad-services-heading">End-to-end mobile application development</h2>
             <p>
-              Android, iOS, cross-platform, UI/UX, and ongoing support — one team from kickoff to
-              launch.
+              Six focused services across the app lifecycle — from design and build to store launch
+              and ongoing support. Portfolio mockups stay in Our Work; this grid stays scannable.
             </p>
           </div>
-          <ol className="mad-service-list">
+
+          <ol className="mad-service-grid">
             {services.map((service, index) => (
-              <li key={service.title}>
-                <span className="mad-service-num" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{service.title}</h3>
-                  <p>{service.copy}</p>
+              <li key={service.title} className="mad-service-card">
+                <div className="mad-service-card-top">
+                  <span className="mad-service-icon" aria-hidden="true">
+                    {service.icon}
+                  </span>
+                  <span className="mad-service-num">{String(index + 1).padStart(2, "0")}</span>
                 </div>
+                <p className="mad-service-stage">{service.stage}</p>
+                <h3>{service.title}</h3>
+                <p>{service.copy}</p>
+                <p className="mad-service-includes">{service.includes}</p>
               </li>
             ))}
           </ol>
+
+          <div className="mad-platform-compare" aria-labelledby="mad-platform-heading">
+            <div className="mad-platform-compare-head">
+              <p className="mad-eyebrow mad-eyebrow-on-dark">Choose your path</p>
+              <h3 id="mad-platform-heading">Android vs iOS vs Cross-Platform</h3>
+              <p>
+                A quick breakdown of audience reach, timeline/cost efficiency, and performance — so
+                you can pick the fit before we scope the build.
+              </p>
+            </div>
+            <ul className="mad-platform-cards">
+              {platformCompare.map((item) => (
+                <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
+                  <p className="mad-platform-name">{item.title}</p>
+                  <p className="mad-platform-best">{item.bestFor}</p>
+                  <dl className="mad-platform-facts">
+                    <div>
+                      <dt>Audience reach</dt>
+                      <dd>{item.reach}</dd>
+                    </div>
+                    <div>
+                      <dt>Timeline</dt>
+                      <dd>{item.timeline}</dd>
+                    </div>
+                    <div>
+                      <dt>Cost efficiency</dt>
+                      <dd>{item.cost}</dd>
+                    </div>
+                    <div>
+                      <dt>Performance</dt>
+                      <dd>{item.performance}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="mad-services-cta">
-            <a href="#quote" className="mad-btn mad-btn-solid-gold">
+            <a href="#contact" className="mad-btn mad-btn-solid-gold">
               Start Your App Project
             </a>
           </div>
         </div>
       </section>
 
-      <section className="mad-section mad-testimonials" aria-labelledby="mad-testimonials-heading">
+      <section
+        className="mad-section mad-testimonials scroll-mt-24"
+        id="testimonials"
+        aria-labelledby="mad-testimonials-heading"
+      >
         <div className="mad-shell">
           <div className="mad-section-head mad-section-head-light">
             <p className="mad-eyebrow">Social proof</p>
             <h2 id="mad-testimonials-heading">What partners say when the software ships</h2>
+            <p>
+              Feedback from the people who run the systems — named partners, clear roles, and the
+              workflows they use every day.
+            </p>
           </div>
           <ul className="mad-testimonial-grid">
-            {testimonials.map((item) => (
-              <li key={item.role}>
-                <blockquote
-                  className={
-                    item.role === "Galaxy Dental Care" ? "mad-testimonial-featured" : undefined
-                  }
-                >
-                  {item.role === "Galaxy Dental Care" ? (
-                    <p className="mad-testimonial-kicker">Flagship partner</p>
-                  ) : null}
-                  <p>“{item.quote}”</p>
-                  <footer>
-                    <strong>{item.name}</strong>
-                    <a href={item.href} target="_blank" rel="noopener noreferrer">
-                      {item.role}
-                    </a>
-                  </footer>
-                </blockquote>
-              </li>
-            ))}
+            {testimonials.map((item) => {
+              const initials = item.name
+                .split(/\s+/)
+                .filter((part) => /^[A-Za-z]/.test(part) && !/^Dr\.?$/i.test(part))
+                .slice(0, 2)
+                .map((part) => part[0])
+                .join("")
+                .toUpperCase();
+
+              return (
+                <li key={item.id}>
+                  <figure
+                    className={
+                      item.featured
+                        ? "mad-testimonial-card mad-testimonial-featured"
+                        : "mad-testimonial-card"
+                    }
+                  >
+                    <div className="mad-testimonial-card-top">
+                      <span className="mad-testimonial-takeaway">{item.takeaway}</span>
+                      {item.featured ? (
+                        <span className="mad-testimonial-kicker">Client project</span>
+                      ) : null}
+                    </div>
+                    <blockquote>
+                      <p>“{item.quote}”</p>
+                    </blockquote>
+                    <figcaption className="mad-testimonial-person">
+                      <span className="mad-testimonial-avatar" aria-hidden="true">
+                        {initials}
+                      </span>
+                      <span className="mad-testimonial-meta">
+                        <strong>{item.name}</strong>
+                        <span>{item.designation}</span>
+                        <a href={item.href} target="_blank" rel="noopener noreferrer">
+                          {item.organization}
+                        </a>
+                        <span className="mad-testimonial-context">{item.context}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -639,26 +1109,58 @@ export default function MobileAppDevLandingPage() {
           <div className="mad-section-head mad-section-head-light">
             <p className="mad-eyebrow">Stack</p>
             <h2 id="mad-tech-heading">Modern tools for mobile and cloud products</h2>
+            <p>
+              Technologies we use across the app lifecycle — grouped so you can see the mobile,
+              backend, and web pieces at a glance.
+            </p>
           </div>
-          <ul className="mad-tech-badges">
-            {techBadges.map((badge) => (
-              <li key={badge}>{badge}</li>
+          <div className="mad-tech-categories">
+            {techCategories.map((category) => (
+              <section
+                key={category.id}
+                className="mad-tech-category"
+                aria-labelledby={`mad-tech-${category.id}`}
+              >
+                <div className="mad-tech-category-head">
+                  <h3 id={`mad-tech-${category.id}`}>{category.title}</h3>
+                  <p>{category.blurb}</p>
+                </div>
+                <ul className="mad-tech-badges">
+                  {category.items.map((item) => (
+                    <li key={item.name}>
+                      <span className="mad-tech-icon" aria-hidden="true">
+                        {item.icon}
+                      </span>
+                      <span>{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <section className="mad-section mad-faq" id="faq" aria-labelledby="mad-faq-heading">
+      <section className="mad-section mad-faq scroll-mt-24" id="faq" aria-labelledby="mad-faq-heading">
         <div className="mad-shell mad-faq-layout">
-          <div>
+          <div className="mad-faq-intro">
             <p className="mad-eyebrow">FAQ</p>
             <h2 id="mad-faq-heading">Frequently asked questions</h2>
+            <p>
+              Straight answers on cost, ownership, store launch, integrations, security, and
+              support — tap a question to expand.
+            </p>
           </div>
           <div className="mad-faq-list">
             {madFaqs.map((item, index) => (
-              <details key={item.q} className="mad-faq-item" open={index === 0}>
+              <details
+                key={item.q}
+                className="mad-faq-item"
+                open={index === 0}
+                name="mad-faq"
+              >
                 <summary>
-                  <span>{item.q}</span>
+                  <span className="mad-faq-question">{item.q}</span>
                   <span className="mad-faq-icon" aria-hidden="true" />
                 </summary>
                 <p>{item.a}</p>
@@ -669,39 +1171,121 @@ export default function MobileAppDevLandingPage() {
       </section>
 
       <section className="mad-section mad-bottom-cta" aria-labelledby="mad-bottom-heading">
-        <div className="mad-shell mad-bottom-inner">
-          <p className="mad-brand mad-brand-light">{SITE_NAME}</p>
-          <h2 id="mad-bottom-heading">Ready to build your mobile application?</h2>
-          <p>
-            Free consultation and a clear path from idea to launch — Android, iOS, or
-            cross-platform.
-          </p>
-          <div className="mad-hero-actions">
-            <a href="#quote" className="mad-btn mad-btn-solid-gold">
+        <div className="mad-shell mad-bottom-panel">
+          <div className="mad-bottom-copy">
+            <p className="mad-eyebrow mad-eyebrow-on-dark">Next step</p>
+            <h2 id="mad-bottom-heading">Let&apos;s discuss your mobile app requirements</h2>
+            <p>
+              Share your idea, audience, and must-have features — we&apos;ll help you choose
+              Android, iOS, or cross-platform and outline a clear path from consultation to
+              launch.
+            </p>
+            <a href="#contact" className="mad-btn mad-btn-cta-primary">
               Get Free Consultation
             </a>
-            <a
-              href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mad-btn mad-btn-line"
-            >
-              WhatsApp
-            </a>
-            <a href={`mailto:${SITE_EMAIL}`} className="mad-btn mad-btn-line">
-              Email
-            </a>
+          </div>
+
+          <div className="mad-bottom-contact" aria-label="Direct contact options">
+            <p className="mad-bottom-contact-label">Or reach us directly</p>
+            <ul className="mad-bottom-contact-list">
+              <li>
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mad-bottom-contact-link"
+                >
+                  <span className="mad-bottom-contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M12 3.2c-4.8 0-8.7 3.8-8.7 8.5 0 1.5.4 2.9 1.1 4.1L3.2 20.8l5.2-1.4c1.2.6 2.5 1 3.9 1 4.8 0 8.7-3.8 8.7-8.5S16.8 3.2 12 3.2z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <path
+                        d="M9.2 9.1c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.4c-.1.1-.2.3 0 .5.3.5 1 1.3 1.9 1.9.4.3.7.2.9 0l.5-.6c.1-.2.4-.2.6-.1l1.7.7c.2.1.4.3.3.6v.5c0 .2 0 .4-.2.6-.4.5-1.1.8-1.8.8-1.7 0-4.1-1.4-5.6-3.2-1.1-1.3-1.5-2.7-1.5-3.7 0-.7.3-1.4.8-1.8z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>WhatsApp</strong>
+                    <span>Chat with the team</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE_EMAIL}`} className="mad-bottom-contact-link">
+                  <span className="mad-bottom-contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect
+                        x="3.5"
+                        y="5.5"
+                        width="17"
+                        height="13"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                      />
+                      <path
+                        d="M4.2 7.2L12 12.4l7.8-5.2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Email</strong>
+                    <span>{SITE_EMAIL}</span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${SITE_PHONE}`} className="mad-bottom-contact-link">
+                  <span className="mad-bottom-contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M8.2 4.8h2.3l1 3.2-1.5 1c.8 1.5 2 2.7 3.5 3.5l1-1.5 3.2 1v2.3c0 .6-.4 1.1-1 1.2-6.2.9-11.3-4.2-10.4-10.4.1-.6.6-1 1.2-1.1.2 0 .5 0 .7.1z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>Call</strong>
+                    <span>{SITE_PHONE_DISPLAY}</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <div className="mad-sticky-cta" aria-label="Quick actions">
-        <a href="#quote">Get consultation</a>
+        <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <a href={`tel:${SITE_PHONE}`}>Call</a>
+        <a href="#contact">Get consultation</a>
       </div>
 
-      <p className="mad-seo-note">
-        <Link href="/">Back to {SITE_NAME} home</Link>
-      </p>
+      <footer className="mad-page-footer">
+        <div className="mad-shell mad-page-footer-inner">
+          <p>
+            <Link href="/">Back to {SITE_NAME} home</Link>
+          </p>
+          <p className="mad-page-footer-note">
+            Direct contact preferred — WhatsApp, email, or phone above.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

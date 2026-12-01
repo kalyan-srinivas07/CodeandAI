@@ -1,16 +1,14 @@
-import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
-
-const whatsappHref = `https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`;
+import { SITE_PHONE, SITE_PHONE_DISPLAY, whatsappHref } from "@/lib/site";
 
 export default function FloatingContact() {
   return (
     <div className="site-floating" aria-label="Quick contact">
       <a
-        href={whatsappHref}
+        href={whatsappHref()}
         target="_blank"
         rel="noopener noreferrer"
         className="site-floating-btn site-floating-wa"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat on WhatsApp about mobile app development in Hyderabad"
         title="WhatsApp"
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">

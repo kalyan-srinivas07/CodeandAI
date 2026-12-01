@@ -1,4 +1,4 @@
-import { SITE_PHONE, WEB3FORMS_ACCESS_KEY } from "@/lib/site";
+import { WEB3FORMS_ACCESS_KEY, whatsappHref } from "@/lib/site";
 
 export type InquiryFields = Record<string, string>;
 
@@ -14,9 +14,8 @@ function buildBodyLines(fields: InquiryFields): string {
 }
 
 function openWhatsAppInquiry(subject: string, fields: InquiryFields) {
-  const phone = SITE_PHONE.replace(/\D/g, "");
   const text = [`*${subject}*`, "", buildBodyLines(fields)].join("\n");
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  window.open(whatsappHref(text), "_blank", "noopener,noreferrer");
 }
 
 async function fetchWithTimeout(
