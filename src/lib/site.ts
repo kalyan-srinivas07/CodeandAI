@@ -9,3 +9,5 @@ export const SITE_EMAIL = "codeaicloudapp@gmail.com";
 export const SITE_COUNTRY = "IN";
 /** Google Tag Manager container ID */
 export const GTM_ID = "GTM-TZCGN6WQ";
+/** Google Ads / gtag conversion ID */
+export const GOOGLE_ADS_ID = "AW-18601743945";

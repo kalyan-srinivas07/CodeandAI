@@ -5,7 +5,7 @@ import ConsultationProvider from "@/components/ConsultationProvider";
 import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import { GOOGLE_ADS_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const syne = Syne({
@@ -99,6 +99,15 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
           `}
+        </Script>
+        {/* Google Ads tag (gtag.js) — AW-18601743945 */}
+        <Script
+          id="google-ads-gtag-js"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+          strategy="beforeInteractive"
+        />
+        <Script id="google-ads-gtag-config" strategy="beforeInteractive">
+          {`gtag('config', '${GOOGLE_ADS_ID}');`}
         </Script>
       </head>
       <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
