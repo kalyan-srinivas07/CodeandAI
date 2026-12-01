@@ -1,25 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
-import { SITE_EMAIL } from "@/lib/site";
-
-const appTypes = [
-  "Android App",
-  "iOS App",
-  "Cross-Platform App",
-  "Custom Business Application",
-  "UI/UX Design",
-  "Not sure yet",
-] as const;
+import { SITE_EMAIL, SITE_URL } from "@/lib/site";
 
 const MAIL_TO = SITE_EMAIL;
 
 export default function LandingInquiryForm() {
-  const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [appType, setAppType] = useState<(typeof appTypes)[number]>("Android App");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,22 +18,24 @@ export default function LandingInquiryForm() {
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
-    const phone = String(data.get("phone") || "").trim() || "—";
-    const company = String(data.get("company") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const subject = String(data.get("subject") || "").trim() || "Website inquiry";
     const message = String(data.get("message") || "").trim();
-    const subject = "inquiry";
     const bodyLines = [
       `Name: ${name}`,
       `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Company: ${company}`,
-      `App type: ${appType}`,
+      `Phone: ${phone || "—"}`,
+      `Subject: ${subject}`,
       "",
       message,
     ].join("\n");
 
+    const thankYouUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/thank-you`
+        : `${SITE_URL}/thank-you`;
+
     try {
-      // FormSubmit — no access key. First submit sends a one-time Activate Form email.
       const response = await fetch(`https://formsubmit.co/ajax/${MAIL_TO}`, {
         method: "POST",
         headers: {
@@ -56,12 +46,12 @@ export default function LandingInquiryForm() {
           name,
           email,
           phone,
-          company,
-          appType,
+          subject,
           message,
           _subject: subject,
           _template: "table",
           _captcha: "false",
+          _next: thankYouUrl,
         }),
       });
 
@@ -91,59 +81,74 @@ export default function LandingInquiryForm() {
       }
 
       form.reset();
-      router.push("/thank-you");
+      window.location.assign("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
-    } finally {
       setSending(false);
     }
   }
 
   return (
-    <form className="landing-form" onSubmit={handleSubmit}>
-      <div className="landing-form-grid">
-        <label>
-          <span>Full Name</span>
-          <input name="name" required placeholder="Your name" />
+    <form className="landing-form wpforms-like" onSubmit={handleSubmit} noValidate={false}>
+      <div className="wpforms-field">
+        <label htmlFor="landing-name">
+          Name <span className="wpforms-required">*</span>
         </label>
-        <label>
-          <span>Phone Number</span>
-          <input name="phone" type="tel" required placeholder="8328670576" />
-        </label>
-        <label>
-          <span>Email Address</span>
-          <input name="email" type="email" required placeholder="you@company.com" />
-        </label>
-        <label>
-          <span>Company Name</span>
-          <input name="company" required placeholder="Company name" />
-        </label>
+        <input id="landing-name" name="name" required autoComplete="name" placeholder="Your name" />
       </div>
 
-      <label className="landing-form-full">
-        <span>Type of Application</span>
-        <select
-          name="appType"
-          value={appType}
-          onChange={(e) => setAppType(e.target.value as (typeof appTypes)[number])}
-        >
-          {appTypes.map((type) => (
-            <option key={type} value={type}>
-              {type}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="wpforms-field">
+        <label htmlFor="landing-email">
+          Email <span className="wpforms-required">*</span>
+        </label>
+        <input
+          id="landing-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@company.com"
+        />
+      </div>
 
-      <label className="landing-form-full">
-        <span>Inquiry Description</span>
+      <div className="wpforms-field">
+        <label htmlFor="landing-phone">
+          Phone <span className="wpforms-required">*</span>
+        </label>
+        <input
+          id="landing-phone"
+          name="phone"
+          type="tel"
+          required
+          autoComplete="tel"
+          placeholder="+91 8328670576"
+        />
+      </div>
+
+      <div className="wpforms-field">
+        <label htmlFor="landing-subject">
+          Subject <span className="wpforms-required">*</span>
+        </label>
+        <input
+          id="landing-subject"
+          name="subject"
+          required
+          placeholder="App idea, consultation, or project inquiry"
+        />
+      </div>
+
+      <div className="wpforms-field">
+        <label htmlFor="landing-message">
+          Message <span className="wpforms-required">*</span>
+        </label>
         <textarea
+          id="landing-message"
           name="message"
           required
           rows={5}
           placeholder="Tell us about your app idea, goals, and timeline"
         />
-      </label>
+      </div>
 
       {error ? (
         <p className="landing-form-error" role="alert">
@@ -151,8 +156,8 @@ export default function LandingInquiryForm() {
         </p>
       ) : null}
 
-      <button type="submit" className="btn-learn-more" disabled={sending}>
-        {sending ? "Sending…" : "Submit Inquiry"}
+      <button type="submit" className="wpforms-submit" disabled={sending}>
+        {sending ? "Sending…" : "Submit"}
       </button>
     </form>
   );

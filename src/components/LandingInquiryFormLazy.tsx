@@ -10,36 +10,38 @@ const LandingInquiryForm = dynamic(() => import("@/components/LandingInquiryForm
 
 function FormPlaceholder() {
   return (
-    <div className="landing-form" aria-busy="true">
-      <div className="landing-form-grid">
+    <div className="landing-form wpforms-like" aria-busy="true">
+      <div className="wpforms-field">
         <label>
-          <span>Full Name</span>
-          <input disabled placeholder="Your name" />
+          Name <span className="wpforms-required">*</span>
         </label>
-        <label>
-          <span>Phone Number</span>
-          <input disabled placeholder="8328670576" />
-        </label>
-        <label>
-          <span>Email Address</span>
-          <input disabled placeholder="you@company.com" />
-        </label>
-        <label>
-          <span>Company Name</span>
-          <input disabled placeholder="Company name" />
-        </label>
+        <input disabled placeholder="Your name" />
       </div>
-      <label className="landing-form-full">
-        <span>Type of Application</span>
-        <select disabled>
-          <option>Android App</option>
-        </select>
-      </label>
-      <label className="landing-form-full">
-        <span>Inquiry Description</span>
+      <div className="wpforms-field">
+        <label>
+          Email <span className="wpforms-required">*</span>
+        </label>
+        <input disabled placeholder="you@company.com" />
+      </div>
+      <div className="wpforms-field">
+        <label>
+          Phone <span className="wpforms-required">*</span>
+        </label>
+        <input disabled placeholder="+91 8328670576" />
+      </div>
+      <div className="wpforms-field">
+        <label>
+          Subject <span className="wpforms-required">*</span>
+        </label>
+        <input disabled placeholder="App idea, consultation, or project inquiry" />
+      </div>
+      <div className="wpforms-field">
+        <label>
+          Message <span className="wpforms-required">*</span>
+        </label>
         <textarea disabled rows={5} placeholder="Tell us about your app idea, goals, and timeline" />
-      </label>
-      <button type="button" className="btn-learn-more" disabled>
+      </div>
+      <button type="button" className="wpforms-submit" disabled>
         Loading form…
       </button>
     </div>

@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { useConsultation } from "@/components/ConsultationProvider";
 import { primaryNav } from "@/data/nav";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const { openConsultation } = useConsultation();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -51,13 +53,16 @@ export default function MobileNav() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/#contact"
+          <button
+            type="button"
             className="btn-learn-more mt-6 w-full"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              openConsultation();
+            }}
           >
-            Get Free Consultation
-          </Link>
+            Consultation
+          </button>
         </nav>
       </div>
     </div>

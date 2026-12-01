@@ -219,39 +219,82 @@ const jsonLd = {
   ],
 };
 
+function HeroProductCard({
+  href,
+  tone,
+  label,
+  title,
+  sub,
+  stat,
+  statLabel,
+  webImage,
+  webAlt,
+  mobileImage,
+  mobileAlt,
+}: {
+  href: string;
+  tone: "dental" | "legal";
+  label: string;
+  title: string;
+  sub?: string;
+  stat: string;
+  statLabel: string;
+  webImage: string;
+  webAlt: string;
+  mobileImage: string;
+  mobileAlt: string;
+}) {
+  return (
+    <a href={href} className={`mad-hero-product mad-hero-product-${tone}`}>
+      <div className="mad-hero-product-meta">
+        <p className="mad-hero-product-label">{label}</p>
+        <p className="mad-hero-product-title">{title}</p>
+        {sub ? <p className="mad-hero-product-sub">{sub}</p> : null}
+        <div className="mad-hero-product-stat">
+          <strong>{stat}</strong>
+          <span>{statLabel}</span>
+        </div>
+      </div>
+      <div className="mad-hero-product-stage" aria-hidden="true">
+        <div className="mad-hero-product-web">
+          <Image src={webImage} alt={webAlt} fill sizes="(max-width: 900px) 70vw, 280px" />
+        </div>
+        <div className="mad-hero-product-mobile">
+          <Image src={mobileImage} alt={mobileAlt} fill sizes="(max-width: 900px) 30vw, 110px" />
+        </div>
+      </div>
+    </a>
+  );
+}
+
 function HeroPhones() {
   return (
-    <div className="mad-phones" aria-hidden="true">
-      <div className="mad-phone mad-phone-primary">
-        <div className="mad-phone-screen mad-phone-screen-dental">
-          <p className="mad-phone-label">Galaxy Dental Care</p>
-          <p className="mad-phone-title">10 branches</p>
-          <p className="mad-phone-sub">Hyderabad · Live</p>
-          <div className="mad-phone-stat">
-            <strong>10</strong>
-            <span>Clinic network</span>
-          </div>
-          <div className="mad-phone-bars">
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
-      <div className="mad-phone mad-phone-secondary">
-        <div className="mad-phone-screen mad-phone-screen-legal">
-          <p className="mad-phone-label">JusticeHome</p>
-          <p className="mad-phone-title">Matters live</p>
-          <div className="mad-phone-stat mad-phone-stat-alt">
-            <strong>36</strong>
-            <span>Open cases</span>
-          </div>
-          <div className="mad-phone-bars mad-phone-bars-alt">
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
+    <div className="mad-hero-products">
+      <HeroProductCard
+        href="#dental"
+        tone="dental"
+        label="Galaxy Dental Care"
+        title="10 branches"
+        sub="Hyderabad · Live"
+        stat="10"
+        statLabel="Clinic network"
+        webImage="/mad/mad-galaxy-dental-web.jpg"
+        webAlt="Galaxy Dental Care clinic web application on laptop"
+        mobileImage="/mad/mad-galaxy-dental-app.jpg"
+        mobileAlt="Galaxy Dental Care dental mobile app on phone"
+      />
+      <HeroProductCard
+        href="#legal"
+        tone="legal"
+        label="JusticeHome"
+        title="Matters live"
+        stat="36"
+        statLabel="Open cases"
+        webImage="/mad/mad-justicehome-web.jpg"
+        webAlt="JusticeHome practice web application on laptop"
+        mobileImage="/mad/mad-justicehome-app.jpg"
+        mobileAlt="JusticeHome advocate mobile app on phone"
+      />
     </div>
   );
 }
@@ -653,29 +696,7 @@ export default function MobileAppDevLandingPage() {
       </section>
 
       <div className="mad-sticky-cta" aria-label="Quick actions">
-        <a href={`tel:${SITE_PHONE}`}>Call</a>
-        <a
-          href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp
-        </a>
         <a href="#quote">Get consultation</a>
-      </div>
-
-      <div className="mad-floating" aria-label="Quick contact">
-        <a
-          href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mad-floating-btn mad-floating-wa"
-        >
-          WhatsApp
-        </a>
-        <a href={`tel:${SITE_PHONE}`} className="mad-floating-btn mad-floating-call">
-          {SITE_PHONE_DISPLAY}
-        </a>
       </div>
 
       <p className="mad-seo-note">

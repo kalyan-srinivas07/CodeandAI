@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Sora, Syne } from "next/font/google";
 import Script from "next/script";
+import ConsultationProvider from "@/components/ConsultationProvider";
+import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { GOOGLE_ADS_ID, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -100,11 +102,14 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <Header />
-        <main id="main-content" className="flex-1" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <ConsultationProvider>
+          <Header />
+          <main id="main-content" className="flex-1" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+          <FloatingContact />
+        </ConsultationProvider>
       </body>
     </html>
   );

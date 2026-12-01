@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Image from "next/image";
 import IndustryList from "@/components/IndustryList";
 import LandingInquiryFormLazy from "@/components/LandingInquiryFormLazy";
 import LandingFaq from "@/components/LandingFaq";
@@ -11,6 +11,21 @@ import {
   SITE_COUNTRY,
   SITE_URL,
 } from "@/lib/site";
+
+const approachPoints = [
+  {
+    title: "Architecture Built to Grow",
+    copy: "We design clean, modular foundations so your app can add users, features, and integrations without expensive rewrites later.",
+  },
+  {
+    title: "Modern Tech, Practical Choices",
+    copy: "We pick proven mobile, web, API, and cloud tools that fit your product — not a trend list — so delivery stays fast and maintainable.",
+  },
+  {
+    title: "Clear Ownership Every Step",
+    copy: "You get regular demos, honest timelines, and a dedicated team that stays accountable from kickoff through launch and support.",
+  },
+];
 
 const valueCards = [
   {
@@ -58,6 +73,33 @@ const services = [
   },
 ];
 
+const keyFeatures = [
+  {
+    title: "Custom App Development",
+    copy: "Get tailor-made mobile applications designed around your unique business needs and goals.",
+  },
+  {
+    title: "User-Friendly UI/UX Design",
+    copy: "Deliver a smooth, intuitive, and engaging experience that keeps users coming back.",
+  },
+  {
+    title: "Secure & Reliable Solutions",
+    copy: "Protect user data with secure development practices and dependable app performance.",
+  },
+  {
+    title: "Cross-Platform Compatibility",
+    copy: "Reach more users with apps designed to work seamlessly across supported devices and platforms.",
+  },
+  {
+    title: "Scalable & High-Performance Apps",
+    copy: "Build applications that perform efficiently and grow alongside your business.",
+  },
+  {
+    title: "Ongoing Support & Maintenance",
+    copy: "Keep your app updated, secure, and running smoothly with continuous improvements and support.",
+  },
+];
+
 const processSteps = [
   { step: "01", title: "Discovery & Planning", copy: "Clarify goals, users, scope, and success metrics." },
   { step: "02", title: "UI/UX Design", copy: "Wireframes, prototypes, and visual systems ready to build." },
@@ -70,14 +112,39 @@ const processSteps = [
 const work = [
   {
     name: "Galaxy Dental Care",
-    icon: "dental" as const,
-    url: "https://galaxydentalcare.in/",
+    status: "Live · Multi-branch",
+    description:
+      "Clinic management software for one of Hyderabad’s top dental networks — helping teams run patients, appointments, treatment plans, billing, inventory, and reporting across 10 branches from a shared production system.",
+    services: [
+      "Custom business application",
+      "Multi-branch clinic workflows",
+      "Billing & inventory modules",
+      "Reporting dashboards",
+      "Ongoing support",
+    ],
+    outcomes: [
+      "10 branches connected on one system",
+      "Day-to-day clinic operations in one place",
+      "Branch-level visibility for leadership",
+    ],
   },
   {
     name: "JusticeHome",
-    icon: "justice" as const,
-    url: "https://justicehome.in/",
-    theme: "india" as const,
+    status: "Live · Practice tools",
+    description:
+      "Advocate practice software built for a leading legal team — bringing case tracking, documents, internal notes, senior diary, and assignments into a clear workflow instead of scattered files and chats.",
+    services: [
+      "Custom legal practice application",
+      "Case & matter tracking",
+      "Document management",
+      "Diary & hearing reminders",
+      "Team assignment views",
+    ],
+    outcomes: [
+      "Clearer case and document visibility",
+      "Senior diary and hearings in one flow",
+      "Less time chasing files across desks",
+    ],
   },
 ];
 
@@ -106,14 +173,21 @@ const testimonials = [
       "Our clinic management system changed how we run day to day — patients, billing, inventory, and reports in one place. The team understood dental operations and delivered software we actually use.",
     name: "Clinic Leadership",
     role: "Galaxy Dental Care",
-    href: "https://galaxydentalcare.in/",
+    icon: "dental" as const,
   },
   {
     quote:
       "JusticeHome gave our advocates a clear way to manage cases, documents, internal communication, and the senior diary. We can see assignments and events without chasing files across desks.",
     name: "Practice Team",
     role: "JusticeHome",
-    href: "https://justicehome.in/",
+    icon: "justice" as const,
+  },
+  {
+    quote:
+      "CodeAI Cloud helped us turn a messy idea into a focused first release. The scope stayed clear, demos were regular, and the app felt ready for real users instead of endless redesigns.",
+    name: "Founding Team",
+    role: "Startup MVP Engagement",
+    icon: "rocket" as const,
   },
 ];
 
@@ -209,11 +283,8 @@ export default function CodeAiCloudLandingPage() {
               ))}
             </ul>
             <div className="landing-cta-row">
-              <Link href="#contact" className="btn-learn-more">
-                Get Free Consultation
-              </Link>
-              <a href={`tel:${SITE_PHONE}`} className="btn-ghost">
-                Call to Discuss Your App Idea
+              <a href={`tel:${SITE_PHONE}`} className="btn-call-today">
+                Call Us Now
               </a>
             </div>
           </div>
@@ -317,69 +388,67 @@ export default function CodeAiCloudLandingPage() {
         </div>
       </section>
 
-      {/* Built with focus */}
-      <section className="landing-focus">
+      {/* Our Approach */}
+      <section className="landing-focus" aria-labelledby="approach-heading">
         <div className="landing-shell">
           <div className="landing-focus-layout">
             <div>
-              <p className="landing-kicker landing-kicker-on-dark">Our approach</p>
-              <h2>Built with focus, speed, and craft — so every project creates real value.</h2>
+              <p className="landing-kicker landing-kicker-on-dark">Our Approach</p>
+              <h2 id="approach-heading">
+                Focused craft. Faster delivery. Software that creates real business value.
+              </h2>
+              <p className="landing-focus-lead">
+                We combine sharp product thinking with practical engineering — so your mobile app is
+                not just beautiful on day one, but reliable, affordable, and ready to grow with your
+                business.
+              </p>
               <ul className="landing-focus-grid">
-                <li>
-                  <strong>Scalable Application Architecture</strong>
-                  <span>Clean foundations that support growth without rewrites.</span>
-                </li>
-                <li>
-                  <strong>Modern Development Technologies</strong>
-                  <span>Proven stacks for mobile, web, APIs, and cloud delivery.</span>
-                </li>
-                <li>
-                  <strong>Dedicated Project Communication</strong>
-                  <span>Clear updates, demos, and ownership from kickoff to launch.</span>
-                </li>
+                {approachPoints.map((point) => (
+                  <li key={point.title}>
+                    <strong>{point.title}</strong>
+                    <span>{point.copy}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="landing-focus-visual" aria-hidden="true">
-              <div className="landing-focus-browser">
-                <div className="landing-focus-browser-top">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="landing-focus-browser-body">
-                  <div className="landing-focus-browser-sidebar">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <div className="landing-focus-browser-main">
-                    <div className="landing-focus-browser-header">
-                      <b />
-                      <b />
-                    </div>
-                    <div className="landing-focus-browser-chart">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                    <div className="landing-focus-browser-cards">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <div className="landing-focus-browser-table">
-                      <em />
-                      <em />
-                      <em />
-                      <em />
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="landing-focus-visual">
+              <figure className="landing-focus-photo">
+                <Image
+                  src="/landing-approach-app-dev.jpg"
+                  alt="Laptop and smartphone showing a mobile app development workspace"
+                  fill
+                  sizes="(max-width: 900px) 100vw, 480px"
+                  className="landing-focus-photo-image"
+                />
+              </figure>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Key Features — section 5 */}
+      <section id="features" className="landing-section landing-features scroll-mt-24" aria-labelledby="features-heading">
+        <div className="landing-shell">
+          <div className="landing-section-head">
+            <p className="landing-kicker">Our Key Features</p>
+            <h2 id="features-heading">Why Choose Our App Development Services?</h2>
+            <p className="landing-lead">
+              We build powerful, user-friendly, and scalable mobile applications tailored to your
+              business goals. Our team combines innovative technology, intuitive design, and reliable
+              support to turn your app idea into a successful digital solution.
+            </p>
+          </div>
+          <ul className="landing-features-grid">
+            {keyFeatures.map((feature, index) => (
+              <li key={feature.title} className="landing-feature-card">
+                <span className="landing-feature-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.copy}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -387,10 +456,13 @@ export default function CodeAiCloudLandingPage() {
       <section id="process" className="landing-section scroll-mt-24">
         <div className="landing-shell">
           <div className="landing-section-head">
-            <p className="landing-kicker">Process</p>
+            <p className="landing-kicker landing-kicker-process">Process</p>
             <h2>Idea to App Store launch in six structured steps.</h2>
-            <p className="landing-lead">
-              We process every project with <strong>Agile methodology</strong>.
+            <p className="landing-lead landing-process-lead">
+              We run every project with <strong>Agile methodology</strong> — short sprints, clear
+              milestones, and regular demos — so you always know what is shipping next. From discovery
+              to store launch, each step is designed to reduce risk, keep quality high, and move your
+              app idea forward with confidence.
             </p>
           </div>
           <ol className="landing-process-grid">
@@ -406,88 +478,104 @@ export default function CodeAiCloudLandingPage() {
       </section>
 
       {/* Our Work */}
-      <section id="work" className="landing-section landing-section-muted scroll-mt-24">
+      <section id="work" className="landing-section landing-section-muted scroll-mt-24" aria-labelledby="work-heading">
         <div className="landing-shell">
           <div className="landing-section-head">
-            <p className="landing-kicker">Our Work</p>
-            <h2>Production-ready software tailored to business growth.</h2>
+            <h2 id="work-heading">Our Work</h2>
+            <p className="landing-lead landing-work-lead">
+              Real production systems for clinics and legal teams — designed, built, and supported
+              with the same focused partnership model we bring to every engagement.
+            </p>
           </div>
-          <ul className="landing-work-list">
-            {work.map((item) => {
-              const india = "theme" in item && item.theme === "india";
-              return (
-                <li
-                  key={item.name}
-                  className={`landing-work-item ${india ? "landing-work-item-india" : ""}`}
-                >
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`landing-work-link ${india ? "landing-work-link-india" : ""}`}
-                    aria-label={item.name}
-                  >
-                    <span className={`landing-work-logo ${india ? "landing-work-logo-india" : ""}`}>
-                      {item.icon === "dental" ? (
-                        <svg viewBox="0 0 24 24" aria-hidden="true" className="landing-work-icon">
-                          <path
-                            d="M8.4 3.2c1.2 0 2.2.5 3.6 1.1 1.4-.6 2.4-1.1 3.6-1.1 2.8 0 4.7 2.4 4.7 5.5 0 2.2-.9 4.3-2 6.4-1.2 2.2-1.8 5.7-3.6 5.7-1 0-1.3-.9-1.6-2.6l-.3-1.8c-.1-.7-.4-1.1-.8-1.1s-.7.4-.8 1.1l-.3 1.8c-.3 1.7-.6 2.6-1.6 2.6-1.8 0-2.4-3.5-3.6-5.7-1.1-2.1-2-4.2-2-6.4 0-3.1 1.9-5.5 4.7-5.5Z"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" aria-hidden="true" className="landing-work-icon">
-                          <path
-                            d="M12 4 5 7h14l-7-3ZM7 9v2.5M17 9v2.5M4 19h16M8 11.5l-2.5 4h5l-2.5-4ZM16 11.5l-2.5 4h5l-2.5-4ZM12 7v10"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      )}
-                    </span>
-                    <span className="landing-work-name">{item.name}</span>
-                  </a>
-                </li>
-              );
-            })}
+          <ul className="landing-work-grid">
+            {work.map((item) => (
+              <li key={item.name} className="landing-work-card">
+                <div className="landing-work-card-top">
+                  <h3>{item.name}</h3>
+                  <span className="landing-work-status">{item.status}</span>
+                </div>
+                <p className="landing-work-description">{item.description}</p>
+                <div className="landing-work-meta">
+                  <div>
+                    <p className="landing-work-meta-label">Services provided</p>
+                    <ul className="landing-work-tags">
+                      {item.services.map((service) => (
+                        <li key={service}>{service}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="landing-work-meta-label">Key outcomes</p>
+                    <ul className="landing-work-outcomes">
+                      {item.outcomes.map((outcome) => (
+                        <li key={outcome}>{outcome}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="landing-section scroll-mt-24">
+      {/* Client Testimonials */}
+      <section
+        id="testimonials"
+        className="landing-section scroll-mt-24"
+        aria-labelledby="testimonials-heading"
+      >
         <div className="landing-shell">
           <div className="landing-section-head">
-            <p className="landing-kicker">Testimonials</p>
-            <h2>What partners say when the software ships.</h2>
+            <h2 id="testimonials-heading">Client Testimonials</h2>
+            <p className="landing-lead landing-testimonials-lead">
+              Honest feedback from partners who use the software every day — clinics, legal teams,
+              and founders who needed a clear path from idea to launch.
+            </p>
           </div>
           <ul className="landing-testimonial-grid">
-            {testimonials.map((item, index) => (
+            {testimonials.map((item) => (
               <li key={item.role} className="landing-testimonial-card">
-                <span className="landing-testimonial-index">
-                  {String(index + 1).padStart(2, "0")}
+                <span className="landing-testimonial-icon" aria-hidden="true">
+                  {item.icon === "dental" ? (
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M8.4 3.2c1.2 0 2.2.5 3.6 1.1 1.4-.6 2.4-1.1 3.6-1.1 2.8 0 4.7 2.4 4.7 5.5 0 2.2-.9 4.3-2 6.4-1.2 2.2-1.8 5.7-3.6 5.7-1 0-1.3-.9-1.6-2.6l-.3-1.8c-.1-.7-.4-1.1-.8-1.1s-.7.4-.8 1.1l-.3 1.8c-.3 1.7-.6 2.6-1.6 2.6-1.8 0-2.4-3.5-3.6-5.7-1.1-2.1-2-4.2-2-6.4 0-3.1 1.9-5.5 4.7-5.5Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : item.icon === "justice" ? (
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M12 4 5 7h14l-7-3ZM7 9v2.5M17 9v2.5M4 19h16M8 11.5l-2.5 4h5l-2.5-4ZM16 11.5l-2.5 4h5l-2.5-4ZM12 7v10"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24">
+                      <path
+                        d="M5 19 13.5 4.5 15 10l5 1.5L11.5 20.5 10 15 5 19Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
                 </span>
                 <blockquote>&ldquo;{item.quote}&rdquo;</blockquote>
                 <footer>
                   <p className="landing-testimonial-name">{item.name}</p>
                   <p className="landing-testimonial-role">{item.role}</p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="landing-work-link"
-                    >
-                      {item.href.replace(/^https?:\/\//, "").replace(/\/$/, "")} →
-                    </a>
-                  ) : null}
                 </footer>
               </li>
             ))}
@@ -543,17 +631,19 @@ export default function CodeAiCloudLandingPage() {
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
             </div>
           </div>
-          <LandingInquiryFormLazy />
+          <div className="landing-contact-form-wrap">
+            <h3 className="landing-contact-form-title">Get Free Consultation</h3>
+            <p className="landing-contact-form-copy">
+              Fill in the form below and we&apos;ll get back with clear next steps for your app.
+            </p>
+            <LandingInquiryFormLazy />
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="landing-section scroll-mt-24" aria-labelledby="faq-heading">
-        <div className="landing-shell landing-faq-layout">
-          <div className="landing-section-head">
-            <p className="landing-kicker">FAQ</p>
-            <h2 id="faq-heading">Answers before you start building.</h2>
-          </div>
+      <section id="faq" className="landing-section landing-faq-section scroll-mt-24" aria-labelledby="faq-heading">
+        <div className="landing-shell">
           <LandingFaq />
         </div>
       </section>
@@ -567,45 +657,13 @@ export default function CodeAiCloudLandingPage() {
             from idea to launch.
           </p>
           <div className="landing-cta-row">
-            <Link href="#contact" className="btn-learn-more">
-              Get Free Consultation
-            </Link>
-            <a href={`tel:${SITE_PHONE}`} className="btn-ghost">
-              Call Now
+            <a href={`tel:${SITE_PHONE}`} className="btn-call-today">
+              Call Us Now
             </a>
           </div>
         </div>
       </section>
 
-      <div className="landing-floating-actions" aria-label="Quick contact actions">
-        <a
-          href={`https://wa.me/${SITE_PHONE.replace(/\D/g, "")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="landing-floating-button landing-floating-button-whatsapp"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3.2a8.6 8.6 0 0 0-7.4 13l-1.1 4 4.1-1.1A8.6 8.6 0 1 0 12 3.2Zm4.7 12.1c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.2.2-3.5-.8-3-1.3-4.9-4.4-5-4.6-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.6.2.5.8 1.9.9 2 .1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.5.5c-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1l.9-1.1c.2-.2.4-.3.7-.2.3.1 2 .9 2.3 1 .3.2.5.2.6.4.1.1.1.8-.2 1.4Z"
-              fill="currentColor"
-            />
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-        <a href={`tel:${SITE_PHONE}`} className="landing-floating-button landing-floating-button-call">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M6.6 4.8h2.6c.4 0 .7.3.8.6l.7 3.1c.1.3 0 .7-.3.9l-1.6 1.6a13.8 13.8 0 0 0 4.2 4.2l1.6-1.6c.2-.2.6-.3.9-.3l3.1.7c.4.1.6.4.6.8v2.6c0 .5-.4.9-.9 1A14.9 14.9 0 0 1 5.6 5.7c.1-.5.5-.9 1-.9Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span>Call</span>
-        </a>
-      </div>
     </>
   );
 }
