@@ -2121,6 +2121,10 @@ textarea.field {
   color: #f1d27a;
 }
 
+.landing-kicker-bold {
+  font-weight: 700;
+}
+
 .landing-kicker-process {
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
   font-weight: 700;
@@ -2434,6 +2438,10 @@ textarea.field {
   margin-bottom: 2rem;
 }
 
+.landing-section-head-wide {
+  max-width: none;
+}
+
 .landing-section-head h2,
 .landing-focus h2,
 .landing-contact h2,
@@ -2444,6 +2452,11 @@ textarea.field {
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: #0b1730;
+}
+
+.landing-heading-oneline {
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 2.8vw, 2.5rem);
 }
 
 .landing-value-grid,
@@ -2809,11 +2822,20 @@ textarea.field {
 
 .landing-focus h2 {
   color: #fff;
-  max-width: 18ch;
+  max-width: none;
+}
+
+.landing-focus-head {
+  margin-bottom: 1.75rem;
+}
+
+.landing-heading-oneline-light {
+  color: #fff;
+  font-size: clamp(1.05rem, 2.5vw, 2.35rem);
 }
 
 .landing-focus-lead {
-  margin: 1rem 0 0;
+  margin: 0;
   max-width: 38rem;
   color: rgba(255, 255, 255, 0.78);
   font-size: 1rem;

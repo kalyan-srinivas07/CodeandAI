@@ -355,9 +355,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Value cards */}
       <section className="landing-section" aria-labelledby="why-heading">
         <div className="landing-shell">
-          <div className="landing-section-head">
+          <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker">Why CodeAI Cloud</p>
-            <h2 id="why-heading">Built for businesses that need software that ships.</h2>
+            <h2 id="why-heading" className="landing-heading-oneline">
+              Built for businesses that need software that ships.
+            </h2>
           </div>
           <ul className="landing-value-grid">
             {valueCards.map((card) => (
@@ -373,9 +375,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Services */}
       <section id="services" className="landing-section landing-section-muted scroll-mt-24">
         <div className="landing-shell">
-          <div className="landing-section-head">
-            <p className="landing-kicker">Services</p>
-            <h2>Cutting-edge mobile app services to power up your business.</h2>
+          <div className="landing-section-head landing-section-head-wide">
+            <p className="landing-kicker landing-kicker-bold">Services</p>
+            <h2 className="landing-heading-oneline">
+              Cutting-edge mobile app services to power up your business.
+            </h2>
           </div>
           <ul className="landing-service-grid">
             {services.map((service) => (
@@ -391,12 +395,14 @@ export default function CodeAiCloudLandingPage() {
       {/* Our Approach */}
       <section className="landing-focus" aria-labelledby="approach-heading">
         <div className="landing-shell">
+          <div className="landing-focus-head">
+            <p className="landing-kicker landing-kicker-on-dark landing-kicker-bold">Our Approach</p>
+            <h2 id="approach-heading" className="landing-heading-oneline landing-heading-oneline-light">
+              Focused craft. Faster delivery. Software that creates real business value.
+            </h2>
+          </div>
           <div className="landing-focus-layout">
             <div>
-              <p className="landing-kicker landing-kicker-on-dark">Our Approach</p>
-              <h2 id="approach-heading">
-                Focused craft. Faster delivery. Software that creates real business value.
-              </h2>
               <p className="landing-focus-lead">
                 We combine sharp product thinking with practical engineering — so your mobile app is
                 not just beautiful on day one, but reliable, affordable, and ready to grow with your
@@ -429,9 +435,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Key Features — section 5 */}
       <section id="features" className="landing-section landing-features scroll-mt-24" aria-labelledby="features-heading">
         <div className="landing-shell">
-          <div className="landing-section-head">
-            <p className="landing-kicker">Our Key Features</p>
-            <h2 id="features-heading">Why Choose Our App Development Services?</h2>
+          <div className="landing-section-head landing-section-head-wide">
+            <p className="landing-kicker landing-kicker-bold">Our Key Features</p>
+            <h2 id="features-heading" className="landing-heading-oneline">
+              Why Choose Our App Development Services?
+            </h2>
             <p className="landing-lead">
               We build powerful, user-friendly, and scalable mobile applications tailored to your
               business goals. Our team combines innovative technology, intuitive design, and reliable
@@ -455,9 +463,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Process */}
       <section id="process" className="landing-section scroll-mt-24">
         <div className="landing-shell">
-          <div className="landing-section-head">
+          <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-process">Process</p>
-            <h2>Idea to App Store launch in six structured steps.</h2>
+            <h2 className="landing-heading-oneline">
+              Idea to App Store launch in six structured steps.
+            </h2>
             <p className="landing-lead landing-process-lead">
               We run every project with <strong>Agile methodology</strong> — short sprints, clear
               milestones, and regular demos — so you always know what is shipping next. From discovery
@@ -586,9 +596,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Tech stack */}
       <section className="landing-section">
         <div className="landing-shell">
-          <div className="landing-section-head">
-            <p className="landing-kicker">Technology</p>
-            <h2>Modern stack for mobile, web, and cloud products.</h2>
+          <div className="landing-section-head landing-section-head-wide">
+            <p className="landing-kicker landing-kicker-bold">Technology</p>
+            <h2 className="landing-heading-oneline">
+              Modern stack for mobile, web, and cloud products.
+            </h2>
           </div>
           <ul className="landing-tech-grid">
             {techGroups.map((group) => (
@@ -608,9 +620,11 @@ export default function CodeAiCloudLandingPage() {
       {/* Industries */}
       <section id="industries" className="landing-section landing-section-muted scroll-mt-24">
         <div className="landing-shell">
-          <div className="landing-section-head">
-            <p className="landing-kicker">Industries</p>
-            <h2>Built for teams across growing verticals.</h2>
+          <div className="landing-section-head landing-section-head-wide">
+            <p className="landing-kicker landing-kicker-bold">Industries</p>
+            <h2 className="landing-heading-oneline">
+              Built for teams across growing verticals.
+            </h2>
           </div>
           <IndustryList />
         </div>
