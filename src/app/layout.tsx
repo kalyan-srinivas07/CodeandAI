@@ -87,7 +87,7 @@ export default function RootLayout({
       className={`${syne.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
-        {/* Google tag (GTM-TZCGN6WQ) — once sitewide, immediately after <head> */}
+        {/* Google tag (GTM-5NXSTWCL) — once sitewide, immediately after <head> */}
         <Script
           id="gtm-script"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
