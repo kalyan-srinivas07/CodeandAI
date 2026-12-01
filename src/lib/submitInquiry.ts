@@ -1,8 +1,10 @@
-import { SITE_EMAIL, SITE_PHONE } from "@/lib/site";
+import { SITE_PHONE, WEB3FORMS_ACCESS_KEY } from "@/lib/site";
 
 export type InquiryFields = Record<string, string>;
 
 type SubmitResult = { ok: true } | { ok: false; error: string };
+
+const EMAIL_TIMEOUT_MS = 8000;
 
 function buildBodyLines(fields: InquiryFields): string {
   return Object.entries(fields)
@@ -17,25 +19,43 @@ function openWhatsAppInquiry(subject: string, fields: InquiryFields) {
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 }
 
+async function fetchWithTimeout(
+  input: RequestInfo | URL,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 async function submitWeb3Forms(
   subject: string,
   fields: InquiryFields,
   accessKey: string
 ): Promise<boolean> {
-  const response = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
+  const response = await fetchWithTimeout(
+    "https://api.web3forms.com/submit",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject,
+        from_name: "CodeAI Cloud Website",
+        ...fields,
+        botcheck: false,
+      }),
     },
-    body: JSON.stringify({
-      access_key: accessKey,
-      subject,
-      from_name: "CodeAI Cloud Website",
-      ...fields,
-      botcheck: false,
-    }),
-  });
+    EMAIL_TIMEOUT_MS
+  );
 
   const result = (await response.json().catch(() => ({}))) as {
     success?: boolean;
@@ -44,61 +64,27 @@ async function submitWeb3Forms(
   return response.ok && result.success === true;
 }
 
-async function submitFormSubmit(
-  subject: string,
-  fields: InquiryFields
-): Promise<"ok" | "activation" | "error"> {
-  const response = await fetch(`https://formsubmit.co/ajax/${SITE_EMAIL}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      ...fields,
-      _subject: subject,
-      _template: "table",
-      _captcha: "false",
-    }),
-  });
-
-  const result = (await response.json().catch(() => ({}))) as {
-    success?: string | boolean;
-    message?: string;
-  };
-
-  const needsActivation =
-    typeof result.message === "string" &&
-    result.message.toLowerCase().includes("activation");
-
-  if (needsActivation) return "activation";
-
-  const ok = result.success === true || result.success === "true";
-  return response.ok && ok ? "ok" : "error";
-}
-
-/**
- * Deliver a site inquiry without blocking on FormSubmit's one-time Gmail activation.
- * Prefers Web3Forms when configured; otherwise FormSubmit; WhatsApp is the reliable fallback.
- */
+/** Email Get Free Consultation / contact inquiries via Web3Forms. */
 export async function submitInquiry(
   subject: string,
   fields: InquiryFields
 ): Promise<SubmitResult> {
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+  const accessKey =
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || WEB3FORMS_ACCESS_KEY;
 
   try {
-    if (accessKey) {
-      const sent = await submitWeb3Forms(subject, fields, accessKey);
-      if (sent) return { ok: true };
-    } else {
-      const status = await submitFormSubmit(subject, fields);
-      if (status === "ok") return { ok: true };
-    }
+    const sent = await submitWeb3Forms(subject, fields, accessKey);
+    if (sent) return { ok: true };
+    return {
+      ok: false,
+      error: "Could not send email right now. Please try again in a moment.",
+    };
   } catch {
-    // Fall through to WhatsApp so the lead is never lost.
+    openWhatsAppInquiry(subject, fields);
+    return {
+      ok: false,
+      error:
+        "Email timed out. A WhatsApp draft was opened as backup — tap Send there, or retry the form.",
+    };
   }
-
-  openWhatsAppInquiry(subject, fields);
-  return { ok: true };
 }

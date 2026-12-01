@@ -7,6 +7,11 @@ export const SITE_PHONE = "+918328670576";
 export const SITE_PHONE_DISPLAY = "+91 8328670576";
 export const SITE_EMAIL = "codeaicloudapp@gmail.com";
 export const SITE_COUNTRY = "IN";
+/**
+ * Web3Forms access key (public by design — aliases SITE_EMAIL).
+ * Override with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY if needed.
+ */
+export const WEB3FORMS_ACCESS_KEY = "b5687562-90f4-4b4c-bee0-33d61221e2af";
 /** Google Tag Manager container ID */
 export const GTM_ID = "GTM-5NXSTWCL";
 /** Google Ads / gtag conversion ID */

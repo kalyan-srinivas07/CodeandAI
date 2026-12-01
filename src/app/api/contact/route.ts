@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 
 /**
  * Contact forms submit from the browser via src/lib/submitInquiry.ts
- * (Web3Forms / FormSubmit / WhatsApp fallback). Free providers block
- * server IPs, so this route is intentionally unavailable.
+ * (Web3Forms with short timeout, else WhatsApp). Free email providers
+ * block server IPs, so this route is intentionally unavailable.
  */
 export async function POST() {
   return NextResponse.json(
