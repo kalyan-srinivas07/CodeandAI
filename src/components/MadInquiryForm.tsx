@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { projectTypeForIndustry } from "@/data/mad-industries";
 import { submitInquiry } from "@/lib/submitInquiry";
@@ -45,8 +45,14 @@ function digitsOnly(value: string) {
 
 export default function MadInquiryForm() {
   const router = useRouter();
+  const userEdited = useRef(false);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
+
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("");
   const [budget, setBudget] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
@@ -55,6 +61,37 @@ export default function MadInquiryForm() {
 
   const selectedCountry =
     countryCodes.find((item) => item.code === countryCode) ?? countryCodes[0];
+
+  function markEdited() {
+    userEdited.current = true;
+  }
+
+  function clearPersonalFields() {
+    if (userEdited.current) return;
+    setFullName("");
+    setCompany("");
+    setEmail("");
+    setPhoneLocal("");
+    setCountryCode("+91");
+  }
+
+  // Strip browser autofill (often applied after paint, not only by password managers)
+  useEffect(() => {
+    clearPersonalFields();
+    const timers = [50, 200, 600].map((ms) => window.setTimeout(clearPersonalFields, ms));
+
+    function onAutofillAnimation(event: AnimationEvent) {
+      if (event.animationName !== "mad-autofill-detect") return;
+      clearPersonalFields();
+    }
+
+    const form = document.getElementById("quote");
+    form?.addEventListener("animationstart", onAutofillAnimation as EventListener);
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      form?.removeEventListener("animationstart", onAutofillAnimation as EventListener);
+    };
+  }, []);
 
   useEffect(() => {
     function syncIndustryFromUrl() {
@@ -85,12 +122,14 @@ export default function MadInquiryForm() {
   }, []);
 
   function handlePhoneChange(event: ChangeEvent<HTMLInputElement>) {
+    markEdited();
     const next = digitsOnly(event.target.value).slice(0, selectedCountry.digits);
     setPhoneLocal(next);
     event.target.setCustomValidity("");
   }
 
   function handleCountryChange(event: ChangeEvent<HTMLSelectElement>) {
+    markEdited();
     const nextCode = event.target.value;
     const nextCountry = countryCodes.find((item) => item.code === nextCode) ?? countryCodes[0];
     setCountryCode(nextCountry.code);
@@ -101,34 +140,30 @@ export default function MadInquiryForm() {
     event.preventDefault();
     setError("");
 
-    const form = event.currentTarget;
-    const phoneInput = form.elements.namedItem("phone") as HTMLInputElement | null;
     const localDigits = digitsOnly(phoneLocal);
-
     if (localDigits.length < selectedCountry.digits) {
-      phoneInput?.setCustomValidity(
+      phoneInputRef.current?.setCustomValidity(
         `Enter a ${selectedCountry.digits}-digit phone number for ${selectedCountry.code}.`
       );
-      phoneInput?.reportValidity();
+      phoneInputRef.current?.reportValidity();
       return;
     }
 
-    phoneInput?.setCustomValidity("");
+    phoneInputRef.current?.setCustomValidity("");
     setSending(true);
 
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const company = String(data.get("company") || "").trim() || "—";
+    const name = fullName.trim();
+    const mail = email.trim();
+    const org = company.trim() || "—";
     const phone = `${countryCode} ${localDigits}`;
     const subject = "Mobile app development inquiry";
 
     try {
       const result = await submitInquiry(subject, {
         name,
-        email,
+        email: mail,
         phone,
-        company,
+        company: org,
         projectType: projectType || "Not selected",
         budget: budget || "Not Sure Yet.",
       });
@@ -137,11 +172,15 @@ export default function MadInquiryForm() {
         throw new Error(result.error);
       }
 
-      form.reset();
+      userEdited.current = false;
+      setFullName("");
+      setCompany("");
+      setEmail("");
       setProjectType("");
       setBudget("");
       setCountryCode("+91");
       setPhoneLocal("");
+      setIndustryNote("");
       router.push("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
@@ -150,7 +189,24 @@ export default function MadInquiryForm() {
   }
 
   return (
-    <form className="mad-form" onSubmit={handleSubmit} id="quote" noValidate={false}>
+    <form
+      className="mad-form"
+      onSubmit={handleSubmit}
+      id="quote"
+      method="post"
+      autoComplete="off"
+      data-lpignore="true"
+      data-1p-ignore="true"
+      data-form-type="other"
+    >
+      {/* Absorb leftover browser autofill — keep autocomplete off so the form stays disabled */}
+      <div className="mad-form-autofill-trap" aria-hidden="true">
+        <input tabIndex={-1} name="name" autoComplete="off" defaultValue="" />
+        <input tabIndex={-1} name="email" type="text" autoComplete="off" defaultValue="" />
+        <input tabIndex={-1} name="phone" type="text" autoComplete="off" defaultValue="" />
+        <input tabIndex={-1} name="company" autoComplete="off" defaultValue="" />
+      </div>
+
       <div className="mad-form-head">
         <h2>Get a Free App Consultation &amp; Cost Estimate</h2>
         <p>Share a few details — we typically reply within one business day.</p>
@@ -160,31 +216,64 @@ export default function MadInquiryForm() {
       <label>
         <span className="sr-only">Full Name</span>
         <input
-          name="name"
+          name="cac_inquiry_fullname"
           required
+          value={fullName}
+          onChange={(e) => {
+            markEdited();
+            setFullName(e.target.value);
+          }}
           placeholder="Full Name*"
-          autoComplete="name"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          data-1p-ignore="true"
+          data-lpignore="true"
+          data-form-type="other"
           enterKeyHint="next"
         />
       </label>
       <label>
         <span className="sr-only">Company / Startup Name</span>
         <input
-          name="company"
+          name="cac_inquiry_org"
+          value={company}
+          onChange={(e) => {
+            markEdited();
+            setCompany(e.target.value);
+          }}
           placeholder="Company / Startup Name"
-          autoComplete="organization"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          data-1p-ignore="true"
+          data-lpignore="true"
+          data-form-type="other"
           enterKeyHint="next"
         />
       </label>
       <label>
         <span className="sr-only">Business Email</span>
         <input
-          name="email"
-          type="email"
+          name="cac_inquiry_mail"
+          type="text"
           required
+          value={email}
+          onChange={(e) => {
+            markEdited();
+            setEmail(e.target.value);
+          }}
           placeholder="Business Email*"
-          autoComplete="email"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
           inputMode="email"
+          pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+          title="Enter a valid email address"
+          data-1p-ignore="true"
+          data-lpignore="true"
+          data-form-type="other"
           enterKeyHint="next"
         />
       </label>
@@ -193,10 +282,12 @@ export default function MadInquiryForm() {
         <label className="mad-phone-code">
           <span className="sr-only">Country code</span>
           <select
-            name="countryCode"
+            name="cac_inquiry_cc"
             value={countryCode}
             onChange={handleCountryChange}
             aria-label="Country code"
+            autoComplete="off"
+            data-form-type="other"
           >
             {countryCodes.map((item) => (
               <option key={item.code} value={item.code}>
@@ -208,15 +299,21 @@ export default function MadInquiryForm() {
         <label className="mad-phone-number">
           <span className="sr-only">Phone Number</span>
           <input
-            name="phone"
-            type="tel"
+            ref={phoneInputRef}
+            name="cac_inquiry_mobile"
+            type="text"
             required
             value={phoneLocal}
             onChange={handlePhoneChange}
             placeholder="Phone Number*"
-            autoComplete="tel-national"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             inputMode="numeric"
             pattern="[0-9]*"
+            data-1p-ignore="true"
+            data-lpignore="true"
+            data-form-type="other"
             enterKeyHint="next"
             aria-describedby="mad-phone-hint"
           />
@@ -229,10 +326,12 @@ export default function MadInquiryForm() {
       <label>
         <span className="sr-only">Project Type</span>
         <select
-          name="projectType"
+          name="cac_inquiry_project"
           required
           value={projectType}
           onChange={(e) => setProjectType(e.target.value)}
+          autoComplete="off"
+          data-form-type="other"
         >
           <option value="" disabled>
             Select Project Type*
@@ -246,7 +345,13 @@ export default function MadInquiryForm() {
       </label>
       <label>
         <span className="sr-only">Budget</span>
-        <select name="budget" value={budget} onChange={(e) => setBudget(e.target.value)}>
+        <select
+          name="cac_inquiry_budget"
+          value={budget}
+          onChange={(e) => setBudget(e.target.value)}
+          autoComplete="off"
+          data-form-type="other"
+        >
           <option value="">Budget (optional)</option>
           {budgets.map((item) => (
             <option key={item} value={item}>

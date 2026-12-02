@@ -783,7 +783,7 @@ export default function MobileAppDevLandingPage() {
           <div className="mad-process-board">
             <div className="mad-process-board-head">
               <p className="mad-process-board-kicker">Step-by-step delivery</p>
-              <p className="mad-process-board-title">Idea → Design → Build → Launch</p>
+              <h3 className="mad-process-board-title">Idea → Design → Build → Launch</h3>
             </div>
             <ol className="mad-process">
               {processSteps.map((item, index) => (
@@ -1008,7 +1008,7 @@ export default function MobileAppDevLandingPage() {
             <ul className="mad-platform-cards">
               {platformCompare.map((item) => (
                 <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
-                  <p className="mad-platform-name">{item.title}</p>
+                  <h4 className="mad-platform-name">{item.title}</h4>
                   <p className="mad-platform-best">{item.bestFor}</p>
                   <dl className="mad-platform-facts">
                     <div>

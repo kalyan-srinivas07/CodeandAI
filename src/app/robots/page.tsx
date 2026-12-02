@@ -16,7 +16,7 @@ export default function RobotsPage() {
       <section className="chapter !pb-8">
         <div className="mx-auto max-w-6xl">
           <p className="chapter-label">{page.kicker}</p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-fog md:text-5xl md:leading-tight">
+          <h1 className="site-heading mt-4 max-w-3xl text-fog">
             {page.title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist">{page.lead}</p>
@@ -45,7 +45,7 @@ export default function RobotsPage() {
           <ul className="divide-y divide-white/10 border-y border-ink/10">
             {page.blocks.map((block) => (
               <li key={block.heading} className="py-10">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-fog">
+                <h2 className="site-heading-sm text-fog">
                   {block.heading}
                 </h2>
                 <p className="mt-3 max-w-2xl text-base leading-relaxed text-mist">

@@ -128,7 +128,7 @@ export default function ClientsPage() {
                   ) : null}
                   <div className={themed ? "relative z-10" : "border-t border-ink/15 pt-8"}>
                     <h2
-                      className={`font-display text-2xl font-bold tracking-tight md:text-3xl ${
+                      className={`site-heading ${
                         purple ? "text-white" : india ? "text-[#0b1a4a]" : ""
                       }`}
                     >

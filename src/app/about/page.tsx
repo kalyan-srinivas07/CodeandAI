@@ -68,7 +68,7 @@ export default function AboutPage() {
 
       <section className="band-soft border-y border-ink/8 px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-fog md:text-4xl">
+          <h2 className="site-heading text-fog">
             Our foundations
           </h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2f6fed]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-3 font-display text-xl font-semibold text-fog">{item.title}</h3>
+                <h3 className="site-heading-sm mt-3 text-fog">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-mist">{item.copy}</p>
               </li>
             ))}

@@ -65,7 +65,7 @@ export default function ContactPage() {
           <div className="contact-split-grid" aria-hidden="true" />
           <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col justify-center px-5 py-16 md:px-10 md:py-24">
             <p className="page-banner-eyebrow">Contact</p>
-            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white md:text-5xl md:leading-tight">
+            <h1 className="site-heading mt-4 text-white">
               Tell us what you&apos;re building.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">
@@ -112,7 +112,7 @@ export default function ContactPage() {
             {submitted ? (
               <div className="flex min-h-[360px] flex-col justify-center">
                 <p className="eyebrow">Message sent</p>
-                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-fog md:text-3xl">
+                <h2 className="site-heading mt-3 text-fog">
                   Thanks — we&apos;ll be in touch.
                 </h2>
                 <p className="mt-4 max-w-sm text-base leading-relaxed text-mist">
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6" autoComplete="off">
                 <fieldset>
                   <legend className="mb-3 text-sm font-medium text-mist">
                     What do you need?
@@ -153,7 +153,20 @@ export default function ContactPage() {
                     <label htmlFor="name" className="mb-2 block text-sm font-medium text-mist">
                       Name
                     </label>
-                    <input id="name" name="name" required className="field" placeholder="Your name" />
+                    <input
+                      id="name"
+                      name="name"
+                      required
+                      className="field"
+                      placeholder="Your name"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                      readOnly
+                      onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
+                    />
                   </div>
                   <div>
                     <label htmlFor="email" className="mb-2 block text-sm font-medium text-mist">
@@ -166,6 +179,13 @@ export default function ContactPage() {
                       required
                       className="field"
                       placeholder="you@company.com"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                      readOnly
+                      onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
                     />
                   </div>
                 </div>
@@ -181,13 +201,32 @@ export default function ContactPage() {
                       type="tel"
                       className="field"
                       placeholder="8328670576"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                      readOnly
+                      onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
                     />
                   </div>
                   <div>
                     <label htmlFor="company" className="mb-2 block text-sm font-medium text-mist">
                       Company <span className="text-mute">(optional)</span>
                     </label>
-                    <input id="company" name="company" className="field" placeholder="Company name" />
+                    <input
+                      id="company"
+                      name="company"
+                      className="field"
+                      placeholder="Company name"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                      readOnly
+                      onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
+                    />
                   </div>
                 </div>
 
@@ -201,6 +240,9 @@ export default function ContactPage() {
                     required
                     className="field"
                     placeholder="What should the app do? Any timeline or must-haves?"
+                    autoComplete="off"
+                    data-1p-ignore="true"
+                    data-lpignore="true"
                   />
                 </div>
 

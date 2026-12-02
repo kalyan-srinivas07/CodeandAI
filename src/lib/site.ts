@@ -20,7 +20,7 @@ export function whatsappHref(message: string = WHATSAPP_DEFAULT_MESSAGE) {
  * Override with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY if needed.
  */
 export const WEB3FORMS_ACCESS_KEY = "b5687562-90f4-4b4c-bee0-33d61221e2af";
-/** Google Tag Manager container ID */
-export const GTM_ID = "GTM-5NXSTWCL";
-/** Google Ads / gtag conversion ID */
+/** Google Tag Manager / Google tag container ID */
+export const GTM_ID = "GTM-NWBT2LZM";
+/** Google Ads / gtag conversion ID (fire via GTM when needed) */
 export const GOOGLE_ADS_ID = "AW-18601743945";

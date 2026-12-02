@@ -22,7 +22,7 @@ export default function PageBanner({
       <div className="page-banner-grid" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
         <p className="page-banner-eyebrow">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight md:text-5xl md:leading-tight">
+        <h1 className="mt-4">
           {title}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed md:text-lg">{copy}</p>

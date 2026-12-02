@@ -6,7 +6,7 @@ export default function ThankYouPage() {
       <div className="landing-shell">
         <div className="landing-section-head">
           <p className="landing-kicker">Thank You</p>
-          <h1 className="font-display text-4xl text-[var(--ink-deep)]">Inquiry received.</h1>
+          <h1 className="site-heading text-[var(--ink-deep)]">Inquiry received.</h1>
           <p className="landing-lead">
             Thanks for reaching out. We have received your inquiry and will get back to you soon.
           </p>

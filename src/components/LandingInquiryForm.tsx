@@ -42,12 +42,29 @@ export default function LandingInquiryForm() {
   }
 
   return (
-    <form className="landing-form wpforms-like" onSubmit={handleSubmit} noValidate={false}>
+    <form
+      className="landing-form wpforms-like"
+      onSubmit={handleSubmit}
+      noValidate={false}
+      autoComplete="off"
+    >
       <div className="wpforms-field">
         <label htmlFor="landing-name">
           Name <span className="wpforms-required">*</span>
         </label>
-        <input id="landing-name" name="name" required autoComplete="name" placeholder="Your name" />
+        <input
+          id="landing-name"
+          name="name"
+          required
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          data-1p-ignore="true"
+          data-lpignore="true"
+          readOnly
+          onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
+          placeholder="Your name"
+        />
       </div>
 
       <div className="wpforms-field">
@@ -59,7 +76,13 @@ export default function LandingInquiryForm() {
           name="email"
           type="email"
           required
-          autoComplete="email"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          data-1p-ignore="true"
+          data-lpignore="true"
+          readOnly
+          onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
           placeholder="you@company.com"
         />
       </div>
@@ -73,7 +96,13 @@ export default function LandingInquiryForm() {
           name="phone"
           type="tel"
           required
-          autoComplete="tel"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          data-1p-ignore="true"
+          data-lpignore="true"
+          readOnly
+          onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
           placeholder="+91 8328670576"
         />
       </div>
@@ -86,6 +115,11 @@ export default function LandingInquiryForm() {
           id="landing-subject"
           name="subject"
           required
+          autoComplete="off"
+          data-1p-ignore="true"
+          data-lpignore="true"
+          readOnly
+          onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
           placeholder="App idea, consultation, or project inquiry"
         />
       </div>
@@ -99,6 +133,9 @@ export default function LandingInquiryForm() {
           name="message"
           required
           rows={5}
+          autoComplete="off"
+          data-1p-ignore="true"
+          data-lpignore="true"
           placeholder="Tell us about your app idea, goals, and timeline"
         />
       </div>

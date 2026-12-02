@@ -88,7 +88,7 @@ export default function ServicesPage() {
                 <span className="font-mono text-xs tracking-[0.16em] text-[#2f6fed]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-fog md:text-[1.75rem]">
+                <h2 className="site-heading-sm mt-3 text-fog">
                   {service.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-mist md:text-base">{service.body}</p>
