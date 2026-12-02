@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { projectTypeForIndustry } from "@/data/mad-industries";
 import { submitInquiry } from "@/lib/submitInquiry";
+import { trackLeadSuccess } from "@/lib/track-lead";
 
 const projectTypes = [
   "Dental Care App",
@@ -171,6 +172,8 @@ export default function MadInquiryForm() {
       if (!result.ok) {
         throw new Error(result.error);
       }
+
+      trackLeadSuccess("inline");
 
       userEdited.current = false;
       setFullName("");

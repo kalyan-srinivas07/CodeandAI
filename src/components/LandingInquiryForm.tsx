@@ -1,9 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { submitInquiry } from "@/lib/submitInquiry";
+import { trackLeadSuccess } from "@/lib/track-lead";
 
 export default function LandingInquiryForm() {
+  const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,8 +36,10 @@ export default function LandingInquiryForm() {
         throw new Error(result.error);
       }
 
+      trackLeadSuccess("popup");
+
       form.reset();
-      window.location.assign("/thank-you");
+      router.push("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
       setSending(false);
