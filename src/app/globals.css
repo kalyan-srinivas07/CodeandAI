@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  /* Match previous next/font CSS variables (Syne / Sora / JetBrains Mono) */
+  --font-syne: "Syne", sans-serif;
+  --font-sora: "Sora", sans-serif;
+  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
   /* Deep navy + gold theme */
   --grey: #8ea0bf;
   --kumkum: #e0b34f;

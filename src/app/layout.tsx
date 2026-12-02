@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Sora, Syne } from "next/font/google";
 import Script from "next/script";
 import ConsultationProvider from "@/components/ConsultationProvider";
 import FloatingContact from "@/components/FloatingContact";
@@ -8,26 +7,9 @@ import Footer from "@/components/Footer";
 import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+/** Google Fonts via <link> — avoids Vercel Turbopack next/font/google resolve failures */
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap";
 
 const titleDefault = "CodeAI Cloud — Mobile App Development";
 const description =
@@ -84,7 +66,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${syne.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         {/* Single Google tag for this container — immediately after <head> */}
@@ -100,6 +82,9 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
