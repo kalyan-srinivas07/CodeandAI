@@ -45,6 +45,7 @@
   --site-heading-leading: 1.12;
   --site-heading-tracking: -0.03em;
   --site-heading-size-sm: clamp(1.05rem, 1.8vw, 1.25rem);
+  --site-heading-size-md: clamp(1.15rem, 2.1vw, 1.45rem);
 }
 
 .site-heading {
@@ -5631,7 +5632,7 @@ footer .india-flag-band {
 .mad-section .mad-process-board-title {
   margin: 0;
   font-family: var(--mad-font-display);
-  font-size: var(--mad-heading-size);
+  font-size: var(--site-heading-size-md);
   font-weight: var(--mad-heading-weight);
   letter-spacing: var(--mad-heading-tracking);
   line-height: var(--mad-heading-leading);
@@ -5794,7 +5795,7 @@ footer .india-flag-band {
 .mad-process-board-title {
   margin: 0;
   font-family: var(--mad-font-display);
-  font-size: var(--mad-heading-size);
+  font-size: var(--site-heading-size-md);
   font-weight: var(--mad-heading-weight);
   letter-spacing: var(--mad-heading-tracking);
   line-height: var(--mad-heading-leading);
@@ -5969,7 +5970,7 @@ footer .india-flag-band {
 .mad-process h3 {
   margin: 0;
   font-family: var(--mad-font-display);
-  font-size: var(--mad-heading-size);
+  font-size: var(--site-heading-size-sm);
   font-weight: var(--mad-heading-weight);
   letter-spacing: var(--mad-heading-tracking);
   line-height: var(--mad-heading-leading);

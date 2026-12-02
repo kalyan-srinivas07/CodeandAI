@@ -4,7 +4,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const title = "Mobile App Development Company in Hyderabad";
 const description =
-  "CodeAI Cloud builds custom Android, iOS, and cross-platform apps in Hyderabad — healthcare, dental clinic software, law-company apps, and business applications shaped to your needs.";
+  "Hire CodeAI Cloud for Android, iOS, and cross-platform app development in Hyderabad — dental clinic software, law practice apps, and custom business applications.";
 
 export const metadata: Metadata = {
   title,
@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: `${SITE_URL}/mobile-application-development`,
+    title: `${title} · ${SITE_NAME}`,
+    description,
+  },
+  twitter: {
     title: `${title} · ${SITE_NAME}`,
     description,
   },

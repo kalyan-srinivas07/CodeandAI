@@ -3,9 +3,11 @@ import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: {
+    absolute: "About CodeAI Cloud | Mobile App Development in Hyderabad",
+  },
   description:
-    "CodeandAI is a software company building digital solutions for startups, businesses, and enterprise teams.",
+    "CodeAI Cloud is a mobile app development company in Hyderabad building Android, iOS, cross-platform, and custom business software.",
   alternates: {
     canonical: "/about",
   },
@@ -32,23 +34,23 @@ export default function AboutPage() {
       <PageBanner
         tone="ink"
         eyebrow="Who we are"
-        title="Building greater futures through technology."
-        copy="A technology partner for organizations that need dependable digital products — web applications, Android and iPhone apps, and enterprise systems."
+        title="Mobile app development company in Hyderabad."
+        copy="CodeAI Cloud helps businesses ship dependable digital products — Android, iOS, cross-platform apps, web platforms, and custom business systems."
         cta={{ href: "/contact", label: "Work with us" }}
-        secondaryCta={{ href: "/services", label: "Learn more" }}
+        secondaryCta={{ href: "/services", label: "View services" }}
       />
 
       <section className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div className="max-w-xl space-y-5 text-base leading-relaxed text-mist md:text-lg">
             <p>
-              Our focus is long-term value: clear consulting, strong engineering,
-              and software that helps teams transform how they work and serve
-              customers.
+              We focus on long-term value: clear consulting, strong engineering,
+              and software that helps teams run clinics, practices, and everyday
+              operations with less friction.
             </p>
             <p className="text-fog">
               From first release to continuous improvement — a partnership built
-              to last.
+              to last after launch.
             </p>
           </div>
 
@@ -57,9 +59,9 @@ export default function AboutPage() {
               What we deliver
             </p>
             <ul className="mt-5 space-y-3 text-sm text-mist md:text-base">
-              <li>Web & mobile product development</li>
-              <li>Enterprise software solutions</li>
-              <li>Custom digital systems & integrations</li>
+              <li>Android, iOS & cross-platform apps</li>
+              <li>Web applications & admin platforms</li>
+              <li>Custom business systems & integrations</li>
               <li>Ongoing development & support</li>
             </ul>
           </aside>
@@ -69,7 +71,7 @@ export default function AboutPage() {
       <section className="band-soft border-y border-ink/8 px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className="site-heading text-fog">
-            Our foundations
+            How we work with clients
           </h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {values.map((item, index) => (

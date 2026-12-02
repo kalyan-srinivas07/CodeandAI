@@ -75,28 +75,28 @@ const services = [
 
 const keyFeatures = [
   {
-    title: "Custom App Development",
-    copy: "Get tailor-made mobile applications designed around your unique business needs and goals.",
+    title: "Scoped Discovery First",
+    copy: "We map goals, users, and must-haves before build starts — so estimates stay clear and affordable.",
   },
   {
-    title: "User-Friendly UI/UX Design",
-    copy: "Deliver a smooth, intuitive, and engaging experience that keeps users coming back.",
+    title: "Demo-Driven Delivery",
+    copy: "Short sprints with working builds you can review, so progress stays visible every cycle.",
   },
   {
-    title: "Secure & Reliable Solutions",
-    copy: "Protect user data with secure development practices and dependable app performance.",
+    title: "Store-Ready Releases",
+    copy: "Play Store and App Store submission support, compliance checks, and a clean path to go-live.",
   },
   {
-    title: "Cross-Platform Compatibility",
-    copy: "Reach more users with apps designed to work seamlessly across supported devices and platforms.",
+    title: "Secure by Default",
+    copy: "Role-based access, careful data handling, and production practices teams can trust.",
   },
   {
-    title: "Scalable & High-Performance Apps",
-    copy: "Build applications that perform efficiently and grow alongside your business.",
+    title: "Built for Real Workflows",
+    copy: "Clinic, legal, commerce, and internal ops flows shaped around how your team already works.",
   },
   {
-    title: "Ongoing Support & Maintenance",
-    copy: "Keep your app updated, secure, and running smoothly with continuous improvements and support.",
+    title: "Support After Launch",
+    copy: "Fixes, OS updates, monitoring, and planned improvements so the app stays reliable in production.",
   },
 ];
 
@@ -269,13 +269,14 @@ export default function CodeAiCloudLandingPage() {
       <section className="landing-hero">
         <div className="landing-shell landing-hero-grid">
           <div>
-            <p className="landing-kicker">CodeAI Cloud</p>
+            <p className="landing-kicker">CodeAI Cloud · Hyderabad</p>
             <h1>
               <span className="landing-hero-line">Mobile App Development</span>
+              <span className="landing-hero-line landing-hero-line-loc">Company in Hyderabad</span>
             </h1>
             <p className="landing-lead">
-              Transform your business ideas into powerful, affordable mobile applications with
-              custom app design and development solutions tailored to your business goals.
+              Custom Android, iOS, and cross-platform apps with clear scope, affordable delivery,
+              and a free consultation to map your first release.
             </p>
             <ul className="landing-checks">
               {heroChecks.map((item) => (
@@ -358,7 +359,7 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker">Why CodeAI Cloud</p>
             <h2 id="why-heading" className="landing-heading-oneline landing-heading-oneline-light">
-              Built for businesses that need software that ships.
+              Why teams choose CodeAI Cloud for app development.
             </h2>
           </div>
           <ul className="landing-value-grid">
@@ -378,7 +379,7 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-bold">Services</p>
             <h2 className="landing-heading-oneline">
-              Cutting-edge mobile app services to power up your business.
+              Android, iOS, and cross-platform app development services.
             </h2>
           </div>
           <ul className="landing-service-grid">
@@ -398,17 +399,14 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-focus-head">
             <p className="landing-kicker landing-kicker-on-dark landing-kicker-bold">Our Approach</p>
             <h2 id="approach-heading" className="landing-heading-oneline-light">
-              Focused craft. Faster delivery.
-              <br />
-              Software that creates real business value.
+              From idea to launch with clear ownership.
             </h2>
           </div>
           <div className="landing-focus-layout">
             <div>
               <p className="landing-focus-lead">
-                We combine sharp product thinking with practical engineering — so your mobile app is
-                not just beautiful on day one, but reliable, affordable, and ready to grow with your
-                business.
+                Practical product thinking plus solid engineering — so your app stays reliable,
+                affordable, and ready to grow after the first release.
               </p>
               <ul className="landing-focus-grid">
                 {approachPoints.map((point) => (
@@ -440,12 +438,11 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-bold">Our Key Features</p>
             <h2 id="features-heading" className="landing-heading-oneline">
-              Why Choose Our App Development Services?
+              How we keep delivery clear from kickoff to launch.
             </h2>
             <p className="landing-lead">
-              We build powerful, user-friendly, and scalable mobile applications tailored to your
-              business goals. Our team combines innovative technology, intuitive design, and reliable
-              support to turn your app idea into a successful digital solution.
+              Discovery, demos, store release, and post-launch support — structured so your mobile
+              app stays on scope and ready for real users.
             </p>
           </div>
           <ul className="landing-features-grid">
@@ -468,13 +465,11 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-process">Process</p>
             <h2 className="landing-heading-oneline landing-heading-oneline-light">
-              Idea to App Store launch in six structured steps.
+              Six steps from discovery to App Store launch.
             </h2>
             <p className="landing-lead landing-process-lead">
-              We run every project with <strong>Agile methodology</strong> — short sprints, clear
-              milestones, and regular demos — so you always know what is shipping next. From discovery
-              to store launch, each step is designed to reduce risk, keep quality high, and move your
-              app idea forward with confidence.
+              We run projects with <strong>Agile sprints</strong>, clear milestones, and regular
+              demos — so you always know what ships next from discovery through store release.
             </p>
           </div>
           <ol className="landing-process-grid">
@@ -493,10 +488,10 @@ export default function CodeAiCloudLandingPage() {
       <section id="work" className="landing-section landing-section-muted scroll-mt-24" aria-labelledby="work-heading">
         <div className="landing-shell">
           <div className="landing-section-head">
-            <h2 id="work-heading">Our Work</h2>
+            <h2 id="work-heading">Client work in production</h2>
             <p className="landing-lead landing-work-lead">
-              Real production systems for clinics and legal teams — designed, built, and supported
-              with the same focused partnership model we bring to every engagement.
+              Live systems for clinics and legal teams in Hyderabad — built and supported with the
+              same focused partnership we bring to every engagement.
             </p>
           </div>
           <ul className="landing-work-grid">
@@ -540,11 +535,11 @@ export default function CodeAiCloudLandingPage() {
         <div className="landing-shell">
           <div className="landing-section-head">
             <h2 id="testimonials-heading" className="landing-heading-oneline-light">
-              Client Testimonials
+              What clients say after launch
             </h2>
             <p className="landing-lead landing-testimonials-lead">
-              Honest feedback from partners who use the software every day — clinics, legal teams,
-              and founders who needed a clear path from idea to launch.
+              Feedback from partners who use the software daily — clinics, legal teams, and founders
+              who needed a clear path from idea to launch.
             </p>
           </div>
           <ul className="landing-testimonial-grid">
@@ -603,7 +598,7 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-bold">Technology</p>
             <h2 className="landing-heading-oneline">
-              Modern stack for mobile, web, and cloud products.
+              Mobile, backend, and cloud tools we ship with.
             </h2>
           </div>
           <ul className="landing-tech-grid">
@@ -627,7 +622,7 @@ export default function CodeAiCloudLandingPage() {
           <div className="landing-section-head landing-section-head-wide">
             <p className="landing-kicker landing-kicker-bold">Industries</p>
             <h2 className="landing-heading-oneline landing-heading-oneline-light">
-              Built for teams across growing verticals.
+              Industries we build mobile apps for.
             </h2>
           </div>
           <IndustryList />
@@ -639,10 +634,10 @@ export default function CodeAiCloudLandingPage() {
         <div className="landing-shell landing-contact-grid">
           <div>
             <p className="landing-kicker landing-kicker-on-dark">Inquiry</p>
-            <h2>Have an App Idea? Let&apos;s Build It Together.</h2>
+            <h2>Have an app idea? Let&apos;s plan the first release.</h2>
             <p>
-              Share your requirements and we&apos;ll help you plan an affordable application —
-              Android, iOS, or cross-platform — built for your business.
+              Share your goals and we&apos;ll outline an affordable Android, iOS, or cross-platform
+              path for your business.
             </p>
             <div className="landing-contact-meta">
               <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
@@ -669,10 +664,10 @@ export default function CodeAiCloudLandingPage() {
       {/* Final CTA */}
       <section className="landing-final-cta">
         <div className="landing-shell">
-          <h2>Ready to Build Your Mobile Application?</h2>
+          <h2>Ready to build your mobile app?</h2>
           <p>
-            Get a free consultation and a clear path to an affordable mobile application —
-            from idea to launch.
+            Get a free consultation and a clear path from idea to launch — with scoped, affordable
+            delivery.
           </p>
           <div className="landing-cta-row">
             <a href={`tel:${SITE_PHONE}`} className="btn-call-today">

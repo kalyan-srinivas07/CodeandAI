@@ -3,9 +3,9 @@ import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 
 export const metadata: Metadata = {
-  title: "Testimonials",
+  title: "Client Testimonials",
   description:
-    "What clients say about working with CodeandAI on web, mobile, and enterprise software.",
+    "What clients say about CodeAI Cloud — feedback from Galaxy Dental Care, JusticeHome, and teams who shipped production software.",
   alternates: {
     canonical: "/testimonials",
   },
@@ -39,8 +39,8 @@ export default function TestimonialsPage() {
       <PageBanner
         tone="sky"
         eyebrow="Testimonials"
-        title="What partners say when the software ships."
-        copy="Feedback from teams who trusted us with their web apps, clinic systems, and legal practice software."
+        title="What clients say after launch."
+        copy="Feedback from teams who trusted CodeAI Cloud with clinic systems, legal practice software, and production apps."
         cta={{ href: "/contact", label: "Contact us" }}
         secondaryCta={{ href: "/clients", label: "Customer stories" }}
       />

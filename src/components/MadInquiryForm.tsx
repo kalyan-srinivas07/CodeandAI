@@ -208,8 +208,8 @@ export default function MadInquiryForm() {
       </div>
 
       <div className="mad-form-head">
-        <h2>Get a Free App Consultation &amp; Cost Estimate</h2>
-        <p>Share a few details — we typically reply within one business day.</p>
+        <h2>Free app consultation &amp; cost estimate</h2>
+        <p>Share a few project details — we typically reply within one business day.</p>
         {industryNote ? <p className="mad-form-industry-note">{industryNote}</p> : null}
       </div>
 

@@ -66,12 +66,12 @@ export default function ContactPage() {
           <div className="relative z-10 mx-auto flex h-full max-w-xl flex-col justify-center px-5 py-16 md:px-10 md:py-24">
             <p className="page-banner-eyebrow">Contact</p>
             <h1 className="site-heading mt-4 text-white">
-              Tell us what you&apos;re building.
+              Contact CodeAI Cloud for app development.
             </h1>
             <p className="mt-5 text-base leading-relaxed text-white/75 md:text-lg">
-              Share your digital need — a web product, mobile app, enterprise
-              system, or full software solution. We typically reply within two
-              business days.
+              Share your Android, iOS, cross-platform, or custom business app
+              idea. We typically reply within two business days with clear next
+              steps.
             </p>
 
             <div className="mt-10 space-y-6 border-t border-white/15 pt-8">

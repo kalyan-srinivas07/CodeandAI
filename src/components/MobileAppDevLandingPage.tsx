@@ -704,8 +704,8 @@ export default function MobileAppDevLandingPage() {
                 <span className="mad-hero-title-place">in Hyderabad</span>
               </h1>
               <p className="mad-hero-lead">
-                <strong>CodeAI Cloud</strong> builds custom Android, iOS, and cross-platform apps —
-                from first idea to store launch.
+                <strong>CodeAI Cloud</strong> is a mobile app development company in Hyderabad —
+                custom Android, iOS, and cross-platform apps from first idea to store launch.
               </p>
 
               <HeroPlatformIcons />
@@ -768,15 +768,14 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-intro-head">
             <p className="mad-eyebrow">How we work</p>
-            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
+            <h2 id="mad-intro-heading">Custom apps shaped around how your business runs</h2>
             <p className="mad-intro-lead">
-              We are a <strong className="mad-text-gold">mobile app development service provider</strong>{" "}
-              focused on clear scope and production delivery. Example client work includes{" "}
+              We are a <strong className="mad-text-gold">mobile app development company in Hyderabad</strong>{" "}
+              focused on clear scope and production delivery. Client work includes{" "}
               <strong className="mad-text-gold">Galaxy Dental Care</strong> — one of Hyderabad&apos;s
               top dental clinics, with <strong className="mad-text-gold">10 branches</strong> on a
-              shared system we built — and advocate practice software via JusticeHome. More industries
-              sit in a compact grid below. Scoped delivery, regular demos, and an affordable path from
-              discovery to launch.
+              shared system we built — and advocate practice software via JusticeHome. Scoped
+              delivery, regular demos, and an affordable path from discovery to launch.
             </p>
           </div>
 
@@ -927,11 +926,11 @@ export default function MobileAppDevLandingPage() {
           <div className="mad-industry-board">
             <div className="mad-section-head mad-section-head-light mad-industry-board-head">
               <p className="mad-eyebrow">More industries</p>
-              <h2 id="mad-industries-heading">Apps across growing verticals</h2>
+              <h2 id="mad-industries-heading">Mobile apps for more industries</h2>
               <p>
-                Beyond dental and law, we build practical Android, iOS, and cross-platform apps for
-                clinics, commerce, startups, education, property, logistics, and internal teams —
-                tap a vertical to start a consultation already aimed at that industry.
+                Beyond dental and law, we build Android, iOS, and cross-platform apps for clinics,
+                commerce, startups, education, property, logistics, and internal teams — tap a
+                vertical to start a consultation aimed at that industry.
               </p>
             </div>
 
@@ -972,10 +971,10 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-section-head">
             <p className="mad-eyebrow mad-eyebrow-on-dark">What we deliver</p>
-            <h2 id="mad-services-heading">End-to-end mobile application development</h2>
+            <h2 id="mad-services-heading">End-to-end mobile app development services</h2>
             <p>
-              Six focused services across the app lifecycle — from design and build to store launch
-              and ongoing support. Portfolio mockups stay in Our Work; this grid stays scannable.
+              Six services across the app lifecycle — design, build, store launch, and ongoing
+              support — kept scannable so you can pick what you need first.
             </p>
           </div>
 
@@ -1049,7 +1048,7 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-section-head mad-section-head-light">
             <p className="mad-eyebrow">Social proof</p>
-            <h2 id="mad-testimonials-heading">What partners say when the software ships</h2>
+            <h2 id="mad-testimonials-heading">What clients say after their apps ship</h2>
             <p>
               Feedback from the people who run the systems — named partners, clear roles, and the
               workflows they use every day.
@@ -1108,10 +1107,10 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-section-head mad-section-head-light">
             <p className="mad-eyebrow">Stack</p>
-            <h2 id="mad-tech-heading">Modern tools for mobile and cloud products</h2>
+            <h2 id="mad-tech-heading">Technology stack for mobile and cloud apps</h2>
             <p>
-              Technologies we use across the app lifecycle — grouped so you can see the mobile,
-              backend, and web pieces at a glance.
+              Tools we use across the app lifecycle — grouped so you can see the mobile, backend,
+              and web pieces at a glance.
             </p>
           </div>
           <div className="mad-tech-categories">
@@ -1145,7 +1144,7 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell mad-faq-layout">
           <div className="mad-faq-intro">
             <p className="mad-eyebrow">FAQ</p>
-            <h2 id="mad-faq-heading">Frequently asked questions</h2>
+            <h2 id="mad-faq-heading">Mobile app development FAQs</h2>
             <p>
               Straight answers on cost, ownership, store launch, integrations, security, and
               support — tap a question to expand.
@@ -1174,11 +1173,10 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell mad-bottom-panel">
           <div className="mad-bottom-copy">
             <p className="mad-eyebrow mad-eyebrow-on-dark">Next step</p>
-            <h2 id="mad-bottom-heading">Let&apos;s discuss your mobile app requirements</h2>
+            <h2 id="mad-bottom-heading">Discuss your mobile app requirements</h2>
             <p>
-              Share your idea, audience, and must-have features — we&apos;ll help you choose
-              Android, iOS, or cross-platform and outline a clear path from consultation to
-              launch.
+              Share your idea, audience, and must-haves — we&apos;ll help you choose Android, iOS,
+              or cross-platform and outline a clear path from consultation to launch.
             </p>
             <a href="#contact" className="mad-btn mad-btn-cta-primary">
               Get Free Consultation

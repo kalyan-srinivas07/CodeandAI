@@ -11,9 +11,9 @@ import "./globals.css";
 const GOOGLE_FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap";
 
-const titleDefault = "CodeAI Cloud — Mobile App Development";
+const titleDefault = "Mobile App Development Company in Hyderabad | CodeAI Cloud";
 const description =
-  "Mobile app development — Android, iOS, cross-platform, UI/UX, and business applications built to ship.";
+  "CodeAI Cloud builds custom Android, iOS, and cross-platform mobile apps in Hyderabad — clear scope, affordable delivery, and free consultation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   description,
   applicationName: SITE_NAME,
   keywords: [
+    "mobile app development company in Hyderabad",
     "mobile app development",
-    "affordable mobile application",
-    "affordable application development",
     "Android app development",
     "iOS app development",
+    "cross-platform app development",
     "Flutter",
     "React Native",
     "custom business applications",

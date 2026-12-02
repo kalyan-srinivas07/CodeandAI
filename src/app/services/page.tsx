@@ -3,9 +3,9 @@ import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Mobile App Development Services in Hyderabad",
   description:
-    "Software solutions from CodeandAI — web apps, Android, iPhone, and enterprise digital systems.",
+    "CodeAI Cloud services — Android, iOS, cross-platform, web applications, and custom business software for teams in Hyderabad.",
   alternates: {
     canonical: "/services",
   },
@@ -24,7 +24,7 @@ const services = [
   },
   {
     id: "android",
-    title: "Android applications",
+    title: "Android app development",
     body: "Android apps for consumers and field teams — engineered for clarity, reliability, and Play Store readiness.",
     points: [
       "Native-feeling mobile UX",
@@ -34,8 +34,8 @@ const services = [
   },
   {
     id: "iphone",
-    title: "iPhone applications",
-    body: "iOS apps with polished interfaces and a clear path from prototype to App Store — including enterprise distribution.",
+    title: "iOS app development",
+    body: "iPhone and iPad apps with polished interfaces and a clear path from prototype to App Store — including enterprise distribution.",
     points: [
       "iPhone-first product design",
       "Secure account & data flows",
@@ -44,8 +44,8 @@ const services = [
   },
   {
     id: "enterprise",
-    title: "Enterprise software solutions",
-    body: "End-to-end digital systems for operations, automation, and growth — built for enterprise demands.",
+    title: "Custom business applications",
+    body: "Internal and customer-facing systems for operations, automation, and growth — shaped to real team workflows.",
     points: [
       "Custom business software",
       "Workflow & operations systems",
@@ -54,11 +54,11 @@ const services = [
   },
   {
     id: "digital",
-    title: "All digital needs",
-    body: "From a first MVP to a multi-product roadmap — develop, modernize, and maintain your digital stack.",
+    title: "Cross-platform & product support",
+    body: "From a focused MVP to a multi-product roadmap — Flutter/React Native builds, modernization, and ongoing support.",
     points: [
+      "Cross-platform mobile delivery",
       "Product strategy & UX",
-      "Modernization of legacy tools",
       "Ongoing development & support",
     ],
   },
@@ -70,9 +70,9 @@ export default function ServicesPage() {
       <PageBanner
         tone="navy"
         eyebrow="What we do"
-        title="Cutting-edge solutions to power up your business."
-        copy="Web applications, Android and iPhone apps, and enterprise digital systems — engineered to help organizations transform and scale."
-        cta={{ href: "/contact", label: "Learn more" }}
+        title="Mobile app and software development services."
+        copy="Android, iOS, cross-platform, web applications, and custom business systems — built for clear scope and production delivery in Hyderabad."
+        cta={{ href: "/contact", label: "Get a consultation" }}
         secondaryCta={{ href: "/clients", label: "Customer stories" }}
       />
 

@@ -20,8 +20,8 @@ export default function Footer() {
             CodeAI <span className="text-[#5eead4]">Cloud</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#e8eef0]">
-            Mobile app development — Android, iOS, cross-platform, UI/UX, and business
-            applications built to ship.
+            Mobile app development company in Hyderabad — custom Android, iOS, and
+            cross-platform apps with clear scope and affordable delivery.
           </p>
           <button
             type="button"
