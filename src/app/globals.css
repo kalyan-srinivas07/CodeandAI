@@ -3697,43 +3697,18 @@ textarea.field {
   position: relative;
   z-index: 1;
   width: min(100%, 34rem);
-  max-height: min(92vh, 44rem);
+  max-height: min(94vh, 52rem);
   overflow: auto;
-  padding: 1.25rem;
+  padding: 1rem 1.15rem 1.25rem;
   border-radius: 0.85rem;
   background: #fffdf8;
   box-shadow: 0 28px 60px rgba(8, 16, 34, 0.35);
 }
 
-.consultation-popup-head {
+.consultation-popup-toolbar {
   display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.consultation-popup-kicker {
-  margin: 0 0 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #b98a2f;
-}
-
-.consultation-popup-head h3 {
-  margin: 0;
-  font-family: var(--font-syne), sans-serif;
-  font-size: 1.35rem;
-  color: #0f1c33;
-}
-
-.consultation-popup-copy {
-  margin: 0 0 1rem;
-  color: rgba(15, 28, 51, 0.7);
-  font-size: 0.92rem;
-  line-height: 1.55;
+  justify-content: flex-end;
+  margin-bottom: 0.35rem;
 }
 
 .consultation-popup-close {
@@ -3747,10 +3722,12 @@ textarea.field {
   cursor: pointer;
 }
 
-.consultation-popup .landing-form {
-  border: none;
+.consultation-popup .mad-form {
+  margin: 0;
   padding: 0;
+  border: none;
   background: transparent;
+  box-shadow: none;
 }
 
 .landing-final-cta {

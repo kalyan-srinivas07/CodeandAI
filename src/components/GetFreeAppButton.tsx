@@ -4,7 +4,7 @@ import { useConsultation } from "@/components/ConsultationProvider";
 
 export default function GetFreeAppButton({
   className,
-  children = "Get Free App",
+  children = "Get Free Consultation",
   onClick,
 }: {
   className?: string;

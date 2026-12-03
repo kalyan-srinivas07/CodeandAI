@@ -1,8 +1,8 @@
-/** Flat primary menu — no dropdowns. */
+/** Flat primary menu — no dropdowns. Order matches page section flow. */
 export const primaryNav = [
-  { id: "services", label: "Services" },
   { id: "process", label: "Process" },
   { id: "work", label: "Our Work" },
+  { id: "services", label: "Services" },
   { id: "testimonials", label: "Testimonials" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },

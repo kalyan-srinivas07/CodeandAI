@@ -34,7 +34,13 @@ function digitsOnly(value: string) {
   return value.replace(/\D/g, "");
 }
 
-export default function MadInquiryForm() {
+export default function MadInquiryForm({
+  formId = "quote",
+  leadLocation = "inline",
+}: {
+  formId?: string;
+  leadLocation?: "inline" | "popup";
+} = {}) {
   const userEdited = useRef(false);
   const phoneInputRef = useRef<HTMLInputElement>(null);
 
@@ -70,13 +76,13 @@ export default function MadInquiryForm() {
       clearPersonalFields();
     }
 
-    const form = document.getElementById("quote");
+    const form = document.getElementById(formId);
     form?.addEventListener("animationstart", onAutofillAnimation as EventListener);
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
       form?.removeEventListener("animationstart", onAutofillAnimation as EventListener);
     };
-  }, []);
+  }, [formId]);
 
   useEffect(() => {
     function syncIndustryFromUrl() {
@@ -147,7 +153,7 @@ export default function MadInquiryForm() {
         throw new Error(result.error);
       }
 
-      trackLeadSuccess("inline");
+      trackLeadSuccess(leadLocation);
 
       userEdited.current = false;
       setFullName("");
@@ -169,7 +175,7 @@ export default function MadInquiryForm() {
     <form
       className="mad-form"
       onSubmit={handleSubmit}
-      id="quote"
+      id={formId}
       method="post"
       autoComplete="off"
       data-lpignore="true"

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import GetFreeAppButton from "@/components/GetFreeAppButton";
 import MadInquiryForm from "@/components/MadInquiryForm";
 import { madFaqs } from "@/data/mad-faqs";
 import { type IndustryId } from "@/data/mad-industries";
@@ -344,12 +345,11 @@ const industryGrid: {
 function openConsultationForIndustry(industryId: IndustryId) {
   const url = new URL(window.location.href);
   url.searchParams.set("industry", industryId);
-  url.hash = "contact";
-  window.history.pushState({}, "", `${url.pathname}?${url.searchParams.toString()}#contact`);
+  url.hash = "quote";
+  window.history.pushState({}, "", `${url.pathname}?${url.searchParams.toString()}#quote`);
   window.dispatchEvent(new CustomEvent("mad-industry-selected", { detail: industryId }));
 
-  const formAnchor = document.getElementById("contact") ?? document.getElementById("quote");
-  formAnchor?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("quote")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 const testimonials = [
@@ -739,7 +739,7 @@ export default function MobileAppDevLandingPage() {
               </div>
             </div>
 
-            <div className="mad-hero-form-wrap scroll-mt-24" id="contact">
+            <div className="mad-hero-form-wrap scroll-mt-24">
               <MadInquiryForm />
             </div>
           </div>
@@ -929,7 +929,7 @@ export default function MobileAppDevLandingPage() {
               {industryGrid.map((item) => (
                 <li key={item.id} id={item.id}>
                   <a
-                    href={`?industry=${item.id}#contact`}
+                    href={`?industry=${item.id}#quote`}
                     className={`mad-industry-tile mad-industry-${item.tone}`}
                     onClick={(event) => {
                       event.preventDefault();
@@ -1037,9 +1037,9 @@ export default function MobileAppDevLandingPage() {
             </ul>
             <div className="mad-platform-action">
               <p>Not sure which path fits? Share the idea and we will recommend one.</p>
-              <a href="#contact" className="mad-btn mad-btn-solid">
+              <GetFreeAppButton className="mad-btn mad-btn-solid">
                 Start Your App Project
-              </a>
+              </GetFreeAppButton>
             </div>
           </div>
         </div>
@@ -1174,7 +1174,11 @@ export default function MobileAppDevLandingPage() {
         </div>
       </section>
 
-      <section className="mad-section mad-bottom-cta" aria-labelledby="mad-bottom-heading">
+      <section
+        id="contact"
+        className="mad-section mad-bottom-cta scroll-mt-24"
+        aria-labelledby="mad-bottom-heading"
+      >
         <div className="mad-shell mad-bottom-panel">
           <div className="mad-bottom-copy">
             <p className="mad-eyebrow mad-eyebrow-on-dark">Next step</p>
@@ -1184,9 +1188,7 @@ export default function MobileAppDevLandingPage() {
               understand the suitable platform, project scope and next steps for your mobile
               application.
             </p>
-            <a href="#contact" className="mad-btn mad-btn-cta-primary">
-              Get Free Consultation
-            </a>
+            <GetFreeAppButton className="mad-btn mad-btn-cta-primary" />
           </div>
 
           <div className="mad-bottom-contact" aria-label="Direct contact options">

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import GetFreeAppButton from "@/components/GetFreeAppButton";
 import MobileNav from "@/components/MobileNav";
 import { primaryNav, primaryNavHref } from "@/data/nav";
-import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
+import { SITE_PHONE } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();
@@ -36,10 +37,11 @@ export default function Header() {
           <a
             href={`tel:${SITE_PHONE}`}
             className="btn-call-today !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
-            aria-label={`Call ${SITE_PHONE_DISPLAY}`}
+            aria-label={`Call ${SITE_PHONE}`}
           >
-            Call
+            Call {SITE_PHONE}
           </a>
+          <GetFreeAppButton className="btn-learn-more hidden !px-3.5 !py-2 text-[12px] sm:inline-flex lg:!px-4 lg:text-[13px]" />
           <MobileNav />
         </div>
       </div>

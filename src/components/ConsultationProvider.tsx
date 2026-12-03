@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import LandingInquiryForm from "@/components/LandingInquiryForm";
+import MadInquiryForm from "@/components/MadInquiryForm";
 
 type ConsultationContextValue = {
   openConsultation: () => void;
@@ -75,19 +75,14 @@ function ConsultationPopup({
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="consultation-popup-head">
-          <div>
-            <p className="consultation-popup-kicker">Inquiry</p>
-            <h3 id={titleId}>Get Free App</h3>
-          </div>
+        <div className="consultation-popup-toolbar">
           <button type="button" className="consultation-popup-close" onClick={onClose}>
             Close
           </button>
         </div>
-        <p className="consultation-popup-copy">
-          Fill in the form below and we&apos;ll get back with clear next steps for your app.
-        </p>
-        <LandingInquiryForm />
+        <div id={titleId}>
+          <MadInquiryForm formId="consultation-quote" leadLocation="popup" />
+        </div>
       </div>
     </div>,
     document.body,
