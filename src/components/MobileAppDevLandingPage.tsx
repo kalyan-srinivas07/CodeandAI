@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 import MadInquiryForm from "@/components/MadInquiryForm";
@@ -776,45 +775,89 @@ export default function MobileAppDevLandingPage() {
         <div className="india-flag-band mad-hero-band" aria-hidden="true" />
       </section>
 
-      <section className="mad-section mad-intro scroll-mt-24" id="process" aria-labelledby="mad-intro-heading">
+      <section className="mad-section mad-services scroll-mt-24" id="services" aria-labelledby="mad-services-heading">
         <div className="mad-shell">
-          <div className="mad-intro-head">
-            <p className="mad-eyebrow">How we work</p>
-            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
-            <p className="mad-intro-lead">
-              Businesses comparing{" "}
-              <strong className="mad-text-gold">app development companies in Hyderabad</strong>{" "}
-              should look for a clear development process, transparent project scope and reliable
-              post-launch support. At CodeAI Cloud, we follow a structured approach with regular
-              project demos, clear milestones and solutions designed around your business
-              requirements. Our work includes projects for Galaxy Dental Care and JusticeHome.
+          <div className="mad-section-head">
+            <p className="mad-eyebrow mad-eyebrow-on-dark">What we deliver</p>
+            <h2 id="mad-services-heading">End-to-end mobile application development</h2>
+            <p>
+              Our <strong>mobile app developers</strong> work across the complete application
+              lifecycle, from planning and UI/UX design to development, testing, app store launch
+              and ongoing support. We provide Android, iOS and cross-platform development based on
+              your project requirements.
             </p>
           </div>
 
-          <div className="mad-process-board">
-            <div className="mad-process-board-head">
-              <p className="mad-process-board-kicker">Step-by-step delivery</p>
-              <h3 className="mad-process-board-title">Idea → Design → Build → Launch</h3>
+          <div className="mad-service-groups">
+            {serviceGroups.map((group) => (
+              <section
+                key={group.id}
+                className="mad-service-group"
+                aria-labelledby={`mad-service-${group.id}`}
+              >
+                <header className="mad-service-group-head">
+                  <h3 id={`mad-service-${group.id}`}>{group.title}</h3>
+                  <p>{group.summary}</p>
+                </header>
+                <ul className="mad-service-grid">
+                  {group.items.map((service) => (
+                    <li key={service.title} className="mad-service-card">
+                      <div className="mad-service-card-top">
+                        <span className="mad-service-icon" aria-hidden="true">
+                          {service.icon}
+                        </span>
+                        <h4>{service.title}</h4>
+                      </div>
+                      <p>{service.copy}</p>
+                      <ul className="mad-service-points">
+                        {service.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          <div className="mad-platform-compare" aria-labelledby="mad-platform-heading">
+            <div className="mad-platform-compare-head">
+              <p className="mad-eyebrow">Choose your path</p>
+              <h3 id="mad-platform-heading">Pick the platform for your first release</h3>
+              <p>
+                Android covers the most phones. iOS reaches App Store users. A shared build is the
+                faster way to launch on both.
+              </p>
             </div>
-            <ol className="mad-process">
-              {processSteps.map((item, index) => (
-                <li key={item.step} className={`mad-process-item mad-process-${item.tone}`}>
-                  <div className="mad-process-node" aria-hidden="true">
-                    <span className="mad-process-icon">{item.icon}</span>
-                    <span className="mad-process-badge">{item.step}</span>
-                    {index < processSteps.length - 1 ? (
-                      <span className="mad-process-connector" />
-                    ) : null}
-                  </div>
-                  <div className="mad-process-body">
-                    <span className="mad-process-step">Step {item.step}</span>
-                    <h3>{item.title}</h3>
-                    <p className="mad-process-outcome">{item.outcome}</p>
-                    <p>{item.copy}</p>
-                  </div>
+            <ul className="mad-platform-cards">
+              {platformCompare.map((item) => (
+                <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
+                  <h4 className="mad-platform-name">{item.title}</h4>
+                  <p className="mad-platform-lead">{item.bestFor}</p>
+                  <dl className="mad-platform-facts">
+                    <div>
+                      <dt>Reach</dt>
+                      <dd>{item.reach}</dd>
+                    </div>
+                    <div>
+                      <dt>Timeline</dt>
+                      <dd>{item.timeline}</dd>
+                    </div>
+                    <div>
+                      <dt>Cost</dt>
+                      <dd>{item.cost}</dd>
+                    </div>
+                  </dl>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <div className="mad-platform-action">
+              <p>Not sure which path fits? Share the idea and we will recommend one.</p>
+              <GetFreeAppButton className="mad-btn mad-btn-solid">
+                Start Your App Project
+              </GetFreeAppButton>
+            </div>
           </div>
         </div>
       </section>
@@ -912,6 +955,49 @@ export default function MobileAppDevLandingPage() {
         ))}
       </section>
 
+      <section className="mad-section mad-intro scroll-mt-24" id="process" aria-labelledby="mad-intro-heading">
+        <div className="mad-shell">
+          <div className="mad-intro-head">
+            <p className="mad-eyebrow">How we work</p>
+            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
+            <p className="mad-intro-lead">
+              Businesses comparing{" "}
+              <strong className="mad-text-gold">app development companies in Hyderabad</strong>{" "}
+              should look for a clear development process, transparent project scope and reliable
+              post-launch support. At CodeAI Cloud, we follow a structured approach with regular
+              project demos, clear milestones and solutions designed around your business
+              requirements. Our work includes projects for Galaxy Dental Care and JusticeHome.
+            </p>
+          </div>
+
+          <div className="mad-process-board">
+            <div className="mad-process-board-head">
+              <p className="mad-process-board-kicker">Step-by-step delivery</p>
+              <h3 className="mad-process-board-title">Idea → Design → Build → Launch</h3>
+            </div>
+            <ol className="mad-process">
+              {processSteps.map((item, index) => (
+                <li key={item.step} className={`mad-process-item mad-process-${item.tone}`}>
+                  <div className="mad-process-node" aria-hidden="true">
+                    <span className="mad-process-icon">{item.icon}</span>
+                    <span className="mad-process-badge">{item.step}</span>
+                    {index < processSteps.length - 1 ? (
+                      <span className="mad-process-connector" />
+                    ) : null}
+                  </div>
+                  <div className="mad-process-body">
+                    <span className="mad-process-step">Step {item.step}</span>
+                    <h3>{item.title}</h3>
+                    <p className="mad-process-outcome">{item.outcome}</p>
+                    <p>{item.copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section className="mad-section mad-industry-grid-section" aria-labelledby="mad-industries-heading">
         <div className="mad-shell">
           <div className="mad-industry-board">
@@ -954,93 +1040,6 @@ export default function MobileAppDevLandingPage() {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="mad-section mad-services scroll-mt-24" id="services" aria-labelledby="mad-services-heading">
-        <div className="mad-shell">
-          <div className="mad-section-head">
-            <p className="mad-eyebrow mad-eyebrow-on-dark">What we deliver</p>
-            <h2 id="mad-services-heading">End-to-end mobile application development</h2>
-            <p>
-              Our <strong>mobile app developers</strong> work across the complete application
-              lifecycle, from planning and UI/UX design to development, testing, app store launch
-              and ongoing support. We provide Android, iOS and cross-platform development based on
-              your project requirements.
-            </p>
-          </div>
-
-          <div className="mad-service-groups">
-            {serviceGroups.map((group) => (
-              <section
-                key={group.id}
-                className="mad-service-group"
-                aria-labelledby={`mad-service-${group.id}`}
-              >
-                <header className="mad-service-group-head">
-                  <h3 id={`mad-service-${group.id}`}>{group.title}</h3>
-                  <p>{group.summary}</p>
-                </header>
-                <ul className="mad-service-grid">
-                  {group.items.map((service) => (
-                    <li key={service.title} className="mad-service-card">
-                      <div className="mad-service-card-top">
-                        <span className="mad-service-icon" aria-hidden="true">
-                          {service.icon}
-                        </span>
-                        <h4>{service.title}</h4>
-                      </div>
-                      <p>{service.copy}</p>
-                      <ul className="mad-service-points">
-                        {service.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-
-          <div className="mad-platform-compare" aria-labelledby="mad-platform-heading">
-            <div className="mad-platform-compare-head">
-              <p className="mad-eyebrow">Choose your path</p>
-              <h3 id="mad-platform-heading">Pick the platform for your first release</h3>
-              <p>
-                Android covers the most phones. iOS reaches App Store users. A shared build is the
-                faster way to launch on both.
-              </p>
-            </div>
-            <ul className="mad-platform-cards">
-              {platformCompare.map((item) => (
-                <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
-                  <h4 className="mad-platform-name">{item.title}</h4>
-                  <p className="mad-platform-lead">{item.bestFor}</p>
-                  <dl className="mad-platform-facts">
-                    <div>
-                      <dt>Reach</dt>
-                      <dd>{item.reach}</dd>
-                    </div>
-                    <div>
-                      <dt>Timeline</dt>
-                      <dd>{item.timeline}</dd>
-                    </div>
-                    <div>
-                      <dt>Cost</dt>
-                      <dd>{item.cost}</dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-            <div className="mad-platform-action">
-              <p>Not sure which path fits? Share the idea and we will recommend one.</p>
-              <GetFreeAppButton className="mad-btn mad-btn-solid">
-                Start Your App Project
-              </GetFreeAppButton>
-            </div>
           </div>
         </div>
       </section>
@@ -1283,9 +1282,6 @@ export default function MobileAppDevLandingPage() {
 
       <footer className="mad-page-footer">
         <div className="mad-shell mad-page-footer-inner">
-          <p>
-            <Link href="/">Back to {SITE_NAME} home</Link>
-          </p>
           <p className="mad-page-footer-note">
             Direct contact preferred — WhatsApp, email, or phone above.
           </p>

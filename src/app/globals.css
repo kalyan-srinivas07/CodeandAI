@@ -3699,9 +3699,10 @@ textarea.field {
   width: min(100%, 34rem);
   max-height: min(94vh, 52rem);
   overflow: auto;
-  padding: 1rem 1.15rem 1.25rem;
+  padding: 1rem 1.2rem 1.35rem;
   border-radius: 0.85rem;
-  background: #fffdf8;
+  border: 1px solid rgba(16, 24, 32, 0.08);
+  background: #ffffff;
   box-shadow: 0 28px 60px rgba(8, 16, 34, 0.35);
 }
 
@@ -3712,9 +3713,9 @@ textarea.field {
 }
 
 .consultation-popup-close {
-  border: 1px solid rgba(20, 40, 75, 0.16);
+  border: 1px solid rgba(20, 40, 75, 0.14);
   border-radius: 999px;
-  background: #fff;
+  background: #ffffff;
   color: #14284b;
   font-size: 0.78rem;
   font-weight: 700;
@@ -3726,8 +3727,46 @@ textarea.field {
   margin: 0;
   padding: 0;
   border: none;
-  background: transparent;
+  border-radius: 0;
+  background: #ffffff;
   box-shadow: none;
+  color: #101820;
+}
+
+.consultation-popup .mad-form-head h2 {
+  color: #101820;
+}
+
+.consultation-popup .mad-form-head p,
+.consultation-popup .mad-form-privacy {
+  color: rgba(16, 24, 32, 0.58);
+}
+
+.consultation-popup .mad-form input,
+.consultation-popup .mad-form select {
+  background: #ffffff;
+  border: 1px solid rgba(16, 24, 32, 0.14);
+  border-radius: 0.35rem;
+  color: #101820;
+}
+
+.consultation-popup .mad-form input::placeholder {
+  color: rgba(16, 24, 32, 0.42);
+}
+
+.consultation-popup .mad-form input:focus,
+.consultation-popup .mad-form select:focus {
+  border-color: rgba(16, 24, 32, 0.35);
+  box-shadow: 0 0 0 2px rgba(16, 24, 32, 0.08);
+}
+
+.consultation-popup .mad-form-submit {
+  background: #1a232e;
+  box-shadow: none;
+}
+
+.consultation-popup .mad-form-submit:hover {
+  background: #24303c;
 }
 
 .landing-final-cta {
