@@ -18,20 +18,20 @@ export function primaryNavTargetPath(pathname: string) {
   return "/";
 }
 
-/** @deprecated Prefer SectionNavLink — kept for any remaining callers. */
-export function primaryNavHref(pathname: string, sectionId: string) {
-  const target = primaryNavTargetPath(pathname);
-  if (pathname === target) {
-    return `#${sectionId}`;
-  }
-  return target;
+/** Path only — never includes a hash fragment. */
+export function primaryNavHref(pathname: string, _sectionId?: string) {
+  return primaryNavTargetPath(pathname);
 }
 
 export function scrollToSectionClean(sectionId: string) {
+  const clean = `${window.location.pathname}${window.location.search}`;
+  if (window.location.hash) {
+    window.history.replaceState(null, "", clean);
+  }
+
   const el = document.getElementById(sectionId);
   if (!el) return false;
   el.scrollIntoView({ behavior: "smooth", block: "start" });
-  const clean = `${window.location.pathname}${window.location.search}`;
   window.history.replaceState(null, "", clean);
   return true;
 }

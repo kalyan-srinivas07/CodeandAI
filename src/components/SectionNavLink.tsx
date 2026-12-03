@@ -25,9 +25,10 @@ export default function SectionNavLink({
 
   return (
     <a
-      href={onSamePage ? `#${sectionId}` : targetPath}
+      href={targetPath}
       className={className}
       onClick={(event) => {
+        // Keep the address bar hash-free — never navigate to #section.
         event.preventDefault();
         onNavigate?.();
 
