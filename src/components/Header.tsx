@@ -32,7 +32,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href={`tel:${SITE_PHONE}`}
             className="btn-call-today !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
@@ -40,9 +40,8 @@ export default function Header() {
           >
             Call
           </a>
+          <MobileNav />
         </div>
-
-        <MobileNav />
       </div>
     </header>
   );

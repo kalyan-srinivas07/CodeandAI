@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { SITE_PHONE_DISPLAY } from "@/lib/site";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { trackLeadSuccess } from "@/lib/track-lead";
 
@@ -107,7 +108,7 @@ export default function LandingInquiryForm() {
           data-lpignore="true"
           readOnly
           onFocus={(e) => e.currentTarget.removeAttribute("readOnly")}
-          placeholder="+91 8328670576"
+          placeholder={SITE_PHONE_DISPLAY}
         />
       </div>
 

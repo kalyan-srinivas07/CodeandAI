@@ -15,12 +15,21 @@ import {
   whatsappHref,
 } from "@/lib/site";
 
-const services: { title: string; stage: string; copy: string; includes: string; icon: ReactNode }[] = [
+const serviceGroups: {
+  id: string;
+  title: string;
+  summary: string;
+  items: { title: string; copy: string; points: string[]; icon: ReactNode }[];
+}[] = [
+  {
+    id: "build",
+    title: "Build",
+    summary: "Ship to the stores your customers already use.",
+    items: [
   {
     title: "Android App Development",
-    stage: "Build & release",
-    copy: "Native-quality Android apps engineered for Play Store launch and everyday device coverage.",
-    includes: "Includes Kotlin/Java or hybrid builds, Play Console setup, and device QA.",
+    copy: "Native-quality Android apps built by experienced Android developers in Hyderabad for seamless Play Store launch.",
+    points: ["Kotlin or hybrid", "Play Console setup", "Device testing"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="7" y="4" width="10" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -30,9 +39,8 @@ const services: { title: string; stage: string; copy: string; includes: string; 
   },
   {
     title: "iOS App Development",
-    stage: "Build & release",
-    copy: "Polished iPhone and iPad apps shaped for App Store guidelines and smooth user experience.",
-    includes: "Includes Swift/native or hybrid builds, TestFlight, and store submission support.",
+    copy: "iOS app development services in Hyderabad for businesses building iPhone and iPad apps.",
+    points: ["Swift or hybrid", "TestFlight builds", "Store submission"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="8" y="3" width="8" height="18" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -41,10 +49,9 @@ const services: { title: string; stage: string; copy: string; includes: string; 
     ),
   },
   {
-    title: "Cross-Platform Apps",
-    stage: "Build faster",
-    copy: "One shared Flutter or React Native codebase to reach Android and iOS without duplicating work.",
-    includes: "Includes shared UI, platform QA, and a single roadmap for both stores.",
+    title: "Cross-platform",
+    copy: "One codebase for Android and iOS.",
+    points: ["Flutter or React Native", "Shared interface", "One release plan"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -52,11 +59,17 @@ const services: { title: string; stage: string; copy: string; includes: string; 
       </svg>
     ),
   },
+    ],
+  },
+  {
+    id: "shape",
+    title: "Design and support",
+    summary: "Shape the product before launch, then keep it healthy after.",
+    items: [
   {
     title: "UI/UX Design",
-    stage: "Design",
-    copy: "Interactive screens and flows that make complex product ideas easy to use before development starts.",
-    includes: "Includes wireframes, clickable prototypes, and approved UI handoff.",
+    copy: "Interactive screens and flows by skilled app designers in Hyderabad before your app development starts.",
+    points: ["Wireframes", "Clickable prototypes", "Design handoff"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -65,10 +78,9 @@ const services: { title: string; stage: string; copy: string; includes: string; 
     ),
   },
   {
-    title: "Custom Business Apps",
-    stage: "Discover → Build",
-    copy: "Internal and customer-facing systems built around real operations — not generic templates.",
-    includes: "Includes workflow mapping, role-based access, and integrations your team needs.",
+    title: "Custom business apps",
+    copy: "Software shaped around how your team already works.",
+    points: ["Workflow mapping", "Role-based access", "Integrations"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 18V8l8-4 8 4v10l-8 4-8-4z" fill="none" stroke="currentColor" strokeWidth="1.7" />
@@ -77,10 +89,9 @@ const services: { title: string; stage: string; copy: string; includes: string; 
     ),
   },
   {
-    title: "Maintenance & Support",
-    stage: "Launch → Grow",
-    copy: "Keep the product stable after go-live with updates, monitoring, and planned improvements.",
-    includes: "Includes bug fixes, OS updates, store compliance, and feature iterations.",
+    title: "Maintenance",
+    copy: "Updates and fixes after the app is live.",
+    points: ["Bug fixes", "OS updates", "New features"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -93,35 +104,34 @@ const services: { title: string; stage: string; copy: string; includes: string; 
       </svg>
     ),
   },
+    ],
+  },
 ];
 
 const platformCompare = [
   {
     id: "android",
     title: "Android",
-    bestFor: "Broad India & global reach",
-    reach: "Largest device base — strong for mass-market and regional users",
-    timeline: "Native focus can take longer if iOS is also required",
-    cost: "Single-platform build is efficient; dual-native costs more",
-    performance: "Excellent native speed, hardware access, and Play Store control",
+    bestFor: "Best for the widest reach across everyday phones.",
+    reach: "Most phones in India and abroad",
+    timeline: "One build for the Play Store",
+    cost: "Lower than two native apps",
   },
   {
     id: "ios",
     title: "iOS",
-    bestFor: "Premium UX & App Store users",
-    reach: "High-value users on iPhone/iPad with strong retention patterns",
-    timeline: "Polished native delivery; dual-native extends the schedule",
-    cost: "Focused iOS build is efficient; pairing with Android raises budget",
-    performance: "Top-tier smoothness, security, and App Store standards",
+    bestFor: "Best for iPhone and iPad users on the App Store.",
+    reach: "People who use Apple devices",
+    timeline: "One build for the App Store",
+    cost: "Lower than two native apps",
   },
   {
     id: "cross",
     title: "Cross-Platform",
-    bestFor: "Speed + both stores",
-    reach: "Android and iOS from one product roadmap",
-    timeline: "Usually fastest path when both platforms are needed",
-    cost: "Best cost efficiency for dual-store launches",
-    performance: "Near-native with Flutter/React Native for most business apps",
+    bestFor: "Best when you want both stores from one build.",
+    reach: "Android and iOS together",
+    timeline: "Usually the fastest of the three",
+    cost: "One budget instead of two",
   },
 ] as const;
 
@@ -704,8 +714,10 @@ export default function MobileAppDevLandingPage() {
                 <span className="mad-hero-title-place">in Hyderabad</span>
               </h1>
               <p className="mad-hero-lead">
-                <strong>CodeAI Cloud</strong> is a mobile app development company in Hyderabad —
-                custom Android, iOS, and cross-platform apps from first idea to store launch.
+                <strong>CodeAI Cloud</strong> is a mobile app development company in Hyderabad
+                building custom Android, iOS and cross-platform applications for startups and
+                businesses. From understanding your requirements to design, development and app
+                store launch, we help turn your ideas into practical digital products.
               </p>
 
               <HeroPlatformIcons />
@@ -768,14 +780,14 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-intro-head">
             <p className="mad-eyebrow">How we work</p>
-            <h2 id="mad-intro-heading">Custom apps shaped around how your business runs</h2>
+            <h2 id="mad-intro-heading">Software shaped around how your business runs</h2>
             <p className="mad-intro-lead">
-              We are a <strong className="mad-text-gold">mobile app development company in Hyderabad</strong>{" "}
-              focused on clear scope and production delivery. Client work includes{" "}
-              <strong className="mad-text-gold">Galaxy Dental Care</strong> — one of Hyderabad&apos;s
-              top dental clinics, with <strong className="mad-text-gold">10 branches</strong> on a
-              shared system we built — and advocate practice software via JusticeHome. Scoped
-              delivery, regular demos, and an affordable path from discovery to launch.
+              Businesses comparing{" "}
+              <strong className="mad-text-gold">app development companies in Hyderabad</strong>{" "}
+              should look for a clear development process, transparent project scope and reliable
+              post-launch support. At CodeAI Cloud, we follow a structured approach with regular
+              project demos, clear milestones and solutions designed around your business
+              requirements. Our work includes projects for Galaxy Dental Care and JusticeHome.
             </p>
           </div>
 
@@ -803,13 +815,6 @@ export default function MobileAppDevLandingPage() {
                 </li>
               ))}
             </ol>
-          </div>
-
-          <div className="mad-intro-cta">
-            <a href="#contact" className="mad-btn mad-btn-discovery">
-              Book a Discovery Call
-            </a>
-            <p className="mad-intro-cta-note">Ready to discuss your app idea? We usually reply within one business day.</p>
           </div>
         </div>
       </section>
@@ -901,20 +906,6 @@ export default function MobileAppDevLandingPage() {
                     </ul>
                   </div>
                 </div>
-
-                <div className="mad-case-actions">
-                  <a href="#contact" className="mad-btn mad-btn-solid">
-                    {item.featured ? "Discuss a Dental Clinic App" : "Discuss a Similar App"}
-                  </a>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mad-btn mad-btn-line-dark"
-                  >
-                    Visit {item.brand}
-                  </a>
-                </div>
               </div>
             </div>
           </article>
@@ -971,47 +962,65 @@ export default function MobileAppDevLandingPage() {
         <div className="mad-shell">
           <div className="mad-section-head">
             <p className="mad-eyebrow mad-eyebrow-on-dark">What we deliver</p>
-            <h2 id="mad-services-heading">End-to-end mobile app development services</h2>
+            <h2 id="mad-services-heading">End-to-end mobile application development</h2>
             <p>
-              Six services across the app lifecycle — design, build, store launch, and ongoing
-              support — kept scannable so you can pick what you need first.
+              Our <strong>mobile app developers</strong> work across the complete application
+              lifecycle, from planning and UI/UX design to development, testing, app store launch
+              and ongoing support. We provide Android, iOS and cross-platform development based on
+              your project requirements.
             </p>
           </div>
 
-          <ol className="mad-service-grid">
-            {services.map((service, index) => (
-              <li key={service.title} className="mad-service-card">
-                <div className="mad-service-card-top">
-                  <span className="mad-service-icon" aria-hidden="true">
-                    {service.icon}
-                  </span>
-                  <span className="mad-service-num">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <p className="mad-service-stage">{service.stage}</p>
-                <h3>{service.title}</h3>
-                <p>{service.copy}</p>
-                <p className="mad-service-includes">{service.includes}</p>
-              </li>
+          <div className="mad-service-groups">
+            {serviceGroups.map((group) => (
+              <section
+                key={group.id}
+                className="mad-service-group"
+                aria-labelledby={`mad-service-${group.id}`}
+              >
+                <header className="mad-service-group-head">
+                  <h3 id={`mad-service-${group.id}`}>{group.title}</h3>
+                  <p>{group.summary}</p>
+                </header>
+                <ul className="mad-service-grid">
+                  {group.items.map((service) => (
+                    <li key={service.title} className="mad-service-card">
+                      <div className="mad-service-card-top">
+                        <span className="mad-service-icon" aria-hidden="true">
+                          {service.icon}
+                        </span>
+                        <h4>{service.title}</h4>
+                      </div>
+                      <p>{service.copy}</p>
+                      <ul className="mad-service-points">
+                        {service.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ol>
+          </div>
 
           <div className="mad-platform-compare" aria-labelledby="mad-platform-heading">
             <div className="mad-platform-compare-head">
-              <p className="mad-eyebrow mad-eyebrow-on-dark">Choose your path</p>
-              <h3 id="mad-platform-heading">Android vs iOS vs Cross-Platform</h3>
+              <p className="mad-eyebrow">Choose your path</p>
+              <h3 id="mad-platform-heading">Pick the platform for your first release</h3>
               <p>
-                A quick breakdown of audience reach, timeline/cost efficiency, and performance — so
-                you can pick the fit before we scope the build.
+                Android covers the most phones. iOS reaches App Store users. A shared build is the
+                faster way to launch on both.
               </p>
             </div>
             <ul className="mad-platform-cards">
               {platformCompare.map((item) => (
                 <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
                   <h4 className="mad-platform-name">{item.title}</h4>
-                  <p className="mad-platform-best">{item.bestFor}</p>
+                  <p className="mad-platform-lead">{item.bestFor}</p>
                   <dl className="mad-platform-facts">
                     <div>
-                      <dt>Audience reach</dt>
+                      <dt>Reach</dt>
                       <dd>{item.reach}</dd>
                     </div>
                     <div>
@@ -1019,23 +1028,19 @@ export default function MobileAppDevLandingPage() {
                       <dd>{item.timeline}</dd>
                     </div>
                     <div>
-                      <dt>Cost efficiency</dt>
+                      <dt>Cost</dt>
                       <dd>{item.cost}</dd>
-                    </div>
-                    <div>
-                      <dt>Performance</dt>
-                      <dd>{item.performance}</dd>
                     </div>
                   </dl>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="mad-services-cta">
-            <a href="#contact" className="mad-btn mad-btn-solid-gold">
-              Start Your App Project
-            </a>
+            <div className="mad-platform-action">
+              <p>Not sure which path fits? Share the idea and we will recommend one.</p>
+              <a href="#contact" className="mad-btn mad-btn-solid">
+                Start Your App Project
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -1146,8 +1151,8 @@ export default function MobileAppDevLandingPage() {
             <p className="mad-eyebrow">FAQ</p>
             <h2 id="mad-faq-heading">Mobile app development FAQs</h2>
             <p>
-              Straight answers on cost, ownership, store launch, integrations, security, and
-              support — tap a question to expand.
+              Clear answers on cost, timelines, ownership, store launch, integrations, and
+              support.
             </p>
           </div>
           <div className="mad-faq-list">
@@ -1175,8 +1180,9 @@ export default function MobileAppDevLandingPage() {
             <p className="mad-eyebrow mad-eyebrow-on-dark">Next step</p>
             <h2 id="mad-bottom-heading">Discuss your mobile app requirements</h2>
             <p>
-              Share your idea, audience, and must-haves — we&apos;ll help you choose Android, iOS,
-              or cross-platform and outline a clear path from consultation to launch.
+              Share your idea, target audience and must-have features. Our team will help you
+              understand the suitable platform, project scope and next steps for your mobile
+              application.
             </p>
             <a href="#contact" className="mad-btn mad-btn-cta-primary">
               Get Free Consultation
@@ -1271,7 +1277,6 @@ export default function MobileAppDevLandingPage() {
           WhatsApp
         </a>
         <a href={`tel:${SITE_PHONE}`}>Call</a>
-        <a href="#contact">Get consultation</a>
       </div>
 
       <footer className="mad-page-footer">

@@ -77,8 +77,8 @@ function ConsultationPopup({
       >
         <div className="consultation-popup-head">
           <div>
-            <p className="consultation-popup-kicker">Consultation</p>
-            <h3 id={titleId}>Get Free Consultation</h3>
+            <p className="consultation-popup-kicker">Inquiry</p>
+            <h3 id={titleId}>Get Free App</h3>
           </div>
           <button type="button" className="consultation-popup-close" onClick={onClose}>
             Close

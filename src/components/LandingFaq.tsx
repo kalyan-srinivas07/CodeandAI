@@ -1,11 +1,9 @@
 "use client";
 
+import GetFreeAppButton from "@/components/GetFreeAppButton";
 import { landingFaqs } from "@/data/landing-faqs";
-import { useConsultation } from "@/components/ConsultationProvider";
 
 export default function LandingFaq() {
-  const { openConsultation } = useConsultation();
-
   return (
     <div className="landing-faq-split">
       <div className="landing-faq-intro">
@@ -14,9 +12,7 @@ export default function LandingFaq() {
           Clear answers on cost, timelines, platforms, and how we work. Need something more
           specific? Open a quick consultation and we&apos;ll share next steps.
         </p>
-        <button type="button" className="landing-faq-consult" onClick={openConsultation}>
-          Consultation
-        </button>
+        <GetFreeAppButton className="landing-faq-consult" />
       </div>
 
       <div className="landing-faq">

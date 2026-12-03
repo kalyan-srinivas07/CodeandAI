@@ -1,6 +1,6 @@
 import Image from "next/image";
+import GetFreeAppButton from "@/components/GetFreeAppButton";
 import IndustryList from "@/components/IndustryList";
-import LandingInquiryFormLazy from "@/components/LandingInquiryFormLazy";
 import LandingFaq from "@/components/LandingFaq";
 import { landingFaqs } from "@/data/landing-faqs";
 import {
@@ -645,11 +645,11 @@ export default function CodeAiCloudLandingPage() {
             </div>
           </div>
           <div className="landing-contact-form-wrap">
-            <h3 className="landing-contact-form-title">Get Free Consultation</h3>
+            <h3 className="landing-contact-form-title">Get Free App</h3>
             <p className="landing-contact-form-copy">
-              Fill in the form below and we&apos;ll get back with clear next steps for your app.
+              Open the inquiry form and we&apos;ll get back with clear next steps for your app.
             </p>
-            <LandingInquiryFormLazy />
+            <GetFreeAppButton className="btn-learn-more w-full" />
           </div>
         </div>
       </section>
@@ -670,6 +670,7 @@ export default function CodeAiCloudLandingPage() {
             delivery.
           </p>
           <div className="landing-cta-row">
+            <GetFreeAppButton className="btn-learn-more" />
             <a href={`tel:${SITE_PHONE}`} className="btn-call-today">
               Call Us Now
             </a>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useConsultation } from "@/components/ConsultationProvider";
 import { primaryNav } from "@/data/nav";
 import {
   SITE_EMAIL,
@@ -10,8 +9,6 @@ import {
 } from "@/lib/site";
 
 export default function Footer() {
-  const { openConsultation } = useConsultation();
-
   return (
     <footer className="border-t border-[#0f766e]/40 bg-[#041c22] text-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10 md:px-8">
@@ -23,13 +20,6 @@ export default function Footer() {
             Mobile app development company in Hyderabad — custom Android, iOS, and
             cross-platform apps with clear scope and affordable delivery.
           </p>
-          <button
-            type="button"
-            onClick={openConsultation}
-            className="mt-7 inline-flex items-center justify-center rounded-lg bg-gradient-to-br from-[#0f766e] to-[#0e7490] px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
-          >
-            Consultation
-          </button>
         </div>
 
         <div>
