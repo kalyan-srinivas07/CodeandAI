@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { useConsultation } from "@/components/ConsultationProvider";
 import { primaryNav, primaryNavHref } from "@/data/nav";
 import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
@@ -11,7 +10,6 @@ export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const pathname = usePathname();
-  const { openConsultation } = useConsultation();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -64,16 +62,6 @@ export default function MobileNav() {
           >
             Call {SITE_PHONE_DISPLAY}
           </a>
-          <button
-            type="button"
-            className="btn-learn-more mt-3 w-full"
-            onClick={() => {
-              setOpen(false);
-              openConsultation();
-            }}
-          >
-            Get Free Consultation
-          </button>
         </nav>
       </div>
     </div>

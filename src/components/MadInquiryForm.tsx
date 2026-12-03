@@ -30,15 +30,6 @@ const budgets = [
   "Not Sure Yet.",
 ] as const;
 
-const countryCodes = [
-  { code: "+91", label: "India (+91)", digits: 10 },
-  { code: "+1", label: "USA/Canada (+1)", digits: 10 },
-  { code: "+44", label: "UK (+44)", digits: 10 },
-  { code: "+971", label: "UAE (+971)", digits: 9 },
-  { code: "+65", label: "Singapore (+65)", digits: 8 },
-  { code: "+61", label: "Australia (+61)", digits: 9 },
-] as const;
-
 function digitsOnly(value: string) {
   return value.replace(/\D/g, "");
 }
@@ -54,12 +45,8 @@ export default function MadInquiryForm() {
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("");
   const [budget, setBudget] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
   const [phoneLocal, setPhoneLocal] = useState("");
   const [industryNote, setIndustryNote] = useState("");
-
-  const selectedCountry =
-    countryCodes.find((item) => item.code === countryCode) ?? countryCodes[0];
 
   function markEdited() {
     userEdited.current = true;
@@ -71,7 +58,6 @@ export default function MadInquiryForm() {
     setCompany("");
     setEmail("");
     setPhoneLocal("");
-    setCountryCode("+91");
   }
 
   // Strip browser autofill (often applied after paint, not only by password managers)
@@ -122,17 +108,9 @@ export default function MadInquiryForm() {
 
   function handlePhoneChange(event: ChangeEvent<HTMLInputElement>) {
     markEdited();
-    const next = digitsOnly(event.target.value).slice(0, selectedCountry.digits);
+    const next = digitsOnly(event.target.value).slice(0, 15);
     setPhoneLocal(next);
     event.target.setCustomValidity("");
-  }
-
-  function handleCountryChange(event: ChangeEvent<HTMLSelectElement>) {
-    markEdited();
-    const nextCode = event.target.value;
-    const nextCountry = countryCodes.find((item) => item.code === nextCode) ?? countryCodes[0];
-    setCountryCode(nextCountry.code);
-    setPhoneLocal((current) => digitsOnly(current).slice(0, nextCountry.digits));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -140,10 +118,8 @@ export default function MadInquiryForm() {
     setError("");
 
     const localDigits = digitsOnly(phoneLocal);
-    if (localDigits.length < selectedCountry.digits) {
-      phoneInputRef.current?.setCustomValidity(
-        `Enter a ${selectedCountry.digits}-digit phone number for ${selectedCountry.code}.`
-      );
+    if (localDigits.length < 8) {
+      phoneInputRef.current?.setCustomValidity("Enter a valid phone number.");
       phoneInputRef.current?.reportValidity();
       return;
     }
@@ -154,7 +130,7 @@ export default function MadInquiryForm() {
     const name = fullName.trim();
     const mail = email.trim();
     const org = company.trim() || "—";
-    const phone = `${countryCode} ${localDigits}`;
+    const phone = localDigits;
     const subject = "Mobile app development inquiry";
 
     try {
@@ -179,7 +155,6 @@ export default function MadInquiryForm() {
       setEmail("");
       setProjectType("");
       setBudget("");
-      setCountryCode("+91");
       setPhoneLocal("");
       setIndustryNote("");
       // Full load so GTM's page-view trigger on /thank-you can fire.
@@ -281,23 +256,6 @@ export default function MadInquiryForm() {
       </label>
 
       <div className="mad-phone-field">
-        <label className="mad-phone-code">
-          <span className="sr-only">Country code</span>
-          <select
-            name="cac_inquiry_cc"
-            value={countryCode}
-            onChange={handleCountryChange}
-            aria-label="Country code"
-            autoComplete="off"
-            data-form-type="other"
-          >
-            {countryCodes.map((item) => (
-              <option key={item.code} value={item.code}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
         <label className="mad-phone-number">
           <span className="sr-only">Phone Number</span>
           <input
@@ -317,13 +275,9 @@ export default function MadInquiryForm() {
             data-lpignore="true"
             data-form-type="other"
             enterKeyHint="next"
-            aria-describedby="mad-phone-hint"
           />
         </label>
       </div>
-      <p id="mad-phone-hint" className="mad-field-hint">
-        Digits only — default country code India (+91).
-      </p>
 
       <label>
         <span className="sr-only">Project Type</span>

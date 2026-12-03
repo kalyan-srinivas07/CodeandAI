@@ -4441,11 +4441,9 @@ footer .india-flag-band {
 
 .mad-phone-field {
   display: grid;
-  grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1fr);
-  gap: 0.55rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.mad-phone-code select,
 .mad-phone-number input {
   min-height: 2.85rem;
 }
@@ -7243,11 +7241,6 @@ footer .india-flag-band {
     font-size: 1rem;
   }
 
-  .mad-phone-field {
-    grid-template-columns: minmax(6.75rem, 0.38fr) minmax(0, 1fr);
-    gap: 0.45rem;
-  }
-
   .mad-btn,
   .mad-btn-cta-primary {
     min-height: 2.95rem;
@@ -7306,10 +7299,6 @@ footer .india-flag-band {
 }
 
 @media (max-width: 380px) {
-  .mad-phone-field {
-    grid-template-columns: 1fr;
-  }
-
   .mad-hero-icon-mark {
     width: 2.5rem;
     height: 2.5rem;

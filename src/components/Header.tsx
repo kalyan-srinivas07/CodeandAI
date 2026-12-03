@@ -3,13 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileNav from "@/components/MobileNav";
-import { useConsultation } from "@/components/ConsultationProvider";
 import { primaryNav, primaryNavHref } from "@/data/nav";
 import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function Header() {
   const pathname = usePathname();
-  const { openConsultation } = useConsultation();
 
   return (
     <header className="landing-header fixed inset-x-0 top-0 z-50 border-b border-[#9fd4cb]/55 bg-[#eaf7f4]/92 shadow-[0_10px_36px_rgba(4,28,34,0.08)] backdrop-blur-md">
@@ -42,13 +40,6 @@ export default function Header() {
           >
             Call
           </a>
-          <button
-            type="button"
-            className="btn-learn-more !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
-            onClick={openConsultation}
-          >
-            Get Free Consultation
-          </button>
         </div>
 
         <MobileNav />
