@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { primaryNav, primaryNavHref } from "@/data/nav";
+import SectionNavLink from "@/components/SectionNavLink";
+import { primaryNav } from "@/data/nav";
 import {
   SITE_EMAIL,
   SITE_PHONE,
@@ -10,8 +10,6 @@ import {
 } from "@/lib/site";
 
 export default function Footer() {
-  const pathname = usePathname();
-
   return (
     <footer className="border-t border-[#0f766e]/40 bg-[#041c22] text-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10 md:px-8">
@@ -32,9 +30,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-[#e8eef0]">
             {primaryNav.map((item) => (
               <li key={item.id}>
-                <Link href={primaryNavHref(pathname, item.id)} className="hover:text-white">
+                <SectionNavLink sectionId={item.id} className="hover:text-white">
                   {item.label}
-                </Link>
+                </SectionNavLink>
               </li>
             ))}
           </ul>

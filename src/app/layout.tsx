@@ -4,6 +4,7 @@ import ConsultationProvider from "@/components/ConsultationProvider";
 import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SectionScrollListener from "@/components/SectionScrollListener";
 import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -102,6 +103,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <ConsultationProvider>
+          <SectionScrollListener />
           <Header />
           <main id="main-content" className="flex-1" tabIndex={-1}>
             {children}

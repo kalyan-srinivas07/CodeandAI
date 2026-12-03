@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 import MobileNav from "@/components/MobileNav";
-import { primaryNav, primaryNavHref } from "@/data/nav";
+import SectionNavLink from "@/components/SectionNavLink";
+import { primaryNav } from "@/data/nav";
 import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function Header() {
-  const pathname = usePathname();
-
   return (
     <header className="landing-header fixed inset-x-0 top-0 z-50 border-b border-[#9fd4cb]/55 bg-[#eaf7f4]/92 shadow-[0_10px_36px_rgba(4,28,34,0.08)] backdrop-blur-md">
       <div className="india-flag-band" aria-hidden="true" />
@@ -23,13 +21,9 @@ export default function Header() {
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryNav.map((link) => (
-            <Link
-              key={link.id}
-              href={primaryNavHref(pathname, link.id)}
-              className="landing-nav-link"
-            >
+            <SectionNavLink key={link.id} sectionId={link.id} className="landing-nav-link">
               {link.label}
-            </Link>
+            </SectionNavLink>
           ))}
         </nav>
 

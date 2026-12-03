@@ -1,16 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
-import { primaryNav, primaryNavHref } from "@/data/nav";
+import SectionNavLink from "@/components/SectionNavLink";
+import { primaryNav } from "@/data/nav";
 import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
-  const pathname = usePathname();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -46,14 +44,14 @@ export default function MobileNav() {
       >
         <nav className="flex min-h-[70dvh] flex-col gap-1 px-5 py-6" aria-label="Mobile">
           {primaryNav.map((link) => (
-            <Link
+            <SectionNavLink
               key={link.id}
-              href={primaryNavHref(pathname, link.id)}
+              sectionId={link.id}
               className="py-3 text-lg font-medium tracking-tight text-[#062a32]"
-              onClick={() => setOpen(false)}
+              onNavigate={() => setOpen(false)}
             >
               {link.label}
-            </Link>
+            </SectionNavLink>
           ))}
           <a
             href={`tel:${SITE_PHONE}`}
