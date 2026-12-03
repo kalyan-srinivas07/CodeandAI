@@ -4,7 +4,8 @@ export const SITE_HOST = "codeaicloud.com";
 export const SITE_WWW_HOST = "www.codeaicloud.com";
 export const SITE_NAME = "CodeAI Cloud";
 export const SITE_PHONE = "+918328670576";
-export const SITE_PHONE_DISPLAY = "+91 8328670576";
+/** Visible phone label — same compact format sitewide (no space after +91). */
+export const SITE_PHONE_DISPLAY = SITE_PHONE;
 export const SITE_EMAIL = "codeaicloudapp@gmail.com";
 export const SITE_COUNTRY = "IN";
 export const WHATSAPP_NUMBER = SITE_PHONE.replace(/\D/g, "");

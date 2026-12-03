@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 import { primaryNav, primaryNavHref } from "@/data/nav";
-import { SITE_PHONE } from "@/lib/site";
+import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -59,9 +59,9 @@ export default function MobileNav() {
             href={`tel:${SITE_PHONE}`}
             className="btn-call-today mt-6 w-full"
             onClick={() => setOpen(false)}
-            aria-label={`Call ${SITE_PHONE}`}
+            aria-label={`Call ${SITE_PHONE_DISPLAY}`}
           >
-            Call {SITE_PHONE}
+            Call {SITE_PHONE_DISPLAY}
           </a>
           <GetFreeAppButton
             className="btn-learn-more mt-3 w-full"
