@@ -1280,13 +1280,6 @@ export default function MobileAppDevLandingPage() {
         <a href={`tel:${SITE_PHONE}`}>Call</a>
       </div>
 
-      <footer className="mad-page-footer">
-        <div className="mad-shell mad-page-footer-inner">
-          <p className="mad-page-footer-note">
-            Direct contact preferred — WhatsApp, email, or phone above.
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
