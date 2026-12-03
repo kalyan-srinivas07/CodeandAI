@@ -1,7 +1,6 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { projectTypeForIndustry } from "@/data/mad-industries";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { trackLeadSuccess } from "@/lib/track-lead";
@@ -45,7 +44,6 @@ function digitsOnly(value: string) {
 }
 
 export default function MadInquiryForm() {
-  const router = useRouter();
   const userEdited = useRef(false);
   const phoneInputRef = useRef<HTMLInputElement>(null);
 
@@ -184,7 +182,8 @@ export default function MadInquiryForm() {
       setCountryCode("+91");
       setPhoneLocal("");
       setIndustryNote("");
-      router.push("/thank-you");
+      // Full load so GTM's page-view trigger on /thank-you can fire.
+      window.location.assign("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
       setSending(false);

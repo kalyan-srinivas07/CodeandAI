@@ -1,12 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import { submitInquiry } from "@/lib/submitInquiry";
 import { trackLeadSuccess } from "@/lib/track-lead";
 
 export default function LandingInquiryForm() {
-  const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -39,7 +37,8 @@ export default function LandingInquiryForm() {
       trackLeadSuccess("popup");
 
       form.reset();
-      router.push("/thank-you");
+      // Full load so GTM's page-view trigger on /thank-you can fire.
+      window.location.assign("/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send your message.");
       setSending(false);
