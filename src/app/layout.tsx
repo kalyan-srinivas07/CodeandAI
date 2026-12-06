@@ -5,7 +5,7 @@ import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionScrollListener from "@/components/SectionScrollListener";
-import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CLARITY_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /** Google Fonts via <link> — avoids Vercel Turbopack next/font/google resolve failures */
@@ -83,11 +83,22 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${CLARITY_ID}");
+          `}
+        </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.clarity.ms" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
       </head>
       <body className="flex min-h-full flex-col bg-transparent font-sans text-fog">
         <noscript>

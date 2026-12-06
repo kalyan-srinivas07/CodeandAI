@@ -25,3 +25,5 @@ export const WEB3FORMS_ACCESS_KEY = "b5687562-90f4-4b4c-bee0-33d61221e2af";
 export const GTM_ID = "GTM-5NXSTWCL";
 /** Google Ads / gtag conversion ID (fire via GTM when needed) */
 export const GOOGLE_ADS_ID = "AW-18601743945";
+/** Microsoft Clarity project ID — sitewide install in root layout */
+export const CLARITY_ID = "znqwi3arbr";
