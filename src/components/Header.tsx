@@ -30,12 +30,13 @@ export default function Header() {
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={`tel:${SITE_PHONE}`}
-            className="btn-call-today !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
+            className="btn-call-today landing-header-call !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
             aria-label={`Call ${SITE_PHONE_DISPLAY}`}
           >
-            Call {SITE_PHONE_DISPLAY}
+            <span className="landing-header-call-full">Call {SITE_PHONE_DISPLAY}</span>
+            <span className="landing-header-call-short">Call</span>
           </a>
-          <GetFreeAppButton className="btn-learn-more hidden !px-3.5 !py-2 text-[12px] sm:inline-flex lg:!px-4 lg:text-[13px]" />
+          <GetFreeAppButton className="btn-learn-more landing-header-consult !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]" />
           <MobileNav />
         </div>
       </div>

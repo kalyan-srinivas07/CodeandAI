@@ -2108,6 +2108,52 @@ textarea.field {
   color: #0f1c33;
 }
 
+.landing-header-call-short {
+  display: none;
+}
+
+.landing-header-consult {
+  display: none;
+}
+
+.landing-mobile-nav-panel {
+  top: 4.95rem;
+}
+
+@media (max-width: 639px) {
+  .landing-header-call-full {
+    display: none;
+  }
+
+  .landing-header-call-short {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing-header-consult {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .landing-header .landing-brand {
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .landing-header .landing-brand-mark {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .landing-header .relative.mx-auto {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    gap: 0.5rem;
+  }
+}
+
 .landing-brand {
   display: inline-flex;
   align-items: center;
@@ -6108,7 +6154,7 @@ footer .india-flag-band {
   white-space: nowrap;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 767px) {
   .mad-intro-head h2 {
     white-space: normal;
   }
@@ -6735,7 +6781,7 @@ footer .india-flag-band {
   white-space: nowrap;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 767px) {
   .mad-services h2 {
     white-space: normal;
   }
@@ -6953,7 +6999,7 @@ footer .india-flag-band {
   white-space: nowrap;
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 767px) {
   .mad-platform-compare-head h3 {
     white-space: normal;
   }
@@ -7459,7 +7505,7 @@ footer .india-flag-band {
   }
 
   .mad-hero-title-main {
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .mad-hero-form-wrap {
@@ -7472,7 +7518,7 @@ footer .india-flag-band {
   }
 
   .mad-hero-highlights {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .mad-hero-products {
@@ -7655,6 +7701,14 @@ footer .india-flag-band {
 }
 
 @media (min-width: 1100px) {
+  .mad-hero-title-main {
+    white-space: nowrap;
+  }
+
+  .mad-hero-highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .mad-industry-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -7676,9 +7730,21 @@ footer .india-flag-band {
   }
 }
 
+@media (max-width: 899px) {
+  .mad-hero-lead,
+  .mad-hero-icons,
+  .mad-hero-highlights {
+    max-width: none;
+  }
+}
+
 @media (max-width: 640px) {
   .mad-hero {
-    padding-top: 4.75rem;
+    padding-top: 5.35rem;
+  }
+
+  body:has(.mad-page) footer {
+    padding-bottom: 3.75rem;
   }
 
   .mad-shell {
