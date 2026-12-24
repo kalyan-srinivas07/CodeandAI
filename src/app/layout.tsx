@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import ConsultationProvider from "@/components/ConsultationProvider";
-import FloatingContact from "@/components/FloatingContact";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionScrollListener from "@/components/SectionScrollListener";
@@ -121,7 +120,6 @@ export default function RootLayout({
           </main>
           <Footer />
           <div className="india-flag-band india-flag-band-fixed" aria-hidden="true" />
-          <FloatingContact />
         </ConsultationProvider>
       </body>
     </html>

@@ -9,7 +9,7 @@ import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 export default function Header() {
   return (
-    <header className="landing-header fixed inset-x-0 top-0 z-50 border-b border-[#9fd4cb]/55 bg-[#eaf7f4]/92 shadow-[0_10px_36px_rgba(4,28,34,0.08)] backdrop-blur-md">
+    <header className="landing-header fixed inset-x-0 top-0 z-50 border-b border-black/10 bg-white shadow-[0_10px_36px_rgba(4,28,34,0.06)]">
       <div className="india-flag-band" aria-hidden="true" />
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3.5 md:px-8">
         <Link href="/" className="landing-brand shrink-0" aria-label="CodeAI Cloud home">

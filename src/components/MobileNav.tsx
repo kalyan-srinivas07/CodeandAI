@@ -38,7 +38,7 @@ export default function MobileNav() {
 
       <div
         id={menuId}
-        className={`fixed inset-x-0 top-[3.65rem] z-40 overflow-hidden border-t border-[#9fd4cb]/55 bg-[#eaf7f4] transition-[max-height,opacity] duration-300 ease-out ${
+        className={`fixed inset-x-0 top-[3.65rem] z-40 overflow-hidden border-t border-black/10 bg-white transition-[max-height,opacity] duration-300 ease-out ${
           open ? "max-h-[100dvh] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >

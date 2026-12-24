@@ -187,7 +187,7 @@ const featuredCases: FeaturedCase[] = [
   },
   {
     id: "legal",
-    featured: false,
+    featured: true,
     eyebrow: "Client project · Law companies",
     brand: "JusticeHome",
     brandMark: "legal",
@@ -723,15 +723,23 @@ export default function MobileAppDevLandingPage() {
 
               <div className="mad-hero-highlights">
                 <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured">
-                  <span className="mad-hero-highlight-label">Client project · Dental · Hyderabad</span>
+                  <span className="mad-hero-highlight-top">
+                    <CaseBrandMark mark="dental" />
+                    <span className="mad-hero-highlight-label">
+                      Client project · Dental · Hyderabad
+                    </span>
+                  </span>
                   <strong>Galaxy Dental Care</strong>
                   <span>
                     10-branch clinic software — patients, billing, inventory, and reporting in one
                     system.
                   </span>
                 </a>
-                <a href="#legal" className="mad-hero-highlight mad-hero-highlight-secondary">
-                  <span className="mad-hero-highlight-label">Client project · Law companies</span>
+                <a href="#legal" className="mad-hero-highlight mad-hero-highlight-featured">
+                  <span className="mad-hero-highlight-top">
+                    <CaseBrandMark mark="legal" />
+                    <span className="mad-hero-highlight-label">Client project · Law companies</span>
+                  </span>
                   <strong>JusticeHome</strong>
                   <span>Advocate practice apps — cases, documents, and diary.</span>
                 </a>
@@ -872,7 +880,9 @@ export default function MobileAppDevLandingPage() {
             <div className="mad-shell mad-case-grid">
               <div className={`mad-case-media mad-case-media-${item.id}`}>
                 <div className="mad-case-media-chrome">
-                  <span className="mad-case-badge">Client project</span>
+                  <span className="mad-case-badge">
+                    {item.featured ? "Featured client" : "Client project"}
+                  </span>
                   <span className="mad-case-preview-label">{item.previewLabel}</span>
                 </div>
                 <div className="mad-case-pair">
