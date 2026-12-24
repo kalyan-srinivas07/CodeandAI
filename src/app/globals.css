@@ -632,20 +632,20 @@ body::after {
   justify-content: center;
   padding: 0.85rem 1.6rem;
   border-radius: 0.55rem;
-  background: #0066a1;
+  background: #007aff;
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px rgba(0, 102, 161, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 122, 255, 0.22);
   transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn-learn-more:hover {
-  background: #005f8f;
+  background: #0066d6;
   filter: none;
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(0, 95, 143, 0.3);
+  box-shadow: 0 14px 28px rgba(0, 102, 214, 0.3);
 }
 
 .btn-call-today {
@@ -654,20 +654,20 @@ body::after {
   justify-content: center;
   padding: 0.85rem 1.6rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(0, 102, 161, 0.35);
-  background: #0066a1;
+  border: 1px solid rgba(0, 122, 255, 0.35);
+  background: #007aff;
   color: #fff;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px rgba(0, 102, 161, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 122, 255, 0.22);
   transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn-call-today:hover {
-  background: #005f8f;
+  background: #0066d6;
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(0, 95, 143, 0.3);
+  box-shadow: 0 14px 28px rgba(0, 102, 214, 0.3);
 }
 
 .feature-hotspots {
@@ -3764,13 +3764,13 @@ textarea.field {
 }
 
 .consultation-popup .mad-form-submit {
-  background: #0066a1;
+  background: #007aff;
   color: #fff;
-  box-shadow: 0 10px 24px rgba(0, 102, 161, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 122, 255, 0.22);
 }
 
 .consultation-popup .mad-form-submit:hover {
-  background: #005f8f;
+  background: #0066d6;
 }
 
 .landing-final-cta {
@@ -3895,7 +3895,7 @@ textarea.field {
   --mad-gold-soft: #4f9fc9;
   --mad-hover: #005f8f;
   --mad-label: #005185;
-  --mad-surface: #f4f8fb;
+  --mad-surface: #ffffff;
   --mad-page-bg: #ffffff;
 }
 
@@ -4051,8 +4051,12 @@ footer .india-flag-band {
   display: block;
 }
 
+.mad-hero-title-main {
+  color: #007aff;
+}
+
 .mad-hero-title-place {
-  color: var(--mad-label);
+  color: #007aff;
   position: relative;
   width: fit-content;
 }
@@ -4065,7 +4069,7 @@ footer .india-flag-band {
   width: 100%;
   height: 0.18em;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(0, 102, 161, 0.45), rgba(0, 102, 161, 0.08));
+  background: linear-gradient(90deg, rgba(0, 122, 255, 0.45), rgba(0, 122, 255, 0.08));
   z-index: -1;
 }
 
@@ -4076,8 +4080,9 @@ footer .india-flag-band {
 .mad-hero-lead {
   margin: 0.65rem 0 0;
   max-width: 34rem;
-  color: rgba(12, 26, 40, 0.78);
+  color: var(--mad-ink);
   font-size: 0.95rem;
+  font-weight: 700;
   line-height: 1.55;
 }
 
@@ -4099,9 +4104,7 @@ footer .india-flag-band {
   padding: 0.65rem 0.4rem 0.55rem;
   border: 1px solid rgba(0, 102, 161, 0.32);
   border-radius: 0.85rem;
-  background:
-    linear-gradient(160deg, rgba(0, 119, 190, 0.18), transparent 58%),
-    #fff;
+  background: #ffffff;
   color: var(--mad-label);
   box-shadow:
     0 10px 24px rgba(14, 22, 34, 0.06),
@@ -4127,6 +4130,34 @@ footer .india-flag-band {
   height: 2.1rem;
 }
 
+.mad-hero-icon-card-android {
+  border-color: rgba(61, 220, 132, 0.7);
+  background: #f3fcf6;
+  color: #1f8f4e;
+}
+
+.mad-hero-icon-card-android .mad-hero-icon-label {
+  color: #1f8f4e;
+}
+
+.mad-hero-icon-card-android:hover {
+  border-color: #3ddc84;
+}
+
+.mad-hero-icon-card-ios {
+  border-color: rgba(0, 122, 255, 0.55);
+  background: #f3f8ff;
+  color: #007aff;
+}
+
+.mad-hero-icon-card-ios .mad-hero-icon-label {
+  color: #007aff;
+}
+
+.mad-hero-icon-card-ios:hover {
+  border-color: #007aff;
+}
+
 .mad-hero-icon-label {
   font-size: 0.72rem;
   font-weight: 700;
@@ -4138,7 +4169,7 @@ footer .india-flag-band {
 
 .mad-hero-lead strong {
   color: var(--mad-ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .mad-hero-highlights {
@@ -4165,7 +4196,7 @@ footer .india-flag-band {
 }
 
 .mad-hero-highlight:hover {
-  background: #f4f8fb;
+  background: #ffffff;
   border-color: rgba(0, 102, 161, 0.5);
   transform: translateY(-3px);
   box-shadow: 0 18px 34px rgba(12, 26, 40, 0.1);
@@ -4173,7 +4204,7 @@ footer .india-flag-band {
 
 .mad-hero-highlight-featured {
   padding: 1.2rem 1.15rem;
-  border: 1px solid rgba(0, 102, 161, 0.28);
+  border: 1px solid #0066a1;
   border-left: 4px solid #0066a1;
   background: #ffffff;
   color: var(--mad-ink);
@@ -4181,9 +4212,61 @@ footer .india-flag-band {
 }
 
 .mad-hero-highlight-featured:hover {
-  background: #f4f8fb;
-  border-color: rgba(0, 102, 161, 0.45);
+  background: #ffffff;
+  border-color: #0066a1;
   color: var(--mad-ink);
+}
+
+.mad-hero-highlight-pill {
+  width: fit-content;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #0066a1;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mad-hero-highlight-dental {
+  border-color: #6d28d9;
+  border-left-color: #6d28d9;
+  background: #f6f1ff;
+}
+
+.mad-hero-highlight-dental:hover {
+  background: #efe7ff;
+  border-color: #6d28d9;
+}
+
+.mad-hero-highlight-dental .mad-hero-highlight-pill {
+  background: #6d28d9;
+}
+
+.mad-hero-highlight-dental .mad-hero-highlight-label {
+  color: #5b21b6;
+}
+
+.mad-hero-highlight-legal {
+  border-color: #111111;
+  border-left-color: #111111;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+}
+
+.mad-hero-highlight-legal:hover {
+  background: #f5f5f5;
+  border-color: #111111;
+}
+
+.mad-hero-highlight-legal .mad-hero-highlight-pill {
+  background: #111111;
+  color: #ffffff;
+}
+
+.mad-hero-highlight-legal .mad-hero-highlight-label {
+  color: #111111;
 }
 
 .mad-hero-highlight-featured .mad-hero-highlight-label,
@@ -4230,8 +4313,8 @@ footer .india-flag-band {
 }
 
 .mad-hero-highlight-top .mad-case-brand-mark {
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 3.15rem;
+  height: 3.15rem;
   flex-shrink: 0;
 }
 
@@ -4241,6 +4324,14 @@ footer .india-flag-band {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--mad-label);
+}
+
+.mad-hero-highlight.mad-hero-highlight-featured.mad-hero-highlight-dental .mad-hero-highlight-label {
+  color: #5b21b6;
+}
+
+.mad-hero-highlight.mad-hero-highlight-featured.mad-hero-highlight-legal .mad-hero-highlight-label {
+  color: #111111;
 }
 
 .mad-hero-highlight strong {
@@ -4254,10 +4345,11 @@ footer .india-flag-band {
   font-size: 1.35rem;
 }
 
+.mad-hero-highlight-copy,
 .mad-hero-highlight > span:nth-of-type(2) {
   font-size: 0.86rem;
   line-height: 1.45;
-  color: rgba(14, 22, 34, 0.72);
+  color: rgba(12, 26, 40, 0.78);
 }
 
 .mad-hero-highlight-meta {
@@ -4546,16 +4638,16 @@ footer .india-flag-band {
   margin-top: 0.2rem;
   border: none;
   border-radius: 0.65rem;
-  background: #0066a1;
+  background: #007aff;
   color: #fff;
-  box-shadow: 0 12px 28px rgba(0, 102, 161, 0.22);
+  box-shadow: 0 12px 28px rgba(0, 122, 255, 0.22);
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .mad-form-submit:hover {
-  background: #005f8f;
+  background: #0066d6;
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(0, 95, 143, 0.3);
+  box-shadow: 0 16px 32px rgba(0, 102, 214, 0.3);
 }
 
 .mad-form-submit:disabled {
@@ -4875,6 +4967,18 @@ footer .india-flag-band {
   background: rgba(0, 102, 161, 0.2);
 }
 
+.mad-proof-chip-call {
+  border-color: rgba(0, 122, 255, 0.45);
+  background: #007aff;
+  color: #fff;
+}
+
+.mad-proof-chip-call:hover {
+  border-color: #0066d6;
+  background: #0066d6;
+  color: #fff;
+}
+
 .mad-proof-chip-featured {
   border-color: rgba(0, 102, 161, 0.4);
   background: rgba(0, 102, 161, 0.1);
@@ -4888,32 +4992,100 @@ footer .india-flag-band {
 }
 
 .mad-cases {
-  padding: 0;
+  padding: 1.5rem 0 2rem;
+  background: #ffffff;
 }
 
 .mad-case {
-  padding: 3.25rem 0;
-  border-bottom: 1px solid var(--mad-mist);
+  padding: 0 0 1.25rem;
+  border-bottom: none;
   background: #ffffff;
 }
 
 .mad-case:nth-child(even) {
-  background: #f4f8fb;
+  background: #ffffff;
 }
 
 .mad-case-featured {
-  padding: 3.75rem 0;
+  padding: 0 0 1.25rem;
   background: #ffffff;
-  border-top: 3px solid #0066a1;
+  border-top: none;
 }
 
 .mad-case-featured .mad-shell {
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  padding: 1.15rem 1.15rem 1.25rem;
+  border: 1px solid #0066a1;
+  border-left: 4px solid #0066a1;
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(12, 26, 40, 0.06);
   color: var(--mad-ink);
+}
+
+#dental.mad-case-featured .mad-shell {
+  border-color: #6d28d9;
+  border-left-color: #6d28d9;
+  background: #f6f1ff;
+}
+
+#dental.mad-case-featured .mad-eyebrow,
+#dental.mad-case-featured .mad-case-brand-name,
+#dental.mad-case-featured .mad-case-story-label {
+  color: #5b21b6;
+}
+
+#dental.mad-case-featured .mad-case-metrics li {
+  border-color: rgba(109, 40, 217, 0.22);
+  background: #ffffff;
+}
+
+#dental.mad-case-featured .mad-case-outcomes li::before {
+  background: #6d28d9;
+}
+
+#dental.mad-case-featured .mad-case-media {
+  border-color: rgba(109, 40, 217, 0.35);
+  box-shadow:
+    0 32px 70px rgba(12, 26, 40, 0.16),
+    0 0 0 1px rgba(109, 40, 217, 0.2);
+}
+
+#dental.mad-case-featured .mad-case-badge {
+  background: #6d28d9;
+}
+
+#legal.mad-case-featured .mad-shell {
+  border-color: #111111;
+  border-left-color: #111111;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+}
+
+#legal.mad-case-featured .mad-eyebrow,
+#legal.mad-case-featured .mad-case-brand-name,
+#legal.mad-case-featured .mad-case-story-label {
+  color: #111111;
+}
+
+#legal.mad-case-featured .mad-case-metrics li {
+  border-color: rgba(17, 17, 17, 0.18);
+  background: #f5f5f5;
+}
+
+#legal.mad-case-featured .mad-case-outcomes li::before {
+  background: #111111;
+}
+
+#legal.mad-case-featured .mad-case-media {
+  border-color: rgba(17, 17, 17, 0.28);
+  box-shadow:
+    0 32px 70px rgba(12, 26, 40, 0.16),
+    0 0 0 1px rgba(17, 17, 17, 0.16);
+}
+
+#legal.mad-case-featured .mad-case-badge {
+  background: #111111;
+  color: #ffffff;
 }
 
 .mad-case-featured .mad-eyebrow,
@@ -4934,11 +5106,45 @@ footer .india-flag-band {
 
 .mad-case-featured .mad-case-metrics li {
   border-color: rgba(0, 102, 161, 0.22);
-  background: #f4f8fb;
+  background: #ffffff;
 }
 
 .mad-case-featured .mad-case-outcomes li::before {
   background: #0066a1;
+}
+
+#dental.mad-case-featured .mad-case-brand-name {
+  color: #5b21b6;
+}
+
+#dental.mad-case-featured .mad-case-metrics li {
+  border-color: rgba(109, 40, 217, 0.22);
+  background: #ffffff;
+}
+
+#dental.mad-case-featured .mad-case-outcomes li::before {
+  background: #6d28d9;
+}
+
+#legal.mad-case-featured .mad-case-brand-name,
+#legal.mad-case-featured .mad-eyebrow,
+#legal.mad-case-featured .mad-case-story-label {
+  color: #111111;
+}
+
+#legal.mad-case-featured .mad-case-metrics li {
+  border-color: rgba(17, 17, 17, 0.18);
+  background: #f5f5f5;
+}
+
+#legal.mad-case-featured .mad-case-outcomes li::before {
+  background: #111111;
+}
+
+#legal.mad-case-featured .mad-case-story > div {
+  border-color: rgba(17, 17, 17, 0.16);
+  border-left-color: #111111;
+  background: #f7f7f7;
 }
 
 .mad-case-grid {
@@ -5108,12 +5314,27 @@ footer .india-flag-band {
   font-size: var(--mad-heading-size);
 }
 
+.mad-eyebrow-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mad-eyebrow-mark .mad-case-brand-mark {
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
 .mad-case-brand {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.8rem;
   align-items: start;
   margin-top: 0.35rem;
+}
+
+.mad-case-brand:not(:has(.mad-case-brand-mark)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .mad-case-brand-mark {
@@ -5123,9 +5344,34 @@ footer .india-flag-band {
   flex-shrink: 0;
 }
 
-.mad-case-brand-mark svg {
+.mad-case-brand-mark svg,
+.mad-case-brand-mark-image {
   width: 100%;
   height: 100%;
+}
+
+.mad-case-brand-mark-dental,
+.mad-case-brand-mark-legal {
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: #ffffff;
+}
+
+.mad-case-brand-mark-dental {
+  border: 1px solid rgba(109, 40, 217, 0.22);
+}
+
+.mad-case-brand-mark-legal {
+  border: 1px solid #111111;
+}
+
+.mad-case-brand-mark-legal .mad-case-brand-mark-image {
+  filter: grayscale(1) contrast(1.08);
+}
+
+.mad-case-brand-mark-image {
+  object-fit: cover;
+  object-position: center;
 }
 
 .mad-case-brand-name {
@@ -5135,10 +5381,6 @@ footer .india-flag-band {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mad-label);
-}
-
-.mad-case-brand-mark-legal + div .mad-case-brand-name {
-  color: #355c9b;
 }
 
 .mad-case-metrics {
@@ -5186,7 +5428,7 @@ footer .india-flag-band {
   padding: 0.9rem 0.95rem;
   border: 1px solid var(--mad-mist);
   border-left: 3px solid var(--mad-gold);
-  background: rgba(255, 252, 247, 0.8);
+  background: #ffffff;
 }
 
 .mad-case-story-label {
@@ -5350,9 +5592,7 @@ footer .india-flag-band {
   padding: 0.8rem 0.8rem 0.85rem;
   border: 1px solid color-mix(in srgb, var(--industry-accent) 22%, var(--mad-mist));
   border-radius: 0.8rem;
-  background:
-    linear-gradient(155deg, var(--industry-accent-soft), transparent 48%),
-    rgba(255, 252, 247, 0.96);
+  background: #ffffff;
   text-decoration: none;
   color: inherit;
   box-shadow: 0 8px 18px rgba(14, 22, 34, 0.04);
@@ -5533,8 +5773,7 @@ footer .india-flag-band {
   padding: 1.2rem 1.15rem 1.25rem;
   border: 1px solid var(--mad-mist);
   border-radius: 1rem;
-  background:
-    linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
+  background: #ffffff;
   box-shadow:
     0 14px 30px rgba(12, 26, 40, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.95) inset;
@@ -6084,9 +6323,7 @@ footer .india-flag-band {
   padding: 1.05rem 1.1rem 1.1rem;
   border: 1px solid color-mix(in srgb, var(--step-accent) 22%, var(--mad-mist));
   border-radius: 0.85rem;
-  background:
-    linear-gradient(180deg, var(--step-accent-soft), transparent 42%),
-    rgba(255, 252, 247, 0.92);
+  background: #ffffff;
   box-shadow: 0 10px 26px rgba(14, 22, 34, 0.05);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
@@ -6197,9 +6434,7 @@ footer .india-flag-band {
   padding: 1.25rem 1.3rem;
   border: 1px solid rgba(0, 102, 161, 0.35);
   border-left: 4px solid var(--mad-gold-bright);
-  background:
-    linear-gradient(135deg, rgba(0, 119, 190, 0.16), transparent 55%),
-    var(--mad-surface);
+  background: #ffffff;
 }
 
 .mad-intro-cta-note {
@@ -6565,8 +6800,7 @@ footer .india-flag-band {
   padding: 1.35rem 1.25rem 1.4rem;
   border: 1px solid var(--mad-mist);
   border-radius: 1rem;
-  background:
-    linear-gradient(180deg, #ffffff 0%, #f4f8fb 100%);
+  background: #ffffff;
   box-shadow:
     0 14px 30px rgba(14, 22, 34, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.95) inset;
@@ -6577,6 +6811,42 @@ footer .india-flag-band {
   transform: translateY(-3px);
   border-color: rgba(0, 102, 161, 0.45);
   box-shadow: 0 20px 38px rgba(14, 22, 34, 0.1);
+}
+
+.mad-service-card-android {
+  border-color: rgba(61, 220, 132, 0.55);
+}
+
+.mad-service-card-android .mad-service-icon {
+  background: rgba(61, 220, 132, 0.16);
+  color: #1f8f4e;
+  box-shadow: inset 0 0 0 1px rgba(61, 220, 132, 0.45);
+}
+
+.mad-service-card-android h4 {
+  color: #1f8f4e;
+}
+
+.mad-service-card-android:hover {
+  border-color: #3ddc84;
+}
+
+.mad-service-card-ios {
+  border-color: rgba(0, 122, 255, 0.4);
+}
+
+.mad-service-card-ios .mad-service-icon {
+  background: rgba(0, 122, 255, 0.12);
+  color: #007aff;
+  box-shadow: inset 0 0 0 1px rgba(0, 122, 255, 0.35);
+}
+
+.mad-service-card-ios h4 {
+  color: #007aff;
+}
+
+.mad-service-card-ios:hover {
+  border-color: #007aff;
 }
 
 .mad-service-card-top {
@@ -6609,6 +6879,14 @@ footer .india-flag-band {
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: var(--mad-ink);
+}
+
+.mad-service-card.mad-service-card-android h4 {
+  color: #1f8f4e;
+}
+
+.mad-service-card.mad-service-card-ios h4 {
+  color: #007aff;
 }
 
 .mad-service-card > p {
@@ -6715,11 +6993,39 @@ footer .india-flag-band {
 }
 
 .mad-platform-card-android {
-  border-top: 4px solid #0f766e;
+  border-top: 4px solid #3ddc84;
+}
+
+.mad-platform-card-android .mad-platform-name {
+  color: #1f8f4e !important;
+}
+
+.mad-platform-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: rgba(61, 220, 132, 0.16);
+  color: #1f8f4e;
+}
+
+.mad-platform-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .mad-platform-card-ios {
-  border-top: 4px solid #1d4e89;
+  border-top: 4px solid #007aff;
+}
+
+.mad-platform-card-ios .mad-platform-name {
+  color: #007aff !important;
+}
+
+.mad-platform-card-ios .mad-platform-icon {
+  background: rgba(0, 122, 255, 0.12);
+  color: #007aff;
 }
 
 .mad-platform-card-cross {
@@ -6916,7 +7222,7 @@ footer .india-flag-band {
 }
 
 .mad-bottom-cta {
-  background: #f4f8fb;
+  background: #ffffff;
   color: var(--mad-ink);
   text-align: left;
   border-top: 1px solid var(--mad-mist);
@@ -6963,16 +7269,16 @@ footer .india-flag-band {
   min-height: 3.15rem;
   padding: 0.95rem 1.55rem;
   border-radius: 0.35rem;
-  background: #0066a1;
+  background: #007aff;
   color: #fff;
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  box-shadow: 0 14px 30px rgba(0, 102, 161, 0.22);
+  box-shadow: 0 14px 30px rgba(0, 122, 255, 0.22);
 }
 
 .mad-btn-cta-primary:hover {
-  background: #005f8f;
+  background: #0066d6;
   color: #fff;
 }
 
@@ -7009,7 +7315,7 @@ footer .india-flag-band {
   padding: 0.7rem 0.75rem;
   border: 1px solid rgba(10, 10, 10, 0.1);
   border-radius: 0.75rem;
-  background: #f4f8fb;
+  background: #ffffff;
   color: var(--mad-ink);
   text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -7017,7 +7323,7 @@ footer .india-flag-band {
 
 .mad-bottom-contact-link:hover {
   border-color: rgba(0, 119, 190, 0.45);
-  background: #eef5fb;
+  background: #ffffff;
 }
 
 .mad-bottom-contact-icon {
@@ -7045,13 +7351,13 @@ footer .india-flag-band {
   font-family: var(--mad-font-display);
   font-size: 0.92rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--mad-ink);
 }
 
 .mad-bottom-contact-link span:last-child > span {
   font-size: 0.78rem;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(12, 26, 40, 0.72) !important;
   overflow-wrap: anywhere;
 }
 
@@ -7476,7 +7782,7 @@ footer .india-flag-band {
   }
 
   .mad-sticky-cta a:nth-child(2) {
-    background: #14284b;
+    background: #007aff;
     color: #fff;
   }
 }

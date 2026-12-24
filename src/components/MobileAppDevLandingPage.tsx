@@ -32,8 +32,10 @@ const serviceGroups: {
     points: ["Kotlin or hybrid", "Play Console setup", "Device testing"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="7" y="4" width="10" height="16" rx="2" fill="none" stroke="currentColor" strokeWidth="1.7" />
-        <path d="M10 7h4M9 20v1.5M15 20v1.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+        <path
+          fill="currentColor"
+          d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A8.86 8.86 0 0 0 3 16.5V18h18v-1.5c0-2.76-1.36-5.2-3.4-6.99zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+        />
       </svg>
     ),
   },
@@ -43,8 +45,10 @@ const serviceGroups: {
     points: ["Swift or hybrid", "TestFlight builds", "Store submission"],
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="8" y="3" width="8" height="18" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.7" />
-        <circle cx="12" cy="17.5" r="0.9" fill="currentColor" />
+        <path
+          fill="currentColor"
+          d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.5-3.9zM14.6 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"
+        />
       </svg>
     ),
   },
@@ -215,26 +219,26 @@ function CaseBrandMark({ mark }: { mark: "dental" | "legal" }) {
   if (mark === "dental") {
     return (
       <span className="mad-case-brand-mark mad-case-brand-mark-dental" aria-hidden="true">
-        <svg viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="19" fill="#0f766e" />
-          <path
-            d="M20 10c-3.2 0-5.5 2.4-5.5 5.6 0 4.4 2.4 8.2 5.5 12.4 3.1-4.2 5.5-8 5.5-12.4C25.5 12.4 23.2 10 20 10z"
-            fill="#ecfdf8"
-          />
-          <path d="M17.2 16.2h5.6M20 14.4v8.2" stroke="#0f766e" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
+        <Image
+          src="/mad/galaxy-dental-mark.jpg"
+          alt=""
+          width={88}
+          height={88}
+          className="mad-case-brand-mark-image"
+        />
       </span>
     );
   }
 
   return (
     <span className="mad-case-brand-mark mad-case-brand-mark-legal" aria-hidden="true">
-      <svg viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="19" fill="#14284b" />
-        <path d="M20 9v4M12 15h16" stroke="#e4c15a" strokeWidth="2" strokeLinecap="round" />
-        <path d="M14 15c0 4 2.5 6.5 6 6.5s6-2.5 6-6.5" fill="none" stroke="#eef2f6" strokeWidth="1.8" />
-        <path d="M20 21.5V29M15 29h10" stroke="#e4c15a" strokeWidth="2" strokeLinecap="round" />
-      </svg>
+      <Image
+        src="/mad/justicehome-mark.jpg"
+        alt=""
+        width={88}
+        height={88}
+        className="mad-case-brand-mark-image"
+      />
     </span>
   );
 }
@@ -637,30 +641,22 @@ const heroPlatforms = [
   {
     label: "Android",
     icon: (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="14" y="16" width="20" height="22" rx="4" fill="currentColor" opacity="0.18" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
-          d="M18 14c0-3.3 2.7-6 6-6s6 2.7 6 6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
+          fill="currentColor"
+          d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A8.86 8.86 0 0 0 3 16.5V18h18v-1.5c0-2.76-1.36-5.2-3.4-6.99zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
         />
-        <circle cx="20.5" cy="24" r="1.6" fill="currentColor" />
-        <circle cx="27.5" cy="24" r="1.6" fill="currentColor" />
-        <path d="M14 30h20M19 38v4M29 38v4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M12 11l3.2 4.2M36 11l-3.2 4.2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     ),
   },
   {
     label: "iOS",
     icon: (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="15" y="8" width="18" height="32" rx="5" fill="currentColor" opacity="0.16" />
-        <rect x="15" y="8" width="18" height="32" rx="5" fill="none" stroke="currentColor" strokeWidth="2.2" />
-        <circle cx="24" cy="34.5" r="1.8" fill="currentColor" />
-        <path d="M21 11.5h6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.5-3.9zM14.6 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"
+        />
       </svg>
     ),
   },
@@ -687,7 +683,10 @@ function HeroPlatformIcons() {
   return (
     <ul className="mad-hero-icons" aria-label="Platforms we build for">
       {heroPlatforms.map((item) => (
-        <li key={item.label} className="mad-hero-icon-card">
+        <li
+          key={item.label}
+          className={`mad-hero-icon-card mad-hero-icon-card-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
+        >
           <span className="mad-hero-icon-mark">{item.icon}</span>
           <span className="mad-hero-icon-label">{item.label}</span>
         </li>
@@ -714,15 +713,14 @@ export default function MobileAppDevLandingPage() {
               </h1>
               <p className="mad-hero-lead">
                 <strong>CodeAI Cloud</strong> is a mobile app development company in Hyderabad
-                building custom Android, iOS and cross-platform applications for startups and
-                businesses. From understanding your requirements to design, development and app
-                store launch, we help turn your ideas into practical digital products.
+                building custom Android, iOS and cross-platform apps for startups and businesses.
               </p>
 
               <HeroPlatformIcons />
 
               <div className="mad-hero-highlights">
-                <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured">
+                <a href="#dental" className="mad-hero-highlight mad-hero-highlight-featured mad-hero-highlight-dental">
+                  <span className="mad-hero-highlight-pill">Featured client</span>
                   <span className="mad-hero-highlight-top">
                     <CaseBrandMark mark="dental" />
                     <span className="mad-hero-highlight-label">
@@ -730,18 +728,21 @@ export default function MobileAppDevLandingPage() {
                     </span>
                   </span>
                   <strong>Galaxy Dental Care</strong>
-                  <span>
+                  <span className="mad-hero-highlight-copy">
                     10-branch clinic software — patients, billing, inventory, and reporting in one
                     system.
                   </span>
                 </a>
-                <a href="#legal" className="mad-hero-highlight mad-hero-highlight-featured">
+                <a href="#legal" className="mad-hero-highlight mad-hero-highlight-featured mad-hero-highlight-legal">
+                  <span className="mad-hero-highlight-pill">Featured client</span>
                   <span className="mad-hero-highlight-top">
                     <CaseBrandMark mark="legal" />
                     <span className="mad-hero-highlight-label">Client project · Law companies</span>
                   </span>
                   <strong>JusticeHome</strong>
-                  <span>Advocate practice apps — cases, documents, and diary.</span>
+                  <span className="mad-hero-highlight-copy">
+                    Advocate practice apps — cases, documents, and diary.
+                  </span>
                 </a>
               </div>
             </div>
@@ -767,7 +768,7 @@ export default function MobileAppDevLandingPage() {
                   {item}
                 </span>
               ))}
-            <a href={`tel:${SITE_PHONE}`} className="mad-proof-chip mad-proof-chip-cta">
+            <a href={`tel:${SITE_PHONE}`} className="mad-proof-chip mad-proof-chip-cta mad-proof-chip-call">
               Call {SITE_PHONE_DISPLAY}
             </a>
             <a
@@ -809,7 +810,16 @@ export default function MobileAppDevLandingPage() {
                 </header>
                 <ul className="mad-service-grid">
                   {group.items.map((service) => (
-                    <li key={service.title} className="mad-service-card">
+                    <li
+                      key={service.title}
+                      className={`mad-service-card${
+                        service.title.startsWith("Android")
+                          ? " mad-service-card-android"
+                          : service.title.startsWith("iOS")
+                            ? " mad-service-card-ios"
+                            : ""
+                      }`}
+                    >
                       <div className="mad-service-card-top">
                         <span className="mad-service-icon" aria-hidden="true">
                           {service.icon}
@@ -841,6 +851,26 @@ export default function MobileAppDevLandingPage() {
             <ul className="mad-platform-cards">
               {platformCompare.map((item) => (
                 <li key={item.id} className={`mad-platform-card mad-platform-card-${item.id}`}>
+                  {item.id === "android" ? (
+                    <span className="mad-platform-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          fill="currentColor"
+                          d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A8.86 8.86 0 0 0 3 16.5V18h18v-1.5c0-2.76-1.36-5.2-3.4-6.99zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+                        />
+                      </svg>
+                    </span>
+                  ) : null}
+                  {item.id === "ios" ? (
+                    <span className="mad-platform-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          fill="currentColor"
+                          d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.5-3.9zM14.6 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"
+                        />
+                      </svg>
+                    </span>
+                  ) : null}
                   <h4 className="mad-platform-name">{item.title}</h4>
                   <p className="mad-platform-lead">{item.bestFor}</p>
                   <dl className="mad-platform-facts">
@@ -921,9 +951,11 @@ export default function MobileAppDevLandingPage() {
               </div>
 
               <div className="mad-case-copy">
-                <p className="mad-eyebrow">{item.eyebrow}</p>
-                <div className="mad-case-brand">
+                <p className="mad-eyebrow mad-eyebrow-mark">
                   <CaseBrandMark mark={item.brandMark} />
+                  <span>{item.eyebrow}</span>
+                </p>
+                <div className="mad-case-brand">
                   <div>
                     <p className="mad-case-brand-name">{item.brand}</p>
                     <h2>{item.title}</h2>
