@@ -8416,6 +8416,21 @@ body:has(.mad-calm) .consultation-popup .mad-form-submit:hover {
   background: #173c2e;
 }
 
+body:has(.landing-hero) .btn-call-today,
+body:has(.landing-hero) .btn-learn-more {
+  border-color: #214d3c;
+  background: #214d3c;
+  color: #fff;
+  box-shadow: none;
+}
+
+body:has(.landing-hero) .btn-call-today:hover,
+body:has(.landing-hero) .btn-learn-more:hover {
+  border-color: #173c2e;
+  background: #173c2e;
+  box-shadow: none;
+}
+
 .mad-calm-mail {
   margin: 1rem 0 0;
   font-size: 0.9rem;
