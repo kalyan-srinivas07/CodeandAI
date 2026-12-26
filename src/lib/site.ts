@@ -8,6 +8,12 @@ export const SITE_PHONE = "+918328670576";
 export const SITE_PHONE_DISPLAY = SITE_PHONE;
 export const SITE_EMAIL = "codeaicloudapp@gmail.com";
 export const SITE_COUNTRY = "IN";
+export const SITE_ADDRESS =
+  "Module-8, Mezzanine Floor, CYBER GATEWAY, Block D, HITEC City, Hyderabad, Telangana 500081";
+export const SITE_STREET = "Module-8, Mezzanine Floor, CYBER GATEWAY, Block D, HITEC City";
+export const SITE_LOCALITY = "Hyderabad";
+export const SITE_REGION = "Telangana";
+export const SITE_POSTAL_CODE = "500081";
 export const WHATSAPP_NUMBER = SITE_PHONE.replace(/\D/g, "");
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hi CodeAI Cloud, I'm looking for mobile app development services in Hyderabad.";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
-import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
+import { SITE_ADDRESS, SITE_EMAIL, SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
 const MAIL_TO = SITE_EMAIL;
 
@@ -24,28 +24,26 @@ export default function ContactPage() {
 
             <div className="mt-10 space-y-6 border-t border-white/15 pt-8">
               <p>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-                  Phone
+                <span className="text-base text-white md:text-lg">
+                  phone no:{" "}
+                  <a href={`tel:${SITE_PHONE}`} className="link-underline">
+                    {SITE_PHONE_DISPLAY}
+                  </a>
                 </span>
-                <br />
-                <a
-                  href={`tel:${SITE_PHONE}`}
-                  className="link-underline mt-2 inline-block text-lg text-white"
-                >
-                  {SITE_PHONE_DISPLAY}
-                </a>
               </p>
               <p>
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-                  Email
+                <span className="text-base text-white md:text-lg">
+                  Mail:{" "}
+                  <a href={`mailto:${MAIL_TO}`} className="link-underline break-all">
+                    {MAIL_TO}
+                  </a>
                 </span>
-                <br />
-                <a
-                  href={`mailto:${MAIL_TO}`}
-                  className="link-underline mt-2 inline-block break-all text-base text-white md:text-lg"
-                >
-                  {MAIL_TO}
-                </a>
+              </p>
+              <p>
+                <span className="block text-base text-white md:text-lg">Location Address:</span>
+                <span className="mt-2 inline-block max-w-md text-base leading-relaxed text-white md:text-lg">
+                  {SITE_ADDRESS}
+                </span>
               </p>
             </div>
 

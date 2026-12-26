@@ -4,11 +4,16 @@ import IndustryList from "@/components/IndustryList";
 import LandingFaq from "@/components/LandingFaq";
 import { landingFaqs } from "@/data/landing-faqs";
 import {
+  SITE_ADDRESS,
   SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
   SITE_PHONE_DISPLAY,
   SITE_COUNTRY,
+  SITE_LOCALITY,
+  SITE_POSTAL_CODE,
+  SITE_REGION,
+  SITE_STREET,
   SITE_URL,
 } from "@/lib/site";
 
@@ -210,6 +215,10 @@ const jsonLd = {
       telephone: SITE_PHONE,
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE_STREET,
+        addressLocality: SITE_LOCALITY,
+        addressRegion: SITE_REGION,
+        postalCode: SITE_POSTAL_CODE,
         addressCountry: SITE_COUNTRY,
       },
       areaServed: {
@@ -228,6 +237,10 @@ const jsonLd = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
+        streetAddress: SITE_STREET,
+        addressLocality: SITE_LOCALITY,
+        addressRegion: SITE_REGION,
+        postalCode: SITE_POSTAL_CODE,
         addressCountry: SITE_COUNTRY,
       },
       description:
@@ -640,8 +653,16 @@ export default function CodeAiCloudLandingPage() {
               path for your business.
             </p>
             <div className="landing-contact-meta">
-              <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
-              <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+              <p>
+                phone no: <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE_DISPLAY}</a>
+              </p>
+              <p>
+                Mail: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
+              </p>
+              <p>
+                Location Address:
+                <span>{SITE_ADDRESS}</span>
+              </p>
             </div>
           </div>
           <div className="landing-contact-form-wrap">

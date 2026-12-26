@@ -4,6 +4,7 @@ import Link from "next/link";
 import SectionNavLink from "@/components/SectionNavLink";
 import { primaryNav } from "@/data/nav";
 import {
+  SITE_ADDRESS,
   SITE_EMAIL,
   SITE_PHONE,
   SITE_PHONE_DISPLAY,
@@ -42,18 +43,23 @@ export default function Footer() {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#d7e2e5]">
             Contact
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-4 max-w-sm space-y-2.5 text-sm leading-relaxed text-[#e8eef0]">
             <li>
-              <a href={`tel:${SITE_PHONE}`} className="text-[#e8eef0] hover:text-white">
+              phone no:{" "}
+              <a href={`tel:${SITE_PHONE}`} className="hover:text-white">
                 {SITE_PHONE_DISPLAY}
               </a>
             </li>
             <li>
-              <a href={`mailto:${SITE_EMAIL}`} className="break-all text-[#e8eef0] hover:text-white">
+              Mail:{" "}
+              <a href={`mailto:${SITE_EMAIL}`} className="break-all hover:text-white">
                 {SITE_EMAIL}
               </a>
             </li>
-            <li className="text-[#d7e2e5]">India</li>
+            <li>
+              Location Address:
+              <span className="mt-1 block text-[#d7e2e5]">{SITE_ADDRESS}</span>
+            </li>
           </ul>
         </div>
       </div>
