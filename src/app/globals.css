@@ -3753,12 +3753,13 @@ textarea.field {
 .consultation-popup-dialog {
   position: relative;
   z-index: 1;
-  width: min(100%, 34rem);
-  max-height: min(94vh, 52rem);
+  width: min(100%, 40rem);
+  max-height: min(94vh, 56rem);
   overflow: auto;
-  padding: 1rem 1.2rem 1.35rem;
-  border-radius: 0.85rem;
+  padding: 1rem 1.25rem 1.4rem;
+  border-radius: 0.95rem;
   border: 1px solid rgba(16, 24, 32, 0.08);
+  border-left: 4px solid #214d3c;
   background: #ffffff;
   box-shadow: 0 28px 60px rgba(8, 16, 34, 0.35);
 }
@@ -3800,31 +3801,34 @@ textarea.field {
 }
 
 .consultation-popup .mad-form input,
-.consultation-popup .mad-form select {
+.consultation-popup .mad-form select,
+.consultation-popup .mad-form textarea {
   background: #ffffff;
   border: 1px solid rgba(16, 24, 32, 0.14);
-  border-radius: 0.35rem;
+  border-radius: 0.55rem;
   color: #101820;
 }
 
-.consultation-popup .mad-form input::placeholder {
+.consultation-popup .mad-form input::placeholder,
+.consultation-popup .mad-form textarea::placeholder {
   color: rgba(16, 24, 32, 0.42);
 }
 
 .consultation-popup .mad-form input:focus,
-.consultation-popup .mad-form select:focus {
-  border-color: rgba(16, 24, 32, 0.35);
-  box-shadow: 0 0 0 2px rgba(16, 24, 32, 0.08);
+.consultation-popup .mad-form select:focus,
+.consultation-popup .mad-form textarea:focus {
+  border-color: rgba(0, 122, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
 }
 
 .consultation-popup .mad-form-submit {
-  background: #007aff;
+  background: #214d3c;
   color: #fff;
-  box-shadow: 0 10px 24px rgba(0, 122, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(33, 77, 60, 0.22);
 }
 
 .consultation-popup .mad-form-submit:hover {
-  background: #0066d6;
+  background: #173c2e;
 }
 
 .landing-final-cta {
@@ -4575,16 +4579,14 @@ footer .india-flag-band {
 .mad-form {
   position: relative;
   display: grid;
-  gap: 0.65rem;
+  gap: 0.9rem;
   margin: 0;
-  padding: 1.35rem 1.25rem 1.3rem;
-  border: 1px solid rgba(0, 102, 161, 0.22);
-  border-left: 4px solid var(--mad-gold);
+  padding: 1.45rem 1.3rem 1.35rem;
+  border: 1px solid rgba(16, 24, 32, 0.08);
+  border-left: 4px solid #214d3c;
   background: #ffffff;
-  color: var(--mad-ink);
-  box-shadow:
-    0 24px 48px rgba(14, 22, 34, 0.1),
-    0 2px 0 rgba(255, 255, 255, 0.9) inset;
+  color: #101820;
+  box-shadow: 0 18px 40px rgba(14, 22, 34, 0.08);
   border-radius: 0.95rem;
 }
 
@@ -4624,41 +4626,77 @@ footer .india-flag-band {
 .mad-form-head h2 {
   margin: 0;
   font-family: var(--mad-font-display);
-  font-size: clamp(1.05rem, 2.4vw, 1.22rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--mad-ink);
+  line-height: 1.25;
+  color: #101820;
 }
 
 .mad-form-head p {
   margin: 0.4rem 0 0;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   line-height: 1.45;
   color: rgba(16, 24, 32, 0.62);
+}
+
+.mad-form-grid {
+  display: grid;
+  gap: 0.9rem;
 }
 
 .mad-form label {
   display: block;
 }
 
+.mad-form label > span {
+  display: block;
+  margin-bottom: 0.38rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #101820;
+}
+
+.mad-form-required {
+  color: #101820;
+}
+
+.mad-form-optional {
+  font-weight: 500;
+  color: rgba(16, 24, 32, 0.55);
+}
+
+.mad-form label > .mad-phone-field {
+  display: grid;
+  margin-bottom: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 .mad-form input,
-.mad-form select {
+.mad-form select,
+.mad-form textarea {
   width: 100%;
   padding: 0.78rem 0.85rem;
-  border: 1px solid rgba(14, 22, 34, 0.12);
+  border: 1px solid rgba(14, 22, 34, 0.14);
   border-radius: 0.55rem;
   background: #fff;
-  color: var(--mad-ink);
+  color: #101820;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   outline: none;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+.mad-form textarea {
+  min-height: 5.4rem;
+  resize: vertical;
+}
+
 .mad-form input:focus,
-.mad-form select:focus {
-  border-color: rgba(0, 102, 161, 0.7);
-  box-shadow: 0 0 0 3px rgba(0, 102, 161, 0.16);
+.mad-form select:focus,
+.mad-form textarea:focus {
+  border-color: rgba(0, 122, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
 }
 
 .mad-form input:user-invalid {
@@ -4667,11 +4705,45 @@ footer .india-flag-band {
 
 .mad-phone-field {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid rgba(14, 22, 34, 0.14);
+  border-radius: 0.55rem;
+  background: #fff;
 }
 
-.mad-phone-number input {
-  min-height: 2.85rem;
+.mad-phone-field:focus-within {
+  border-color: rgba(0, 122, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+}
+
+.mad-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-right: 1px solid rgba(14, 22, 34, 0.12);
+  background: #f4f6f8;
+  color: #101820;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mad-phone-field input {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.mad-phone-field input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .mad-form-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 .mad-field-hint,
@@ -4692,16 +4764,16 @@ footer .india-flag-band {
   margin-top: 0.2rem;
   border: none;
   border-radius: 0.65rem;
-  background: #007aff;
+  background: #214d3c;
   color: #fff;
-  box-shadow: 0 12px 28px rgba(0, 122, 255, 0.22);
+  box-shadow: 0 12px 28px rgba(33, 77, 60, 0.22);
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .mad-form-submit:hover {
-  background: #0066d6;
+  background: #173c2e;
   transform: translateY(-1px);
-  box-shadow: 0 16px 32px rgba(0, 102, 214, 0.3);
+  box-shadow: 0 16px 32px rgba(23, 60, 46, 0.3);
 }
 
 .mad-form-submit:disabled {
@@ -7809,6 +7881,10 @@ footer .india-flag-band {
     font-size: 1rem;
   }
 
+  .mad-phone-prefix {
+    min-height: 2.95rem;
+  }
+
   .mad-btn,
   .mad-btn-cta-primary {
     min-height: 2.95rem;
@@ -8073,39 +8149,63 @@ body:has(.mad-page.mad-calm) {
 }
 
 .mad-calm-consult .mad-form {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1.55rem 1.35rem 1.4rem;
+  border: 1px solid rgba(16, 24, 32, 0.08);
+  border-left: 4px solid #214d3c;
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(21, 33, 30, 0.08);
 }
 
 .mad-calm-consult .mad-form-head {
-  display: none;
+  display: block;
+}
+
+.mad-calm-consult .mad-form-head h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+}
+
+.mad-calm-consult .mad-form-head p,
+.mad-calm-consult .mad-form-privacy {
+  max-width: none;
 }
 
 .mad-calm-consult .mad-form input,
-.mad-calm-consult .mad-form select {
-  border-color: #e0d9ce;
+.mad-calm-consult .mad-form select,
+.mad-calm-consult .mad-form textarea {
+  border-color: rgba(14, 22, 34, 0.14);
   border-radius: 0.55rem;
   background: #fff;
 }
 
+.mad-calm-consult .mad-phone-field input {
+  border: 0;
+  border-radius: 0;
+}
+
 .mad-calm-consult .mad-form input:focus,
-.mad-calm-consult .mad-form select:focus {
-  border-color: var(--calm-green);
-  box-shadow: 0 0 0 3px rgba(33, 77, 60, 0.14);
+.mad-calm-consult .mad-form select:focus,
+.mad-calm-consult .mad-form textarea:focus {
+  border-color: rgba(0, 122, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+}
+
+.mad-calm-consult .mad-phone-field input:focus {
+  border: 0;
+  box-shadow: none;
 }
 
 .mad-calm-consult .mad-form-submit {
-  border-radius: 0.55rem;
-  background: var(--calm-green);
-  box-shadow: none;
+  border-radius: 0.65rem;
+  background: #214d3c;
+  box-shadow: 0 12px 28px rgba(33, 77, 60, 0.22);
 }
 
 .mad-calm-consult .mad-form-submit:hover {
-  background: var(--calm-green-deep);
-  box-shadow: none;
+  background: #173c2e;
+  box-shadow: 0 16px 32px rgba(23, 60, 46, 0.3);
 }
 
 .mad-calm-section {
@@ -8289,8 +8389,7 @@ body:has(.mad-page.mad-calm) {
 body:has(.mad-calm) .landing-header .btn-call-today,
 body:has(.mad-calm) .landing-header .btn-learn-more,
 body:has(.mad-calm) .landing-mobile-nav-panel .btn-call-today,
-body:has(.mad-calm) .landing-mobile-nav-panel .btn-learn-more,
-body:has(.mad-calm) .consultation-popup .mad-form-submit {
+body:has(.mad-calm) .landing-mobile-nav-panel .btn-learn-more {
   border-color: #214d3c;
   background: #214d3c;
   color: #fff;
@@ -8300,11 +8399,21 @@ body:has(.mad-calm) .consultation-popup .mad-form-submit {
 body:has(.mad-calm) .landing-header .btn-call-today:hover,
 body:has(.mad-calm) .landing-header .btn-learn-more:hover,
 body:has(.mad-calm) .landing-mobile-nav-panel .btn-call-today:hover,
-body:has(.mad-calm) .landing-mobile-nav-panel .btn-learn-more:hover,
-body:has(.mad-calm) .consultation-popup .mad-form-submit:hover {
+body:has(.mad-calm) .landing-mobile-nav-panel .btn-learn-more:hover {
   border-color: #173c2e;
   background: #173c2e;
   box-shadow: none;
+}
+
+body:has(.mad-calm) .consultation-popup .mad-form-submit {
+  border-color: #214d3c;
+  background: #214d3c;
+  color: #fff;
+}
+
+body:has(.mad-calm) .consultation-popup .mad-form-submit:hover {
+  border-color: #173c2e;
+  background: #173c2e;
 }
 
 .mad-calm-mail {
@@ -8355,12 +8464,10 @@ body:has(.mad-calm) .consultation-popup .mad-form-submit:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mad-calm-consult-grid,
   .mad-calm-faq-layout {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: start;
     gap: 2rem;
-    padding: 1.75rem;
   }
 
   .mad-calm-faq-layout {

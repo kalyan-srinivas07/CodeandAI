@@ -145,12 +145,8 @@ export default function MobileAppDevLandingPage() {
         </div>
       </section>
 
-      <section className="mad-calm-consult" aria-labelledby="mad-consult-heading">
-        <div className="mad-calm-shell mad-calm-consult-grid">
-          <div>
-            <h2 id="mad-consult-heading">Request a consultation</h2>
-            <p>Share a few details. We reply within one business day.</p>
-          </div>
+      <section className="mad-calm-consult" aria-label="Get a free app cost estimate">
+        <div className="mad-calm-shell">
           <MadInquiryForm />
         </div>
       </section>
