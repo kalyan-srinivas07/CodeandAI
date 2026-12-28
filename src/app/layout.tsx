@@ -3,7 +3,7 @@ import Script from "next/script";
 import ConsultationProvider from "@/components/ConsultationProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SectionScrollListener from "@/components/SectionScrollListener";
+import DeferredSectionScrollListener from "@/components/DeferredSectionScrollListener";
 import { GOOGLE_FONTS_EXTENDED_HREF } from "@/lib/google-fonts";
 import { CLARITY_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -79,16 +79,18 @@ export default function RootLayout({
             })();
           `}
         </Script>
-        <Script
-          id="google-tag-gtm"
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-tag-datalayer" strategy="afterInteractive">
+        <Script id="google-tag-gtm" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+            window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            (function (w, d, s, l, i) {
+              var f = d.getElementsByTagName(s)[0];
+              var j = d.createElement(s);
+              var dl = l !== "dataLayer" ? "&l=" + l : "";
+              j.async = true;
+              j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+              f.parentNode.insertBefore(j, f);
+            })(window, document, "script", "dataLayer", "${GTM_ID}");
           `}
         </Script>
         <Script id="microsoft-clarity" strategy="lazyOnload">
@@ -121,7 +123,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <ConsultationProvider>
-          <SectionScrollListener />
+          <DeferredSectionScrollListener />
           <Header />
           <main id="main-content" className="flex-1" tabIndex={-1}>
             {children}
