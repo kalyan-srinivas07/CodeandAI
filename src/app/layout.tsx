@@ -4,12 +4,9 @@ import ConsultationProvider from "@/components/ConsultationProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SectionScrollListener from "@/components/SectionScrollListener";
+import { GOOGLE_FONTS_EXTENDED_HREF } from "@/lib/google-fonts";
 import { CLARITY_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-/** Google Fonts via <link> — avoids Vercel Turbopack next/font/google resolve failures */
-const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600&family=Syne:wght@600;700;800&display=swap";
 
 const titleDefault = "Mobile App Development Company in Hyderabad | CodeAI Cloud";
 const description =
@@ -69,20 +66,32 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <head>
-        {/* Single Google tag for this container — immediately after <head> */}
+        <link rel="preload" href="/fonts/syne-700-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/sora-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <Script id="google-fonts-extended" strategy="lazyOnload">
+          {`
+            (function () {
+              var href = ${JSON.stringify(GOOGLE_FONTS_EXTENDED_HREF)};
+              var link = document.createElement("link");
+              link.rel = "stylesheet";
+              link.href = href;
+              document.head.appendChild(link);
+            })();
+          `}
+        </Script>
         <Script
           id="google-tag-gtm"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
-        <Script id="google-tag-datalayer" strategy="beforeInteractive">
+        <Script id="google-tag-datalayer" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
           `}
         </Script>
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -93,7 +102,6 @@ export default function RootLayout({
         </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.clarity.ms" />

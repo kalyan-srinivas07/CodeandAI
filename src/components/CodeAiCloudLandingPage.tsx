@@ -1,7 +1,9 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
-import IndustryList from "@/components/IndustryList";
-import LandingFaq from "@/components/LandingFaq";
+
+const IndustryList = dynamic(() => import("@/components/IndustryList"));
+const LandingFaq = dynamic(() => import("@/components/LandingFaq"));
 import { landingFaqs } from "@/data/landing-faqs";
 import {
   SITE_ADDRESS,
@@ -438,6 +440,8 @@ export default function CodeAiCloudLandingPage() {
                   fill
                   sizes="(max-width: 900px) 100vw, 480px"
                   className="landing-focus-photo-image"
+                  loading="lazy"
+                  fetchPriority="low"
                 />
               </figure>
             </div>

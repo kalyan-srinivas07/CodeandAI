@@ -11,7 +11,15 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import MadInquiryForm from "@/components/MadInquiryForm";
+import dynamic from "next/dynamic";
+
+const MadInquiryForm = dynamic(() => import("@/components/MadInquiryForm"), {
+  loading: () => (
+    <p className="mad-form" style={{ padding: "1.5rem", textAlign: "center" }}>
+      Loading form…
+    </p>
+  ),
+});
 
 type ConsultationContextValue = {
   openConsultation: () => void;

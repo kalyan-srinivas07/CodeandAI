@@ -1,0 +1,205 @@
+.mad-form {
+  --mad-font-display: var(--site-heading-font);
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1.45rem 1.3rem 1.35rem;
+  border: 1px solid rgba(16, 24, 32, 0.08);
+  border-left: 4px solid #214d3c;
+  background: #ffffff;
+  color: #101820;
+  box-shadow: 0 18px 40px rgba(14, 22, 34, 0.08);
+  border-radius: 0.95rem;
+}
+
+.mad-form-autofill-trap {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mad-form-autofill-trap input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+
+@keyframes mad-autofill-detect {
+  from { opacity: 0.99; }
+  to { opacity: 1; }
+}
+
+.mad-form input:-webkit-autofill {
+  animation-name: mad-autofill-detect;
+  animation-duration: 0.01s;
+}
+
+.mad-form-head {
+  margin-bottom: 0.35rem;
+}
+
+.mad-form-head h2 {
+  margin: 0;
+  font-family: var(--mad-font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #101820;
+}
+
+.mad-form-head p {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(16, 24, 32, 0.62);
+}
+
+.mad-form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mad-form label {
+  display: block;
+}
+
+.mad-form label > span {
+  display: block;
+  margin-bottom: 0.38rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #101820;
+}
+
+.mad-form-required {
+  color: #101820;
+}
+
+.mad-form-optional {
+  font-weight: 500;
+  color: rgba(16, 24, 32, 0.55);
+}
+
+.mad-form label > .mad-phone-field {
+  display: grid;
+  margin-bottom: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.mad-form input,
+.mad-form select,
+.mad-form textarea {
+  width: 100%;
+  padding: 0.78rem 0.85rem;
+  border: 1px solid rgba(14, 22, 34, 0.14);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #101820;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mad-form textarea {
+  min-height: 5.4rem;
+  resize: vertical;
+}
+
+.mad-form input:focus,
+.mad-form select:focus,
+.mad-form textarea:focus {
+  border-color: rgba(0, 122, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+}
+
+.mad-form input:user-invalid {
+  border-color: rgba(160, 40, 40, 0.55);
+}
+
+.mad-phone-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid rgba(14, 22, 34, 0.14);
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.mad-phone-field:focus-within {
+  border-color: rgba(0, 122, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+}
+
+.mad-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  border-right: 1px solid rgba(14, 22, 34, 0.12);
+  background: #f4f6f8;
+  color: #101820;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mad-phone-field input {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.mad-phone-field input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .mad-form-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.mad-field-hint,
+.mad-form-privacy {
+  margin: -0.15rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(16, 24, 32, 0.58);
+}
+
+.mad-form-privacy {
+  margin-top: 0.15rem;
+  text-align: center;
+}
+
+.mad-form-submit {
+  width: 100%;
+  margin-top: 0.2rem;
+  border: none;
+  border-radius: 0.65rem;
+  background: #214d3c;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(33, 77, 60, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.mad-form-submit:hover {
+  background: #173c2e;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(23, 60, 46, 0.3);
+}
+
+.mad-form-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}

@@ -1,7 +1,9 @@
-export default function MobileAppDevLayout({
+import "../mad-routes.css";
+
+export default function MobileApplicationDevelopmentLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <div className="mad-fonts">{children}</div>;
+  return children;
 }
