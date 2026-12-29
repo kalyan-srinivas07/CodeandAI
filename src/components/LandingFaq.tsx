@@ -1,5 +1,3 @@
-"use client";
-
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 import { landingFaqs } from "@/data/landing-faqs";
 

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import ConsultationProvider from "@/components/ConsultationProvider";
+import ConsultationHost from "@/components/ConsultationHost";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import DeferredSectionScrollListener from "@/components/DeferredSectionScrollListener";
 import { GOOGLE_FONTS_EXTENDED_HREF } from "@/lib/google-fonts";
 import { CLARITY_ID, GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -66,8 +65,10 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <head>
-        <link rel="preload" href="/fonts/syne-700-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/sora-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <Script src="/site-bootstrap.js" strategy="beforeInteractive" />
+        <Script id="site-config" strategy="beforeInteractive">
+          {`window.__GTM_ID=${JSON.stringify(GTM_ID)};window.__CLARITY_ID=${JSON.stringify(CLARITY_ID)};`}
+        </Script>
         <Script id="google-fonts-extended" strategy="lazyOnload">
           {`
             (function () {
@@ -77,29 +78,6 @@ export default function RootLayout({
               link.href = href;
               document.head.appendChild(link);
             })();
-          `}
-        </Script>
-        <Script id="google-tag-gtm" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-            (function (w, d, s, l, i) {
-              var f = d.getElementsByTagName(s)[0];
-              var j = d.createElement(s);
-              var dl = l !== "dataLayer" ? "&l=" + l : "";
-              j.async = true;
-              j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-              f.parentNode.insertBefore(j, f);
-            })(window, document, "script", "dataLayer", "${GTM_ID}");
-          `}
-        </Script>
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "${CLARITY_ID}");
           `}
         </Script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -122,15 +100,13 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <ConsultationProvider>
-          <DeferredSectionScrollListener />
-          <Header />
-          <main id="main-content" className="flex-1" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <div className="india-flag-band india-flag-band-fixed" aria-hidden="true" />
-        </ConsultationProvider>
+        <Header />
+        <main id="main-content" className="flex-1" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <ConsultationHost />
+        <div className="india-flag-band india-flag-band-fixed" aria-hidden="true" />
       </body>
     </html>
   );

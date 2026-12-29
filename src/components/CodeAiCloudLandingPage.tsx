@@ -2,8 +2,9 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 
+import LandingFaq from "@/components/LandingFaq";
+
 const IndustryList = dynamic(() => import("@/components/IndustryList"));
-const LandingFaq = dynamic(() => import("@/components/LandingFaq"));
 import { landingFaqs } from "@/data/landing-faqs";
 import {
   SITE_ADDRESS,
@@ -257,19 +258,21 @@ const jsonLd = {
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-IN",
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: landingFaqs.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.a,
-        },
-      })),
-    },
   ],
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/#faq`,
+  mainEntity: landingFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
 };
 
 export default function CodeAiCloudLandingPage() {
@@ -703,6 +706,11 @@ export default function CodeAiCloudLandingPage() {
         </div>
       </section>
 
+      <script
+        type="application/ld+json"
+        defer
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
     </>
   );
 }

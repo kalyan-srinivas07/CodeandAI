@@ -241,8 +241,38 @@ body::after {
   display: none;
 }
 
+.landing-mobile-nav summary {
+  list-style: none;
+}
+
+.landing-mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-mobile-nav-icon-close {
+  display: none;
+}
+
+.landing-mobile-nav[open] .landing-mobile-nav-icon-open {
+  display: none;
+}
+
+.landing-mobile-nav[open] .landing-mobile-nav-icon-close {
+  display: block;
+}
+
 .landing-mobile-nav-panel {
   top: 4.95rem;
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.landing-mobile-nav[open] .landing-mobile-nav-panel {
+  max-height: 100dvh;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 @media (max-width: 639px) {

@@ -1,17 +1,8 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useId,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
+import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 
 const MadInquiryForm = dynamic(() => import("@/components/MadInquiryForm"), {
   loading: () => (
@@ -21,28 +12,7 @@ const MadInquiryForm = dynamic(() => import("@/components/MadInquiryForm"), {
   ),
 });
 
-type ConsultationContextValue = {
-  openConsultation: () => void;
-  closeConsultation: () => void;
-};
-
-const ConsultationContext = createContext<ConsultationContextValue | null>(null);
-
-export function useConsultation() {
-  const context = useContext(ConsultationContext);
-  if (!context) {
-    throw new Error("useConsultation must be used within ConsultationProvider");
-  }
-  return context;
-}
-
-function ConsultationPopup({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+export default function ConsultationPopup({ onClose }: { onClose: () => void }) {
   const titleId = useId();
   const [mounted, setMounted] = useState(false);
 
@@ -51,8 +21,6 @@ function ConsultationPopup({
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -65,9 +33,9 @@ function ConsultationPopup({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open, onClose]);
+  }, [onClose]);
 
-  if (!mounted || !open) return null;
+  if (!mounted) return null;
 
   return createPortal(
     <div className="consultation-popup" role="presentation">
@@ -94,24 +62,5 @@ function ConsultationPopup({
       </div>
     </div>,
     document.body,
-  );
-}
-
-export default function ConsultationProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-
-  const openConsultation = useCallback(() => setOpen(true), []);
-  const closeConsultation = useCallback(() => setOpen(false), []);
-
-  const value = useMemo(
-    () => ({ openConsultation, closeConsultation }),
-    [openConsultation, closeConsultation],
-  );
-
-  return (
-    <ConsultationContext.Provider value={value}>
-      {children}
-      <ConsultationPopup open={open} onClose={closeConsultation} />
-    </ConsultationContext.Provider>
   );
 }

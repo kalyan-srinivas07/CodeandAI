@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import SectionNavLink from "@/components/SectionNavLink";
+import SectionAnchor from "@/components/SectionAnchor";
 import { primaryNav } from "@/data/nav";
 import {
   SITE_ADDRESS,
@@ -31,9 +29,9 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-[#e8eef0]">
             {primaryNav.map((item) => (
               <li key={item.id}>
-                <SectionNavLink sectionId={item.id} className="hover:text-white">
+                <SectionAnchor sectionId={item.id} navHref="/" className="hover:text-white">
                   {item.label}
-                </SectionNavLink>
+                </SectionAnchor>
               </li>
             ))}
           </ul>

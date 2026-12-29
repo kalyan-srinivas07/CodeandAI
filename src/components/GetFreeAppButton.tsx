@@ -1,27 +1,15 @@
-"use client";
-
-import { useConsultation } from "@/components/ConsultationProvider";
+import type { ReactNode } from "react";
 
 export default function GetFreeAppButton({
   className,
   children = "Get Free Consultation",
-  onClick,
 }: {
   className?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   onClick?: () => void;
 }) {
-  const { openConsultation } = useConsultation();
-
   return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => {
-        onClick?.();
-        openConsultation();
-      }}
-    >
+    <button type="button" className={className} data-consultation-open>
       {children}
     </button>
   );

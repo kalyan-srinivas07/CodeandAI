@@ -1,9 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import GetFreeAppButton from "@/components/GetFreeAppButton";
 import MobileNav from "@/components/MobileNav";
-import SectionNavLink from "@/components/SectionNavLink";
+import SectionAnchor from "@/components/SectionAnchor";
 import { primaryNav } from "@/data/nav";
 import { SITE_PHONE, SITE_PHONE_DISPLAY } from "@/lib/site";
 
@@ -21,13 +19,13 @@ export default function Header() {
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryNav.map((link) => (
-            <SectionNavLink key={link.id} sectionId={link.id} className="landing-nav-link">
+            <SectionAnchor key={link.id} sectionId={link.id} className="landing-nav-link">
               {link.label}
-            </SectionNavLink>
+            </SectionAnchor>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={`tel:${SITE_PHONE}`}
             className="btn-call-today landing-header-call !px-3.5 !py-2 text-[12px] lg:!px-4 lg:text-[13px]"
